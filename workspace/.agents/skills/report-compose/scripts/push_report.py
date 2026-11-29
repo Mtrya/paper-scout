@@ -100,8 +100,8 @@ def run_cli(cli: str, args: list[str], cwd: Path) -> dict:
 def chunk_docxxml(text: str) -> list[str]:
     """按非空行(每个顶层块一行)切 ≤CHUNK_LIMIT 字节的段,不跨块。
 
-    table/pre/callout 等多行元素整体视为不可分单元:一张表格若恰好
-    跨段边界,后半段 tbody 会被飞书导入器压成表格外的裸段落。
+    table/pre/callout/blockquote/whiteboard/grid/ul/ol 等多行元素整体视为不可分单元:
+    一张表格、白板或高亮块若恰好跨段边界,后半段会被飞书导入器压成块外裸段落或截断。
     """
     lines = [l for l in text.split("\n") if l.strip()]
     units: list[str] = []
@@ -110,7 +110,7 @@ def chunk_docxxml(text: str) -> list[str]:
         line = lines[i]
         m = re.match(r"<(\w+)[ >/]", line)
         tag = m.group(1) if m else ""
-        if tag in ("table", "pre", "callout") and f"</{tag}>" not in line:
+        if tag in ("table", "pre", "callout", "blockquote", "whiteboard", "grid", "ul", "ol") and f"</{tag}>" not in line:
             buf, j = line, i + 1
             while j < len(lines) and f"</{tag}>" not in lines[j]:
                 buf += "\n" + lines[j]
