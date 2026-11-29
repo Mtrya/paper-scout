@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "gpu": "cpu",
+    "device": "cpu",
+    "torch": "2.15.0+cpu",
+    "grid": [
+      "T=12,float64",
+      "T=64,float64",
+      "T=128,float32"
+    ]
+  },
+  "models": {
+    "ckpt_N1": {
+      "N_train": 1,
+      "detach_loop_memory": true,
+      "hidden_size": 256,
+      "configs": [
+        {
+          "T": 12,
+          "dtype": "float64",
+          "tol": 1e-08,
+          "max_err_at_N_eq_T_plus_1": 0.0,
+          "sustained_match_loop": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "recurrent_ms": 2026.08,
+          "unrolled_T_plus_1_ms": 8164.12,
+          "kv_total_bytes": 147456,
+          "kv_bytes_per_token": 12288.0,
+          "greedy": {
+            "prompt_len": 6,
+            "new_tokens": 4,
+            "deep_loops": 13,
+            "agree_rate": 1.0,
+            "exact_match": true
+          }
+        },
+        {
+          "T": 64,
+          "dtype": "float64",
+          "tol": 1e-08,
+          "max_err_at_N_eq_T_plus_1": 0.0,
+          "sustained_match_loop": null,
+          "recurrent_ms": 25014.29,
+          "unrolled_T_plus_1_ms": 72998.14,
+          "kv_total_bytes": 786432,
+          "kv_bytes_per_token": 12288.0,
+          "greedy": {
+            "prompt_len": 32,
+            "new_tokens": 16,
+            "deep_loops": 65,
+            "agree_rate": 1.0,
+            "exact_match": true
+          }
+        },
+        {
+          "T": 128,
+          "dtype": "float32",
+          "tol": 0.01,
+          "max_err_at_N_eq_T_plus_1": 1.1205673217773438e-05,
+          "sustained_match_loop": null,
+          "recurrent_ms": 14714.56,
+          "unrolled_T_plus_1_ms": 33530.07,
+          "kv_total_bytes": 786432,
+          "kv_bytes_per_token": 6144.0,
+          "greedy": {
+            "prompt_len": 32,
+            "new_tokens": 16,
+            "deep_loops": 129,
+            "agree_rate": 1.0,
+            "exact_match": true
+          }
+        }
+      ]
+    }
+  }
+}

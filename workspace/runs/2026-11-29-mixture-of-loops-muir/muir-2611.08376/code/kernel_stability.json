@@ -1,0 +1,9 @@
+{
+  "C": 256,
+  "D": 128,
+  "min_pi_s_float32": 1.2583128426324444e-147,
+  "log10_min_pi_s": -146.90021137086367,
+  "naive_nonfinite_fraction": 0.7539215087890625,
+  "pivoted_nonfinite_fraction": 0.0,
+  "pivoted_max_rel_error_vs_float64": 6.123998083520774e-08
+}

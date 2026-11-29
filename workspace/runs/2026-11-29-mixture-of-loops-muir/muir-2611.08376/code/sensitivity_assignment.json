@@ -1,0 +1,43 @@
+{
+  "mu": 0.6,
+  "s": 1.0,
+  "note": "E.1 stream, d=64, p_silu=1.6, no zeroing; only the channel->retention-time assignment changes",
+  "results": [
+    {
+      "assign": "uniform",
+      "s": 1.0,
+      "pr": 64.0,
+      "erase_sens": 0.3047384503718374,
+      "write_sens": 1.0005710878391563,
+      "ratio_measured": 3.2833765697051818,
+      "ratio_theory": 4.0059536216624405,
+      "ratio_emp": 3.958104257283948,
+      "c_slow": 0.015625,
+      "c_fast": 0.015625
+    },
+    {
+      "assign": "ascending",
+      "s": 1.0,
+      "pr": 13.811267732378775,
+      "erase_sens": 0.3878877402613107,
+      "write_sens": 0.9986239294031767,
+      "ratio_measured": 2.5745178971896037,
+      "ratio_theory": 17.217796783405962,
+      "ratio_emp": 6.026350283960279,
+      "c_slow": 0.0032937098085021885,
+      "c_fast": 0.21079742774414006
+    },
+    {
+      "assign": "descending",
+      "s": 1.0,
+      "pr": 13.811267732378772,
+      "erase_sens": 0.38853891817924785,
+      "write_sens": 0.9989767095853118,
+      "ratio_measured": 2.5711110595218307,
+      "ratio_theory": 1.7613438966481851,
+      "ratio_emp": 2.3101697879902026,
+      "c_slow": 0.21079742774414006,
+      "c_fast": 0.0032937098085021885
+    }
+  ]
+}

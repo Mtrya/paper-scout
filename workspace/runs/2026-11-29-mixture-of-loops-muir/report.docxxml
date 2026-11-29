@@ -1,0 +1,241 @@
+<title>Paper Scout 研究报告 - 2026-11-29</title>
+
+<p>循环 Transformer 用同一组层跑多趟换表达力，代价是每个 token 必须顺序跑完所有趟；线性注意力把整段历史压进定长状态，代价是读出只能做一次不加权的相乘。MoLT 把相邻趟之间传递的残差流换成可检索的键值记忆，Muir 把读出换成按行信噪比加权的匹配滤波——两处改动都在接口上，也都声称这层结构让模型记住了更多。真正要问的是它们各自兑现了多少：等价性是否成立、记忆时程被拉长到哪里、以及支撑这些说法的假设在什么条件下失效。</p>
+
+<callout emoji="💡" background-color="light-blue">
+  <p><b>两篇论文各自提出的问题：</b><em>What should be passed as a Transformer loops?</em> 以及，定长状态的读出是不是中立的？</p>
+</callout>
+
+<h1>循环 Transformer：把 N 趟顺序推理变成可缓存的因果递推</h1>
+
+<p>循环 Transformer 的吸引力一直很直接：用同一组参数多跑几趟，就能在不增加权重体积的前提下换取更深的等效计算。麻烦在于，每多跑一趟，你都得决定上一趟的什么东西值得传下去。MoLT 的答案是把残差流换成键值记忆；这个选择最后把“每生成一个词要顺序跑 N 趟”改写成“每个词只跑一趟，前缀记忆已经替它把深度攒好了”。</p>
+
+<h2>Mixture-of-Loops Transformer</h2>
+<p>Lianghui Zhu 等（2026）· <a href="https://huggingface.co/papers/2611.34923">HF</a> · <a href="https://arxiv.org/pdf/2611.34923">PDF</a></p>
+
+<h3>问题：相邻 loop 之间传什么</h3>
+
+<p>标准答案是 loop residual：每一趟的输出直接喂给下一趟。这个选择在两端都付出代价：所有中间计算被反复压进一条固定宽度的残差通道，层与 loop 越多，早期表征越容易被后续更新稀释；而每个 token 又依赖自己上一轮 loop 的输出，推理引擎必须顺序跑满 N 趟。MoLT 的作者把这两件事看成同一个结构选择的两面，而不是两个可以分别打补丁的工程问题。</p>
+
+<blockquote>
+  <p>The standard answer is loop residual, which passes each loop's output directly into the next loop. This choice bottlenecks both expressivity and efficiency. Repeatedly compressing computation into a single residual stream causes information dilution across layers and loops… Moreover, each token depends on its own preceding-loop output, forcing inference to run every loop sequentially.</p>
+</blockquote>
+
+<p>MoLT 改的不是残差流的宽度，而是换一种传递物：把计算出的 K/V 当作记忆，让后面的 loop 直接读。这里的“记忆”不是一条固定宽度的向量，而是一组可以按位置检索的键值；于是 loop 之间的通信从“把全部东西压进一条通道”变成“选择性读取需要的那几段”。</p>
+
+<h3>构造：三条约束把跨 loop 依赖切成严格三角</h3>
+
+<p>MoLT 的三条构造有直接来源：LCKV（Layer-Condensed KV）通过对角严格前序掩码确立了“第 i 个 token 在第 i 次迭代起即落在稳定解”的递推归纳；MoDA 则首次把序列 KV 与深度 KV 纳入同一个 softmax 统一归一化。MoLT 真正的继承与跨越，在于将记忆 KV 做成跨循环的递归重投影，并将稳定步数收紧至 t+1 步，而非对角掩码本身。</p>
+
+<p>MoLT-KV 要做到单趟解码，必须把“同一个 token 跨 loop 的依赖”整段切掉。这要求三件事同时为真：每一趟循环从初始词嵌入重启，不接上一趟的残差；序列源只读上一趟在严格前序位置（<latex>j &lt; t</latex>）的 memory KV；当前位置（<latex>j = t</latex>）的自身信息，由本趟循环的 local depth bank 提供——第 <latex>k</latex> 层能看见第 <latex>0</latex> 到第 <latex>k</latex> 层的键，含本层自身。</p>
+
+<p>先看论文 Figure 1 的 (a) 与 (c)。(a) 的虚线是残差回路：上一趟的输出回到下一趟的输入，同一个 token 的 loop 与 loop 之间因此串成一条链。(c) 把这条链切断，换成从上一趟的 normalized output 逐层投影出来的 memory KV；注意箭头只从 <latex>j &lt; t</latex> 的列指向当前 loop，对角位置被留空。</p>
+
+[[figure-anchor:molt:family]]
+
+<p>论文 Figure 3 把“哪些位置、哪些层能看见谁”画成了格子。每一列是一个 token，每一行是当前 loop 里的一层；比较 (b) 与 (c)，(c) 中被叉掉的对角格就是 strict-prefix 排除掉的那一项。MoLA 只是把序列源与深度源放进同一个 softmax 联合归一化；它决定注意力权重怎么分，不决定三角性。决定三角性的是前面那三条结构约束。</p>
+
+[[figure-anchor:molt:visibility]]
+
+<h3>稳定界：位置 t 在第 t+1 趟达到固定点，而非 t+2</h3>
+
+<p>把同位置跨 loop 的边切掉之后，原本网状交织的循环依赖坍缩成一个干净的下三角映射：</p>
+
+<latex>z_t^r = F_t(x_t, z_{&lt;t}^{r-1})</latex>
+
+<p>这里 <latex>z_t^r</latex> 是第 <latex>r</latex> 趟循环后位置 <latex>t</latex> 的状态，<latex>F_t</latex> 是该位置的更新映射，<latex>z_{&lt;t}^{r-1}</latex> 是上一趟循环里所有严格前序位置的状态集合。位置 0 没有前序需要等待，第一趟就落在固定点；位置 <latex>t</latex> 只需要前一趟里已经稳定的 <latex>t</latex> 个前序，所以 <latex>r-1 \ge t</latex> 就够。归纳下去，第 <latex>t</latex> 个位置在 <latex>r = t+1</latex> 时就已经严格等于无限展开的固定点。</p>
+
+<p>论文的定理证明把第一趟输出当作任意初值处理，因此只保证位置 0 在第二趟才与固定点一致，整个界保守地写成 <latex>r \ge t+2</latex>。官方代码的第一趟已经执行了同一个无前序映射 <latex>F_0</latex>，位置 0 在第一趟结束时就落在固定点上；归纳随之提前一格，实际界是 <latex>r \ge t+1</latex>。这不是论文的错误，而是它的证明策略保守了一格。</p>
+
+<p>我们在官方最小 U-MoLT 上用 float64、随机权重、序列长度 12 做了逐位置对照：单趟逐词递推与固定步数展开第一次完全一致的 loop 数严格排在对角线上，依次是 1 到 12；<latex>N = 13</latex> 时最大绝对误差为 0.0；全层反馈与稀疏 <latex>[0,2]</latex> 反馈（memory KV 仅从前三层即第 0、1、2 层回喂而非全体层，阶梯特性保持不变）都成立；greedy 生成逐位一致。随机权重足以检验计算图，因为这条等价性不依赖参数。</p>
+
+[[figure-anchor:molt:staircase]]
+
+<h3>三条约束各管什么：反事实消融</h3>
+
+<p>一个容易犯的误读是把三条约束都当成定理成立的必要条件。我们保持权重与输入不变，只改一处语义，做了三个反事实变体，看单趟递推与深展开从哪里开始分叉。</p>
+
+<table>
+  <colgroup>
+    <col width="180"/>
+    <col width="180"/>
+    <col width="150"/>
+    <col width="130"/>
+    <col width="150"/>
+  </colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray">变体</th>
+      <th background-color="light-gray">逐位置首次匹配</th>
+      <th background-color="light-gray">N=13 最大误差</th>
+      <th background-color="light-gray">greedy 一致</th>
+      <th background-color="light-gray">与 baseline 输出偏差</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>baseline</td><td>1 到 12</td><td>0.0</td><td>逐位一致</td><td>0</td></tr>
+    <tr><td>残差回喂</td><td>只剩位置 0</td><td>0.935</td><td>0%</td><td>0.935</td></tr>
+    <tr><td>放宽到 <latex>j \le t</latex></td><td>除位置 0 外 14 轮内无匹配</td><td>0.372</td><td>逐位一致（巧合）</td><td>0.372</td></tr>
+    <tr><td>关掉 depth bank</td><td>1 到 12</td><td>0.0</td><td>逐位一致</td><td>0.601</td></tr>
+  </tbody>
+</table>
+
+<p><b>embedding restart 是第一条必要条件。</b>把每一趟的起点从 embedding 换成上一趟的残差，位置 0 仍然匹配——第一趟没有前序残差可接——但位置 1 起两条 schedule 永久分叉，<latex>N = 13</latex> 时最大误差 0.935，greedy 完全分叉。同位置跨 loop 依赖一回来，单趟解码就不成立。</p>
+
+<p><b>strict-prefix mask 是第二条。</b>把 unroll 侧的 memory 读取放宽到 <latex>j \le t</latex>，而 recurrent 侧的缓存天然只有 <latex>j &lt; t</latex>，两条 schedule 的可见域不再相同；除位置 0 外，14 轮内没有任何位置达到 <latex>10^{-8}</latex>（14 轮内不再匹配），logit 最大误差 0.372。但 greedy 仍然逐位一致——这是一个方法论警告：<u>生成结果的一致不是等价性的充分证据，必须看 logit 误差。</u></p>
+
+<p><b>depth bank 不参与定理，它管的是内容。</b>关掉 depth bank 之后，<latex>t+1</latex> 的逐位等价仍然成立（最大误差 0.0），但模型的输出整体偏离 baseline 0.601，位置 0 的注意力输出归零。Depth bank 不参与跨位置三角性；它负责把当前词的 local KV 放进同一 softmax，让第一趟 loop 在位置 0 也有内容可读。换句话说，两条约束决定三角等价是否成立，第三条决定当前位置能否拿到内容与质量。</p>
+
+[[figure-anchor:molt:constraints]]
+
+<p>这张图里，baseline 与“关掉 depth bank”都保留 <latex>t+1</latex> 阶梯，残差回喂只剩位置 0，放宽 mask 则整片不收敛。注意“关掉 depth bank”的图与 baseline 几乎一样：这张图量的是 schedule 等价，不是质量；它的输出与 baseline 的 0.601 偏差在图上不会显示。</p>
+
+<h3>更多训练 loop 能否换来更好的固定点</h3>
+
+<p>论文对单趟递推能够超越训练视野（beyond the training loop horizon）寄予厚望，但这里潜藏着两个完全独立的命题：一个是代数层面的等价性是否成立，另一个是单趟递推逼近的固定点表征质量究竟如何。前者是图结构的数学必然，后者是优化动力学在真实语料上的经验结果。我们在 WikiText-2 缓存语料上对官方最小 U-MoLT（10.3M 参数、词表 4096、序列长度 256、批大小 16）设定严格一致的两千万 token 训练预算（4882 步，AdamW 学习率 3e-4，余弦退火，Tesla T4 耗时 737 秒与 1452 秒），对比了训练循环数 <latex>N_{\text{train}} = 1</latex> 与 <latex>N_{\text{train}} = 2</latex> 的固定点演化。</p>
+
+<blockquote>
+  <p>To our knowledge, MoL decoding is the first single-traversal scheme that runs looped Transformers beyond the training loop horizon. By reading cached prefix memory KV alongside current-loop local KV, it halves shared-stack decoding traversals relative to fixed 2-loop decoding.</p>
+</blockquote>
+
+<p><b>训练视野换来的主要不是单趟前向质量的微调，而是一个真正值得收敛的收缩映射。</b>在 <latex>N_{\text{train}} = 1</latex> 下，模型最终循环的验证交叉熵为 3.7011，但单趟递推骤升至 5.4589，固定点比原生单趟输出劣了 1.76 nat；评测期展开 1 到 12 趟循环的损失轨迹从 3.701 逐级恶化，在第 4 趟达到 5.638，最终停留在 5.498，且单趟递推与原生输出的贪心一致率仅有 41.7%。多训练一趟循环到 <latex>N_{\text{train}} = 2</latex> 时，训练后两趟前向输出的验证交叉熵仅微幅改善 0.047 nat（3.701 降至 3.654），但单趟递推走向的固定点却整整移动了 1.91 nat（5.459 降至 3.544）——两者变动幅度之比高达约 41 倍（<latex>1.91 / 0.047 \approx 41</latex>），表明训练循环深度对不动点位置的重塑效应远远超过其对前向单次输出的影响。此时 1 到 12 趟循环的展开轨迹完全走平（从 3.660、3.654 一路稳定在 3.658），固定点比模型自身两趟展开的输出进一步改善 0.11 nat，单趟递推与深度展开（32 趟，即 greedy 检验所采用的循环展开步数）的贪心一致率达到 100.0%（与原生两趟一致率为 47.9%）。<u>在已测的这两个单元中，跨循环展开在 N=1 时迅速漂移出高质量分布，而在 N=2 处开始显现收缩性；更深循环下的演化趋势尚无数据。</u></p>
+
+[[figure-anchor:molt:loop-depth]]
+
+<h3>精确性会在哪里失效：训练后权重、长序列与 float32</h3>
+
+<p>在确认了等价性与质量可以脱钩之后，第三个关键问题是代数恒等式在训练后的非理想权重上、面对长上下文与低精度舍入时从哪里开始失效。我们加载上述两千万 token 训练所得的真实权重，在 CPU 上按测试顺序对序列长度与数值精度构成的网格展开核验。</p>
+
+<p>在序列长度 <latex>T = 12</latex>、截断容差 <latex>10^{-8}</latex> 的 float64 设定下，展开至 <latex>N = T + 1 = 13</latex> 步与单趟递推的最大 logit 绝对误差严格为 0.0，持续匹配阶梯严格呈现为 1 至 12 的对角递进，贪心生成达成 100.0% 逐位匹配。此时单趟递推耗时 2026 毫秒对比深度展开的 8164 毫秒，单 token 键值缓存为 12288 字节。将序列长度拓展至 <latex>T = 64</latex>（展开步数 <latex>N = 65</latex>）时，float64 上的最大 logit 绝对误差依然为 0.0，16 步贪心生成一致率保持 100.0%，单趟递推耗时 25014 毫秒对比深度展开的 72998 毫秒。</p>
+
+<p><b>当精度降至 float32 并拉长到 <latex>T = 128</latex> 时，误差在浮点舍入层面显现，但离散生成保持完整。</b>在 <latex>T = 128</latex>、展开 <latex>N = 129</latex> 步下，单趟递推与深度展开的最大 logit 绝对误差上升至 <latex>1.121 \times 10^{-5}</latex>。单精度乘加在百步递归累积中的次序微扰打破了严格的零误差；但这一量级的微扰远未触及 softmax 的相对序翻转，16 个新 token 的贪心生成依然保持 100.0% 逐位一致。此时单趟递推耗时 14715 毫秒（展开为 33530 毫秒），单 token 键值状态降至 6144 字节。加速比从 <latex>T = 12</latex> 的约 4 倍下降到 <latex>T = 128</latex> 的 2.3 倍，这是因为深度展开的单 loop 开销在更长的序列上被逐渐摊薄。实证表明，该结构在训练后权重上具备极高数值韧性：浮点误差只停留在底噪量级，不影响最终的单趟生成结果。</p>
+
+<h3>横向对照：LPT 共享记忆，但保留顺序解码</h3>
+
+<p>循环预测 Transformer（Looped Prediction Transformer，LPT）也在问“loop 之间传什么”，但它的答案不是把记忆递归化，而是把第一趟写下的 KV 缓存冻结，后续趟只读它加一个短窗口。它保留了残差反馈，所以每个 token 推理时仍要顺序跑 R 趟；换来的是一条质量—内存前沿：五趟循环的 hybrid 变体在 FineWeb-Edu 上比同尺寸标准 Transformer 低 1.12–1.82 的验证困惑度，同时少用 76–79% 的上下文内存。</p>
+
+<blockquote>
+  <p>Sharing memory does not cost quality and instead improves it.</p>
+</blockquote>
+
+<p>这两条路线的差别不在“共不共享 KV”，而在记忆是冻结的快照还是递归的再投影。LPT 的第一趟写下的是只读快照，后面的趟在它上面做精修；MoLT 的每一趟都把上一趟的输出重新投影成 memory KV，单趟解码时这份记忆等价于早期 token 的稳定解，会随着前缀递归继续精化。LPT 还发现共享记忆是一条梯度高速公路：后面的趟通过它把梯度直接送回第一趟，封掉这条路，模型仍能读共享记忆，但质量与稳定性都掉了。MoLT 代码里有一个跨 loop 梯度分离的开关；论文在 S-size 配置表里比较过开放梯度与分离梯度，但没有把它与 LPT 的 gradient highway 直接对照。</p>
+
+<h3>可复现的部分：最小 U-MoLT 与 10.3M 探针</h3>
+
+<p>官方仓库只放出最小 U-MoLT、MoLA 的 Triton kernel、S-size 配置与单测，没有 MoLT-R、MoLT-KV、MoL-Hybrid，也没有预训练 recipe 与 checkpoint，论文报的 400B token 质量与 H20 延迟因此没有外部对照。能跑的是 10.3M 参数的最小实现：我们在 WikiText-2 上以两千万 token 一档训练了 N=1 与 N=2，开放梯度与 N=4 两格没有跑完。两档的单趟等价性都精确成立，最大 logit 误差 0.0，差别只在固定点落在哪里。这条对照说明，决定单趟解码可用性的不是那个等式，而是训练时程把循环映射推到了哪个不动点。</p>
+
+<h1>定长记忆的读出：匹配滤波把擦除预算换回来</h1>
+
+<p>线性注意力把历史压进一个定长矩阵，训练线性、推理常数内存。真正决定它能记多远的，往往不是矩阵有多大，而是读的时候怎样给各行加权。Muir 的切入点是：如果读出按信噪比匹配，写入端就不必用重擦除来压干扰，记忆时程可以更长。</p>
+
+<h2>Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout</h2>
+<p>Tushaar Gangavarapu、Gil Tabak、Clemens JS Schaefer（2026）· <a href="https://huggingface.co/papers/2611.08376">HF</a> · <a href="https://arxiv.org/pdf/2611.08376">PDF</a></p>
+
+<h3>问题：无权重读出被慢行主导，倒逼写入端过度擦除</h3>
+
+<p>GDN-2 给每个通道独立的衰减、擦除与写入门控，但读出仍然是无权重的 <latex>\mathbf{o}_t = \mathbf{S}_t^\top \mathbf{q}_t</latex>。通道级衰减让慢行在成百上千步里积累出比快行大一个数量级的范数；无权重读出被这些慢行主导，快行记录的局部精细关联被淹没。模型为了压住干扰，只能在写入端加重擦除；而重擦除会缩短所有通道的有效记忆时程，把远处的关键信息提前洗掉。</p>
+
+<blockquote>
+  <p>slow-decaying state rows accumulate much larger norms than fast rows, dominating unweighted readout and forcing stronger write-time erasure to suppress interference.</p>
+</blockquote>
+
+<p>这句话是整篇论文的论证起点：状态不是装不下过去，而是被粗糙的读出倒逼着过度擦除。Muir 没有再改写入规则，而是在读出侧加了第五个通道级门控 <latex>\boldsymbol{\gamma}_t</latex>，按信号存活率与行噪声能量的比值给每一行加权。</p>
+
+<h3>机制：行能量闭式解与匹配滤波增益</h3>
+
+<p>在平稳独立同分布的输入流、行间不相关与二阶矩闭合条件下，第 <latex>j</latex> 行的期望稳态能量有一个闭式解：</p>
+
+<latex>m_j^* = \frac{c_j \sigma_v^2}{1 - \lambda_j + 2 \lambda_j \bar{b}_j c_j}</latex>
+
+<p>其中 <latex>c_j</latex> 是键向量在该通道的平均能量占比，<latex>\lambda_j</latex> 是衰减因子的二阶矩，<latex>\bar{b}_j</latex> 是平均擦除强度。分母里的 <latex>2 \lambda_j \bar{b}_j c_j</latex> 是擦除贡献的额外阻尼：对衰减极慢的行，有效时程不再由 <latex>\lambda_j</latex> 决定，而是由擦除率决定。这就是“重擦除必然缩短长程记忆”的定量形式。</p>
+
+[[figure-anchor:muir:row-energy]]
+
+<p>在滞后 <latex>\ell</latex> 步的检索任务里，读出误差可以拆成信号恢复的偏差平方与残余噪声的方差之和。记 <latex>\bar{a}_{\ell,j}</latex> 为信号在第 <latex>j</latex> 行的存活率，<latex>c_j</latex> 为该行对单位范数查询的响应增益，<latex>m_j^*</latex> 为该行的噪声稳态能量，则</p>
+
+<latex>L_\ell(\boldsymbol{\gamma}) = \sigma_v^2 \left(1 - \sum_j \gamma_j c_j \bar{a}_{\ell,j}\right)^2 + \sum_j \gamma_j^2 c_j m_j^*</latex>
+
+<p>对 <latex>\gamma_j</latex> 求偏导并令其为零，最优增益为 <latex>\gamma_j^* \propto \bar{a}_{\ell,j} / m_j^*</latex>：信号在该行存活得越久、该行噪声越低，就该给它越大的权重。这就是匹配滤波。若只能用一个静态的 <latex>\boldsymbol{\gamma}</latex>，在几何滞后分布下存活因子本身对滞后呈几何衰减，对时程边缘化后的匹配滤波器退化为行范数的单次幂，从而得到一条分数幂律，指数 <latex>p</latex> 在 0（单位增益）与 1（全白化）之间；全白化会放大已经失去信号的快行噪声，单位增益又放任慢行压过快行，最优解落在中间。</p>
+<p>图 7 在平稳流上扫描擦除率，考察读出增益究竟能换来多少收益：在平均滞后 27 步时，单位增益的最优擦除率为 0.7，而引入匹配滤波不仅在更低的擦除率 0.5 处即达到更低的检索误差，且随时程拉长，最佳擦除率自身进一步下移至 0.3。</p>
+
+[[figure-anchor:muir:mse-mu]]
+
+[[figure-anchor:muir:block]]
+
+<p>论文 Figure 3 的 (b) 是这套机制在架构里的样子：衰减、擦除、输出、写入、读出五个门控从同一个低秩投影分出；读出增益 <latex>\gamma_t</latex> 在 query 侧逐通道缩放，初始化时退化为单位读出。它不是一个额外的注意力层，而是把已有的读出乘上一个按行信噪比分配的增益。</p>
+
+<h3>行能量闭式解为何低估 11%：被略去的跨行耦合项</h3>
+
+<p>行能量律的误差是一个可以直接检验的常数：把 Prop 3.4 的递推在平稳流上跑出来，实测行能量与闭式预测的比值中位数是 1.119，闭式解系统性低估约 11%，而两者的秩相关是 1.0000、对数皮尔逊 0.99998。闭式解的行间比例是对的，绝对水平低约 11%。</p>
+
+<p>论文在理论推导中已经给出了含有 <latex>\sigma_v^2/(1-A)</latex> 的修正形式；我们的实证工作在于对该项做出了精确的数值核验。第 <latex>j</latex> 行的递推含有一个所有行共享的标量 <latex>\sum_i \bar{b}_i^2 c_i \lambda_i m_i</latex>，它把每行的能量耦合到全体；Prop 3.4 原文正文把它当成与行无关的常数吸收进 <latex>\sigma_v^2</latex>，理由是它不改变行间的相对比例。它确实不改比例，但它改总量。这个耦合是秩一的，理论补充推导给出的修正形式不丢掉此项：把行能量写成 <latex>\mathbf{m} = \mathbf{D}\mathbf{m} + \mathbf{c}(Q + \sigma_v^2)</latex>，其中 <latex>\mathbf{D}</latex> 是对角衰减、<latex>Q</latex> 是那个共享标量，解得 <latex>Q = A\sigma_v^2/(1-A)</latex>，<latex>A = \sum_j \bar{b}_j^2 c_j^2 \lambda_j/(1-D_j) = 0.1115</latex>，于是总能量被抬高 <latex>1/(1-A) = 1.1255</latex>。我们对该修正解做了数值验证：实测中位比值为 1.1192，修正预测值为 1.1255，中位数之比的偏差仅为 0.57%（各行相对误差的中位数为 0.68%）。</p>
+
+<p>闭合里的 <latex>E[k_i^2 k_j^2] \approx c_i c_j</latex> 还可以再收紧一步。实测行能量在 0.017 到 0.881 之间，跨 51 倍；补上秩一耦合的逐行中位相对误差为 0.68%，换成生成器的经验四阶矩后降到 0.30%、最大 2.2%，那 51 倍的展布被完整复现。数值证据表明，理论补充给出的修正解与高阶矩闭合完全解释了初始预测的整体偏低。</p>
+
+[[figure-anchor:muir:row-energy-correction]]
+
+<h3>写/擦除敏感度比 13× 不是普适常数</h3>
+
+<p>论文用敏感度不对称来正当化秩分配：写入门控 128 秩、擦除门控 64 秩。论文 Table 3 在 166M 模型上量到写/擦除敏感度比 13.2（GDN-2）与 13.3（Muir）。这是全文最关键的经验事实之一，也是最容易被读错的一个——它量的是对门控 logit 的敏感度，不是对门控取值的敏感度。</p>
+
+<p>在擦除门控的各向同性微扰下，状态的期望方差改变量为各衰减行能量按键能量加权的和 <latex>\sum_j k_{t,j}^2 \|\hat{\mathbf{S}}_{t,j,:}\|_2^2</latex>，而写入门控的对应量仅为值向量的范数平方 <latex>\|\mathbf{v}_t\|_2^2</latex>，两者的比值即本段测量的理论对象。把 Prop 3.1(ii) 的恒等式直接在 E.1 平稳流上量出来（键值维度 64，擦除率 0.6，3000 步、前 800 步不计、4 个种子）：在均匀键分布下敏感度比为 3.31，而在 E.1 幂律基线（s=0.25）下为 3.27；各向同性扰动下比值为 3.271，换成全 1 方向的扰动（等价于门控共享偏置整体平移）比值为 3.245，两者仅差 0.78%，说明这条流上跨行相干项很小，恒等式本身是干净的。</p>
+
+<p>三个反事实把这个比值钉在它真正依赖的量上。把 SiLU 尾部锐度从 0.75 调到 3.0，比值 3.28 到 3.27；把 80% 的坐标清零再归一化，比值 3.29。论文归因里最直观的两个量——键激活的稀疏性与非线性锐度——都不改变这个比值。真正决定它的是键能量在通道上的展布：均匀键（参与比 64）给 3.32，幂律倾斜到参与比 13.8 时降到 2.61。</p>
+
+<p>把参与比固定为 13.8、只把键能量从快衰减行搬到慢衰减行，实测 2.614 与 2.598，几乎不动；同一个配置喂给闭式，预测从 1.40 跳到 16.84，差 12 倍。闭式里 <latex>c_j</latex> 与 <latex>\lambda_j</latex> 的配对项描述的不是实际机制。</p>
+
+<p>同一个键既写又擦，键能量大的行被擦得更狠，稳态行能量会自己退让；因此 <latex>\sum_j k_j^2 \|\hat{\mathbf{S}}_j\|^2</latex> 只对“能量有多集中”敏感，对“能量落在哪一行”几乎不敏感。推导失效的根源在于时间联合统计量 <latex>E[k^2\|\mathbf{S}\|^2] \neq E[k^2]E[\|\mathbf{S}\|^2]</latex> 的不可分离性——无论闭式公式还是带入实测行能量的 plug-in 估计（后者预测比仍跳变 2.6 倍，即 2.310 对比 6.026，而实测仅变动 0.6%），都因忽略了键与状态间的时域相关而失效。这和上一节是同一件事的两面：那个闭合在典型配置下只差 11%，一旦配对偏离就崩。</p>
+
+<p>13× 本身并不是一个普适常数：论文自身报告的逐层敏感度比在 2.5 到 29.7 之间大幅跨越，几何均值在 GDN-2 上为 11.9、在 Muir 上为 11.0，而正文引述的 13.2 仅仅是算术均值。把 13× 拆成两个因子：门控取值的几何比 3.3，乘上 logit 到取值的雅可比比 <latex>\sigma'(z_w)/\sigma'(z_b)</latex>。要凑到 13.2，这个比需要约 4.0——例如写入门控 logit 在 0 附近（<latex>\sigma' = 0.25</latex>）、擦除门控 logit 在 2.6 附近（<latex>\sigma' = 0.0625</latex>）。两个 logit 的实际分布无法检查，没有 checkpoint；但结论不依赖具体数值：13× 里有一大半来自擦除门控的饱和，而不是来自键的稀疏。论文采用 2:1 的秩分配是基于 SVD 截断与门控冻结消融（834M 下 <latex>\Delta\text{NLL}_w/\Delta\text{NLL}_b = 14.5\times</latex>）做出的经验取舍，我们的探针表明该敏感度比具有强烈的平台与激活分布依赖性。</p>
+
+[[figure-anchor:muir:sensitivity]]
+
+<h3>静态读出增益的适用边界：最优指数随 horizon 走低</h3>
+
+<p>静态匹配滤波只剩一个可调形状：<latex>\gamma_j \propto \rho_j^{-p}</latex>，<latex>p = 0</latex> 是单位增益，<latex>p = 1</latex> 把各行 RMS 拉平。论文的 Corollary 3.8 对滞后分布取平均，给出一条分数幂律，指数随 horizon 单调下降——horizon 越长，越该放弃精细加权。我们把 <latex>p</latex> 当自由参数扫描（0 到 1.2，步长 0.02），在每个 horizon 上找 MSE 最小的 <latex>p^\ast</latex>，再和 Corollary 3.8 的静态增益实际对应的指数对齐。几何族 15 个 horizon（跳过 H=5）、双峰与幂律各 16 个、6 个种子、12000 步，前 4200 步不计。</p>
+
+<p>几何滞后族（15 个 horizon，跳过 H=5）：实测最优点 <latex>p^\ast</latex> 从 <latex>H = 7</latex> 的 0.56 单调降到 <latex>H = 76</latex> 的 0.14、实现滞后 107 步时的 0.10、以及 <latex>H = 1000</latex> 的 0.00。这条族的绝对收益衰减极快：相对单位增益的 MSE 降幅从 9.8% 迅速跌落到 <latex>H = 76</latex> 的 0.05% 与 <latex>H = 1000</latex> 的 0.00%（具体演化见图 11）。</p>
+
+<p>这里必须严格区分论文涉及的两个不同对象：论文自身的局部闭式加权公式（理论加权指数）在 <latex>H = 7</latex> 下给出 1.79，远高于实测最优点 0.56，随后随时程平缓下降（<latex>H = 27</latex> 时 1.32，<latex>H = 107</latex> 时 0.65，<latex>H = 1000</latex> 时 0.10），始终保持为正；两者之比 <latex>p^\ast/p_{\text{theory}}</latex> 沿 <latex>H = 7 \dots 1000</latex> 从约 0.3 持续跌落至 0，呈现系统性衰减而非固定比例。作为对比，论文边缘化所得的通道静态滤波器，在跨通道拟合为单一幂律时，其对数斜率在 <latex>H = 7</latex> 时为 1.08，在 <latex>H \approx 76</latex> 附近穿过零点（−0.07），并在 <latex>H = 1000</latex> 负向加深至 −0.78。核心的物理对照是实测最优点大幅低于论文局部公式的预测；而静态拟合斜率在长时程下的正负号翻转，属于单一幂律强行拟合滤波器形状带来的拟合性质，并非论文闭式公式自身的符号行为。</p>
+
+<p>双峰滞后族的 <latex>p^\ast</latex> 走 U 形：<latex>H = 7</latex> 时为 0.58，<latex>H = 20</latex> 时降至 0.48，随后强劲反弹，在 <latex>H = 213</latex> 时达到 1.02，并在 <latex>H \ge 301</latex> 时保持在 1.04；论文公式给出的理论指数则从 1.87 降至 0.18（静态拟合斜率从 1.27 降至 −0.68）。这是三族里收益最大的一族，MSE 相对单位增益降低 5.2%–22.7%，且收益在长 horizon 上回升——多时程混合下，长 horizon 的最优策略是接近全反比的加权，不是放弃加权。</p>
+
+<p>幂律滞后族最平：<latex>p^\ast</latex> 在 0.60–0.66 之间，跨 200 倍 horizon 几乎不动；论文理论指数从 1.79 降至 0.10（静态拟合斜率从 1.08 降至 −0.79）。收益从 18.0% 衰减到 0.4%。</p>
+
+<p>三族放在一起，静态增益的收益只在两个角落显著：多时程混合（双峰），和短 horizon（<latex>H</latex> 在 20 以内）。不同滞后族的最优增益衰减速率各异：几何族在 horizon 拉长后最优点迅速退化成单位增益，匹配滤波形同虚设；但幂律族即便在长达 <latex>H = 425</latex> 的时程下依然保留 <latex>p^\ast \approx 0.62</latex> 以及 2%–6% 的相对收益，说明增益红利的衰退速度高度依赖于滞后分布本身的族系特性。论文自己也承认静态读出在训练长度之外会失效，并建议用滑窗注意力兜底；这个扫描把“失效”量化了——在单峰几何分布下，它在 <latex>H</latex> 过百之后把最优 <latex>p</latex> 直接压到 0 附近。</p>
+
+<p>还要看清一条不对称：论文静态滤波器的参数化形式仅以平均时程驱动，对滞后族形状的自适应能力有限，而实测最优点对族形态的依赖要强得多——同样在平均滞后 107 附近，几何族要 0.10，幂律族要 0.62，双峰族要 1.02。仅凭一个滞后分布的平均时程，并不足以决定该给各行多少权重。</p>
+
+[[figure-anchor:muir:p-h]]
+
+<h3>架构与 kernel：五个门控共用一个低秩投影</h3>
+
+<p>五个门控的秩不是均匀分配的：衰减与擦除各 64，输出、写入与读出各 128，总秩 512，正好是两个 256 列的分块，前向投影可以填满矩阵瓦片而不补零。省下的门控参数回填给前馈网络（Feed-Forward Network，FFN）：在 2,048 隐藏维度下，每层省下约 7.34M，前馈宽度从 5,888 扩到 7,680，增幅 30.4%。</p>
+
+[[figure-anchor:muir:ranks]]
+
+<p>底层算子另有一个数值问题：大分块训练为了打满矩阵阵列，把分块长度扩大到 256；在这个尺度下，快衰减通道跨块累积的衰减系数会剧烈跌落，双精度参考测量里低至 <latex>1.26 \times 10^{-147}</latex>，远低于单精度浮点的表示下限。朴素的跨块分解直接用除法还原相对衰减，这些项在单精度下早已下溢为零，除以零便在块内制造出 75.4% 的无穷大与无效非有限值。Muir 用边界枢轴把跨块衰减拆成两个落在零到一之间的相对因子，指数差被限制在一个块的衰减范围内，求逆后仍是有限数；数值探针里非有限条目降到 0%，对双精度参考的最大相对误差 6.1e-8。</p>
+
+<h3>横向对照：Kimi Linear 用 3:1 混合全注意力绕开纯递推</h3>
+
+<p>Kimi Linear 的 Kimi 增量注意力（Kimi Delta Attention，KDA）也在解同一个干扰问题，但路线不同。KDA 保留了 delta rule 的擦除—写入骨架，把衰减做成通道级 <latex>\boldsymbol{\alpha}_t</latex>，而擦除/写入强度 <latex>\beta_t</latex> 仍是标量；读出仍是无权重的 <latex>\mathbf{o}_t = \mathbf{S}_t^\top \mathbf{q}_t</latex>。它没有在读出侧做匹配滤波，而是把长程检索的压力交给 3:1 的全多头潜变量注意力（Multi-Head Latent Attention，MLA）混合层：三层 KDA 夹一层全注意力，用少量精确注意力绕开纯递推的记忆瓶颈。</p>
+
+<blockquote>
+  <p>Long-context retrieval remains the primary bottleneck for pure linear attention, we therefore hybridize KDA with a small number of full global-attention layers.</p>
+</blockquote>
+
+<p>这条坐标给 Muir 划出了一个边界：匹配滤波的增益主要钉在“纯递推、且任务要求跨滞后精确抽取”的场景；一旦付得起 25% 的全注意力，压力被分流，读出几何的边际价值就会下降。两条路线还在解同一个数值问题：KDA 把擦除与写入绑到 key 上，避免细粒度门控的除法下溢；Muir 用边界枢轴分解绕开同一类下溢。一个从算子结构上消除除法，一个从分块因式分解上绕开除法。</p>
+
+<h3>可复现的部分：合成检索与 kernel 数值</h3>
+
+<p>论文没有公开代码与 checkpoint，1.34B 的语言模型数字、TPU7x 吞吐与百万 token 检索都停在论文自报。能独立复现的是合成检索与 kernel 数值：行能量律、匹配滤波的排序、擦除与读出的替换方向。在 1.34B 的 20.4 mnat 总增益里，17.1 mnat 来自门控压缩后回填的前馈网络，读出本身只占 3.3 mnat（16%）——匹配滤波的价值集中在 LAMBADA、TriviaQA、多跳与多 needle 这类依赖上下文的抽取，而不在普通困惑度。</p>
+
+<p>论文的 13.2 倍写/擦除敏感度比是门控 logit 尺度的量；在平稳流上按门控取值测量是 3.31（均匀键）与 3.27（E.1 基线），差出来的部分对应 Sigmoid 饱和，没有训练后的 logit 分布就只能算到这一步。行能量律那 11% 的系统性低估来自被略去的秩一跨行耦合，补上后逐行中位误差 0.68%、换经验四阶矩后 0.30%。闭式对“慢时程落在哪个通道”的敏感并不成立：根源是时间联合统计量 <latex>E[k^2\|\mathbf{S}\|^2] \neq E[k^2]E[\|\mathbf{S}\|^2]</latex> 不可分离，换成实测行能量的 plug-in 仍会预测 2.6 倍跳变，实测只动 0.6%。</p>
+
+<p>论文附录的端到端学习门控探针我们跑过，它没通过自己的负对照：留出集读取准确率 1.4%–1.9%（随机水平 1.56%），训练交叉熵 5e-4，模型记住了固定的 32 条序列。擦除与读出的联合替代因此在学习门控层面没有证据，目前只有固定门控的平稳流结果。</p>
+
+<h1>跨主题观察：结构收益与训练/配方收益要分开计价</h1>
+
+<p>MoLT 的固定点比它自己的第一趟差 1.76 nat；Muir 用来分配秩的 13 倍敏感度差，拆开只有 3.3 倍来自键的几何。两处结构都精确成立，也都只兑现了承诺的一部分：MoLT 的代数等价是真的，可它保证的不动点由训练时程而非定理决定；Muir 的闭式读出增益是真的，可它预测的收益曲线比实测最优点更陡，对滞后族的形状也不够敏感。</p>
+
+<p>把两条线并排看，可迁移的判据是把结构换来的收益与参数预算、训练配方换来的收益分开计价。Muir 在 1.34B 上的总增益 84%（20.4 mnat 中的 17.1）来自门控压缩后回填的前馈网络，读出本身只占 16%（3.3 mnat）；MoLT 的固定点质量在这两档里随训练时程移动，而不随定理移动。</p>
