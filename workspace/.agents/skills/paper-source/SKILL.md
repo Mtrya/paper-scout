@@ -1,6 +1,6 @@
 ---
 name: paper-source
-description: "从配置的来源发现近期论文与研究文章候选,并获取精读文本。默认论文源是 Hugging Face Papers,科学空间是独立研究线索源。"
+description: "从配置的来源发现近期论文与研究博客候选,并获取精读文本。默认论文源是 Hugging Face Papers,博客源通过统一 RSS/Atom 订阅列表拉取。"
 user-invocable: true
 ---
 
@@ -51,38 +51,13 @@ hf papers search "<query>" --limit N
 
 结构化输出更易处理时,使用 `--format json`。
 
-## 发现源 B:科学空间 RSS
+## 发现源 B:研究博客订阅
 
-科学空间的近期文章由官方 RSS 获取:
-
-```bash
-python3 .agents/skills/paper-source/scripts/fetch-rss.py \
-  --source scientific_spaces \
-  --feed-url https://spaces.ac.cn/feed \
-  --canonical-host spaces.ac.cn \
-  --limit 10 > drafts/scientific-spaces-rss.json
-```
-
-按上次巡航日期向前留少量重叠时使用 `--since YYYY-MM-DD`,再按规范 URL 去重。输出保留文章 URL、发布日期、摘要和正文开头引用的链接;RSS 正文有截断,只用于发现与分诊,不用于精读。`spaces.ac.cn` 不可达时改用 `--feed-url https://kexue.fm/feed` 并保留相同的 canonical host,仍失败则跳过该来源并继续其他侦查。
-
-评论某篇论文的文章作为该论文的外部信号,相关论文按 arXiv id 去重;原创推导或系列文章可以独立成为研究线程,获取全文后遵循 `paper-deep-dive`。作者身份不替代质量筛选,也不给该来源设置每轮入选配额。
-
-### 全文与历史检索
-
-选中科学空间文章后,按 archive id 从非官方镜像 [`spaces-index`](https://github.com/caojiaolong/spaces-index) 获取 Markdown:
-
-```bash
-curl -fL "https://raw.githubusercontent.com/caojiaolong/spaces-index/main/data/articles/<archive-id>/article.md" -o "papers/<area>/<slug>-spaces-<archive-id>.md"
-```
-
-镜像的 `data/posts_classified.json` 可按需下载到 `drafts/`,用于关键词、引用论文与系列上下文检索;不要每轮克隆全站正文或重跑镜像抓取器。镜像尚未收录、正文校验失败或公式可疑时回科学空间原页。报告引用仍链接原站,不把镜像全文复制进报告或运行包。
-
-## 发现源 C:研究博客订阅
-
-以下博客只保留能稳定解析的 RSS/Atom 源。全部走同一个 `fetch-rss.py`,批量拉取后与论文池合并进同一份候选列表:
+以下研究博客只保留能稳定解析的 RSS/Atom 源(含科学空间)。全部走同一个 `fetch-rss.py`,批量拉取后与论文池合并进同一份候选列表:
 
 | source id | feed | canonical host |
 |---|---|---|
+| scientific_spaces | https://spaces.ac.cn/feed | spaces.ac.cn |
 | sander_ai | https://sander.ai/feed.xml | sander.ai |
 | lilianweng | https://lilianweng.github.io/index.xml | lilianweng.github.io |
 | bair | https://bair.berkeley.edu/blog/feed.xml | bair.berkeley.edu |
@@ -108,6 +83,7 @@ while IFS='|' read -r source feed host; do
     --output drafts/blog-rss.json \
     || echo "skip $source" >&2
 done <<'LIST'
+scientific_spaces|https://spaces.ac.cn/feed|spaces.ac.cn
 sander_ai|https://sander.ai/feed.xml|sander.ai
 lilianweng|https://lilianweng.github.io/index.xml|lilianweng.github.io
 bair|https://bair.berkeley.edu/blog/feed.xml|bair.berkeley.edu
@@ -124,13 +100,23 @@ deepmind|https://deepmind.google/blog/rss.xml|deepmind.google
 LIST
 ```
 
-单源失败就跳过该源继续,不要因为一条订阅挂了停掉整轮侦查;全部失败时退回 HF 与科学空间两路并说明缺口。博客条目的覆盖 id 用经 `--canonical-host` 归一的 URL,记法与科学空间的 `scientific-spaces:<archive-id>` 并列。
+单源失败就跳过该源继续,不要因为一条订阅挂了停掉整轮侦查(`scientific_spaces` 在 `spaces.ac.cn` 不可达时可改用备选地址 `https://kexue.fm/feed` 并保留相同的 `--canonical-host spaces.ac.cn`);全部失败时退回 HF 论文源并说明缺口。RSS 正文若有截断,只用于发现与分诊,不用于精读。博客条目的覆盖 id 默认用经 `--canonical-host` 归一的 URL;`scientific_spaces` 沿用既有 `scientific-spaces:<archive-id>` 记法。
 
-博客全文直接从原页读,不需要 MinerU;公式密集或需反复引用的文章存到 `papers/<area>/<slug>-<host>.md`,其余留在暂存区。摘要被截断时以原页为准。
+### 全文获取
 
-### 权重
+博客全文一般直接从原页读,不需要 MinerU;公式密集或需反复引用的文章存到 `papers/<area>/<slug>-<host>.md`,其余留在暂存区。摘要被截断时以原页为准。
 
-博客与论文进同一个候选池,共用同一套质量与兴趣筛选,不设每轮入选配额,也不因"是博客"加分或减分。区别只在交付形态:
+**科学空间全文与历史检索**:选中科学空间文章后,可按 archive id 从非官方镜像 [`spaces-index`](https://github.com/caojiaolong/spaces-index) 获取 Markdown:
+
+```bash
+curl -fL "https://raw.githubusercontent.com/caojiaolong/spaces-index/main/data/articles/<archive-id>/article.md" -o "papers/<area>/<slug>-spaces-<archive-id>.md"
+```
+
+镜像的 `data/posts_classified.json` 可按需下载到 `drafts/`,用于关键词、引用论文与系列上下文检索;不要每轮克隆全站正文或重跑镜像抓取器。镜像尚未收录、正文校验失败或公式可疑时回科学空间原页。报告引用仍链接原站,不把镜像全文复制进报告或运行包。
+
+### 权重与分诊
+
+博客与论文进同一个候选池,共用同一套质量与兴趣筛选——作者身份不替代质量筛选,不设每轮入选配额,也不因"是博客"加分或减分。评论某篇论文的文章可作为该论文的外部信号(相关论文按 arXiv id 去重),原创推导或机制剖析文章可独立成为研究线程(获取全文后遵循 `paper-deep-dive`)。区别只在交付形态:
 
 - 一篇写得极好的深度文章(原创推导、机制剖析、经得起追问的经验总结),纳入“推荐读原文”机制处理:在报告里给简短导读,说明好在哪里、正文该带着什么问题读,并附上原文链接,绝不作低质量压缩。
 - 其他博客文章与普通论文一样参与筛选,进入短名单或深度线程,不额外拔高。
