@@ -42,7 +42,7 @@ user-invocable: true
 
 ## 获取与阅读
 
-1. 通过 `paper-source` 获取论文(`hf papers read` 或 arXiv PDF + MinerU)或科学空间文章(RSS 发现,镜像 Markdown 或原页精读),把 Markdown 存到 `papers/<area>/<slug>-<id>.md`。
+1. 通过 `paper-source` 获取论文(`hf papers read` 或 arXiv PDF + MinerU)或研究博客文章(RSS 发现,原页精读或如科学空间的镜像 Markdown),把 Markdown 存到 `papers/<area>/<slug>-<id>.md`。
 2. 通读全文,包括附录;系列文章先读理解当前篇所必需的前作,不扩张成全系列通读。
 3. 识别作品的问题、声称的贡献、核心机制、关键证据,以及对本次巡航重要的问题。
 
