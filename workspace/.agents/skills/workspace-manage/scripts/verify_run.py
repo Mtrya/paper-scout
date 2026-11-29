@@ -124,11 +124,16 @@ def verify_thread(path: Path, errors: list[str]) -> None:
                 errors.append(f"{evidence_path}: must contain at least one non-empty file")
 
 
+def _preserve_newlines(match: re.Match[str]) -> str:
+    return "\n" * match.group(0).count("\n")
+
+
 def prose_lines(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
-    text = re.sub(r"<latex>.*?</latex>", "", text, flags=re.DOTALL)
-    text = re.sub(r"<pre\b.*?</pre>", "", text, flags=re.DOTALL)
-    text = re.sub(r"<code>.*?</code>", "", text, flags=re.DOTALL)
+    text = re.sub(r"<latex>.*?</latex>", _preserve_newlines, text, flags=re.DOTALL)
+    text = re.sub(r"<pre\b.*?</pre>", _preserve_newlines, text, flags=re.DOTALL)
+    text = re.sub(r"<whiteboard\b.*?</whiteboard>", _preserve_newlines, text, flags=re.DOTALL)
+    text = re.sub(r"<code>.*?</code>", _preserve_newlines, text, flags=re.DOTALL)
     text = re.sub(r'href="[^"]*"', "", text)
     return text.splitlines()
 
