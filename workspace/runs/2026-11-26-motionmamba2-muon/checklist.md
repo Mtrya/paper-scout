@@ -4,7 +4,9 @@
 - 运行 id:2026-11-26-motionmamba2-muon
 - 覆盖时段:2026-11-20 至 2026-11-26
 - 报告:runs/2026-11-26-motionmamba2-muon/report.docxxml
-- 飞书文档:https://fudan-nlp.feishu.cn/docx/LR4Hdb131odkwFxqC7JcxTKDnmg
+- 飞书文档:https://fudan-nlp.feishu.cn/docx/M4TNdDNu1ohBI5xj8fRcfmyqnch
+
+> 2026-11-29 重写版:按最新 report-compose 技能从头重写 `report.docxxml` 与图注;第一关(主线/事实/深度锐评)、第二关(独立冷读者顺序首读)与 `verify_run --mode prepublish` 均已通过。同日以全新飞书文档重发(5 张图全部插入、锚点已删除、私信已送达),发布契约勾选对应 2026-11-29 重写版交付;2026-11-26 首版文档 https://fudan-nlp.feishu.cn/docx/LR4Hdb131odkwFxqC7JcxTKDnmg 保持原样。
 
 ## 研究契约
 - [x] 报告前置的是从论文加外部信号中赢得的洞见,而不是论文内容的重组。
