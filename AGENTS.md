@@ -61,9 +61,9 @@ Each file has a distinct job. Do not let them bleed into each other.
 
 **`AGENTS.md`** (this file) — the coding-agent contract. How to maintain the repo without breaking the reading agent. No run-phase detail, no user preferences.
 
-**`prompt.txt` / `prompt-lite.txt`** — the run triggers (`full` and `lite` streams). Date (injected by `scout.sh`) plus the stream-scoped kick-off instruction. Stays thin: if you are adding more than a few lines, the content belongs in `workspace/AGENTS.md` or a skill instead.
+**`prompt.txt` / `prompt-lite.txt`** — the run triggers (`full` and `lite` streams). Date (injected by `scout.sh`) plus a concise, self-contained stream-scoped kick-off briefing that outlines the six run stages, skill pointers, and main-agent delegation discipline so weaker models stay on track without duplicating low-level skill procedures.
 
-**`workspace/AGENTS.md`** — the reading-agent contract. Identity, user preferences, policy, delivery destination, coverage-log rules. Concrete values, not templates. No method detail, no run-phase orchestration.
+**`workspace/AGENTS.md`** — the reading-agent contract. Identity, user preferences, subagent coordination discipline, policy, delivery destination, coverage-log rules. Concrete values, not templates. No method detail, no run-phase orchestration.
 
 **`workspace/.agents/skills/workspace-manage/SKILL.md`** — workspace layout, naming rules, artifact tracking, verifier script, cleanup policy, thread shapes (including reading-only `README.md` threads), and `runs/INDEX.md` coverage log with per-stream dedup.
 
@@ -131,7 +131,7 @@ Behavioral invariants:
 - A focused run skips any previously covered paper; a deep-experiment run skips papers with prior experiment-grade threads but may upgrade papers covered only by verification-grade threads or shortlist mentions.
 - `memories/MEMORY.md` is near-stable orientation, not a per-run retrieval map. Dated memory files hold typed `execution` and `hypothesis` entries with keywords and provenance. Retrieval doctrine lives in the memory skill: a hit is a prior with provenance that enters the thread's whiteboard brief, conflicting hits resolve by evidence discriminative power (never averaging), and refuting a prior is a run-time action recorded at write time via `updates`/`supersedes`.
 - The reading-agent contract is stable. Regenerating the prompts should not require changing `workspace/AGENTS.md`, and vice versa.
-- The prompts stay thin — run-scoped parameters only. `prompt.txt` names the `full` stream, `prompt-lite.txt` the `lite` stream; both streams share one writing quality bar and the same review gates.
+- The prompts stay concise and pointer-driven — outlining the stream-scoped goals, stage checkpoints, skill pointers, and main-agent delegation discipline without copying detailed skill procedures. `prompt.txt` names the `full` stream, `prompt-lite.txt` the `lite` stream; both streams share one writing quality bar and the same review gates.
 - One run produces one Feishu doc. Delivery is append-new, not update-existing.
 - Run packets stay light: `verify_run.py` enforces per-file (2 MB) and per-run (20 MB) caps and bans weights/checkpoints. Raw outputs live in the ignored workspace `code/` or are regenerable from preserved scripts.
 - A thread may consist of `README.md` alone when its evidence is reading, source tracing, cross-paper triangulation, or derivation; `code/` and `patches/` stay optional in every stream.
