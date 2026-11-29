@@ -22,7 +22,7 @@ GDN-2 的 fast-weight 视角把更新写成对 `||S − Diag(α)S_{t−1}||_F² 
 
 ### 三个理论命题
 
-1. **写入-擦除敏感度不对称（Prop 3.1）**：对擦除门 b 的扰动只通过 `k_t^T ((δb ⊙ k_t) Ŝ_t)` 进入状态；对写入门 w 的扰动是 `k_t^T (δw ⊙ v_t)`。在 isotropic 扰动下，擦除敏感度是 `Σ_j k_{t,j}² ||Ŝ_{t,j,:}||²`，写入敏感度是 `||v_t||²`。单位范数 key 的能量集中在少数通道（训练模型上 key participation ratio 只有 5.98–7.43 / 128），所以擦除门的有效自由度远低于写入门；实测写入/擦除敏感度比约 13×。
+1. **写入-擦除敏感度不对称（Prop 3.1）**：对擦除门 b 的扰动只通过 `k_t^T ((δb ⊙ k_t) Ŝ_t)` 进入状态；对写入门 w 的扰动是 `k_t^T (δw ⊙ v_t)`。在 isotropic 扰动下，擦除敏感度是 `Σ_j k_{t,j}² ||Ŝ_{t,j,:}||²`，写入敏感度是 `||v_t||²`。单位范数 key 的能量集中在少数通道（训练模型上 key participation ratio 只有 5.98–7.43 / 128），所以擦除门的有效自由度远低于写入门；论文实测 layer-wise 写入/擦除敏感度比 2.5–29.7×（几何均值 GDN-2 11.9× / Muir 11.0×，算术均值 ~13×）。
 2. **稳态行能量律（Prop 3.4）**：在平稳 i.i.d. 流、行间不相关、二阶闭合下，第 j 行的期望能量满足
    `m_j* = c_j σ_v² / (1 − λ_j + 2 λ_j b̄_j c_j)`，
    其中 c_j = E[k_{t,j}²]，λ_j = E[α_{t,j}²]，b̄_j 是平均擦除率。擦除项在分母里贡献 `2λ_j b̄_j c_j`，等价于给行能量加了一条额外的衰减通道；有效时程 `τ_eff,j = 1/(1−λ_j+2λ_j b̄_j c_j)`。慢行（λ→1）的 τ_eff 被擦除率钉住，而不是被 λ 钉住——这是“重擦除缩短记忆”的定量形式。
@@ -80,6 +80,8 @@ GDN-2 的 fast-weight 视角把更新写成对 `||S − Diag(α)S_{t−1}||_F² 
 
 这直接验证了论文 §4.2 的动机：不是 TPU 特有的工程怪癖，而是 C=256 时必然出现的浮点溢出；pivot 的修法是正确且有效的。TPU 吞吐数字仍然无法核验（无代码、无 TPU）。
 
+阶段 B 把这个单点扩成了相图（`code/kernel_phase.py`）：C ∈ {32,…,1024} × 每步衰减范围 −log α ∈ [0.1,4] × float32/float64。float32 的朴素分解在 C≥64、中等衰减就开始出 inf（C=256 时非有限值比例随衰减范围从 56% 升到 90%，全图最坏 97%）；float64 能撑到 C≈256–512（C≤128 或温和衰减下干净）；**boundary-pivoted 在全部 60 个格里非有限值都是 0%**。论文的 pivot 修法在整个相图上成立，不是只对 C=256 这一个点成立。图：`assets/muir-kernel-phase.png`（两张热图，颜色 = 朴素分解非有限值比例）。重跑：`python code/kernel_phase.py`（秒级）。
+
 ## 证据 3：实验与消融的“收益住在哪个格子”
 
 这是本线程最重要的二次判断。论文的 headline 是 “PPL 比 GDN-2 低 1.8–2.0%”，但把 Table 1/2 拆开看：
@@ -90,14 +92,48 @@ GDN-2 的 fast-weight 视角把更新写成对 `||S − Diag(α)S_{t−1}||_F² 
 - 匹配滤波的真正价值在**依赖上下文的读出**：LAMBADA 10.26 → 10.00，5-shot TriviaQA 16.52 → 19.32，Based 32.86 → 34.60；no-γ 在这些任务上几乎不比 GDN-2 好。多跳/多 needle 也一样：static γ 在 VT 上不如 unit，dynamic γ 才把 5-hop 链走通。
 - 1M passkey 的 90.0% zero-shot / 99.4% post-cooldown 是 **static γ + r_w=256** 的配置；full dynamic γ 为了 multi-lag 把 write rank 砍到 128，在 ≥64K 开始衰减。10M 流的“无漂移”也是条件性的：zero-shot static γ 在 32K 后 Δ_tail +0.017 nats，dynamic γ 把漂移压 3.6×；64K cooldown 后 static 漂移才消失。**同一篇论文里，1M 单 needle 与 10M 多 lag 是两个不同的最优配置，不能当成一个模型同时宣称。**
 
+## 阶段 B 证据 4：行能量律的 11% 常数被闭式钉死
+
+阶段 A 的遗留问题：实测行能量与 Prop 3.4 闭式 `m_j* = c_jσ_v²/(1−λ_j+2λ_jμc_j)` 的形状完全一致（Spearman 1.0，log-Pearson 0.99998），但整体差一个 ~11% 的常数——是自由缩放还是可计算的量？`code/row_energy_correction.py` 在同一批 E.1 数据（μ=0.6 的实测行能量、c_emp、λ）上把它钉死：
+
+- 实测中位比（实测/闭式）= **1.1192**（复现阶段 A 的 1.12）。
+- Appendix D.2 的扰动修正：σ_v² → σ_v²/(1−A)，A = Σ_i b̄²c_i²λ_iτ_eff,i。独立重算 A = **0.1115** → 修正因子 **1.1255**，与实测中位比只差 **+0.56%**。
+- 不做 c_ic_j 闭合，直接用实测四阶矩 κ_ji = E[k_j²k_i²]（12.8 万个 key 的样本）解精确线性系统 m = Mm + cσ_v²：中位相对误差 **0.30%**，最大 2.19%，bias +0.15%——残差量级与实测行能量自身的 Monte Carlo 噪声相当。
+- 三档预测的逐通道 log-Pearson 全部 ≥ 0.99998、Spearman = 1.0：闭式 0.1065（低估）、闭合修正 0.0068、精确系统 0.0030（中位 |相对误差|）。
+
+**判断变化**：这 11% 不是自由参数——D.2 的二阶扰动修正把它钉到 ±0.6%，精确四阶矩系统钉到 ±0.3%。Prop 3.4 从“形状对、差 11%”升级为“**常数被四阶矩闭合的残差解释，定律定量成立**”。图 `assets/muir-row-energy-correction.png`：(a) 三个预测 vs 实测的 log-log 散点（灰点=闭式整体压低，深色=精确系统贴 y=x）；(b) 按 τ_eff 排序的逐通道残差。重跑：`python code/row_energy_correction.py`（秒级，依赖阶段 A 的 `muir_probe.json`）。
+
+## 阶段 B 证据 5：写入/擦除敏感度比是平台相关的动力学量，不是闭式常数
+
+Prop 3.1 把单步状态更新的敏感度拆成：擦除门 b 的各向同性敏感度 `Σ_j k_j²‖Ŝ_j‖²`、写入门 w 的敏感度 `‖v_t‖²`。论文在训练 LM 上的 layer-wise 实测是 2.5–29.7×（几何均值 ~11×，算术均值 ~13×），并用 key participation ratio（GDN-2 7.43、Muir 5.98 / 128 通道）解释这个不对称。阶段 B 在 E.1 合成流（μ=0.6，d=64，3000 步 / burn-in 800 / 4 seeds）上问两个问题：这个比率由什么决定？论文的行能量闭式能不能预测它？`code/sensitivity_ratio.py` 按 Prop 3.1(ii) 的条件恒等式直接测，`code/sensitivity_assignment.py` 只置换“通道→衰减时间”的指派：
+
+- **恒等式成立**：isotropic 方向与共享偏置方向测得的擦除敏感度差 ≤1%（如 0.3027 vs 0.3055）——比率对扰动方向不敏感，论文按 isotropic 推导是自洽的。
+- **E.1 基线锚点**：s=0.25、p=1.6 的 key 生成器与论文 Appendix E.1 同构，论文给出 E[η_eff]=12.24，我们按同一生成器 Monte Carlo 得 12.236；该基线的实测写入/擦除比 = 3.27。
+- **比率对 key 分布钝感**：key 谱从全平（s=0，谱 PR=64）扫到 s=0.5（PR=44.9），比率只从 3.32 移到 3.14；s=1（PR=13.8）时 2.60–2.61；SiLU 锐度 p∈{0.75, 1.6, 3} 与坐标置零率 z∈{0, 0.5, 0.8} 几乎不动它（3.26–3.29）。整个扫描只跨 1.3×（2.60–3.32）。
+- **闭式预测跨 retention 指派失效（关键负结果）**：保持 key 谱不变（PR=13.81），仅把能量放到快行（descending）还是慢行（ascending）：行能量闭式 1/Σ_j c_j²λ_jτ_eff,j 预测 1.40 vs 16.8（差 12×），实测两者都是 ~2.6（擦除敏感度 0.3885 vs 0.3879，差 0.2%）；连用实测行能量的 plug-in Σ_j c_jλ_j m_emp,j 也给 2.31 vs 6.03，偏 2.3×。原因：E[k_j²‖Ŝ_j‖²] ≠ E[k_j²]·E[‖Ŝ_j‖²]——敏感度取决于 key 能量与行能量的时间联合统计，不是二阶谱 (c, λ) 的泛函。
+
+**判断变化**：Prop 3.1 的结构恒等式被数值钉住；但“写入/擦除比”是**平台相关的动力学量**——E.1 平台里 2.6–3.3×，论文 LM 平台里 ~13×（自身 layer-wise 跨 2.5–29.7×），两者不可直接互推。论文的低秩分配（f,b 秩 64；g,w,q 秩 128）靠的是 LM 内部的 SVD 截断与门冻结实验（ΔNLL_w/ΔNLL_b = 14.5×），不依赖比率的普适性。把 13× 当成可跨模型抄写的常数、或想用行能量闭式把它算出来，都不成立。图 `assets/muir-sensitivity-ratio.png`：(a) 闭式预测 vs 实测，同一 key 谱的两个 retention 指派（红点）偏离 y=x 线 12×；(b) 三条扫轴里什么动了、什么没动。重跑：`python code/sensitivity_ratio.py && python code/sensitivity_assignment.py && python code/plot_sensitivity.py`（秒级）。
+
+## 阶段 B 证据 6：p–H 关系成立，但“静态增益失效边界”依赖滞后分布
+
+Cor 3.8 预测静态增益的局部幂律指数 p(τ_eff) = 4τ_eff/(2τ_eff+H−1)。`code/p_vs_h.py` 在 E.1 流上扫 H ∈ {5,…,1000}（几何族跳过简并的 H=5、从 7 起）× 三种滞后分布（几何、双峰 {2,H} 各半、[2,4096] 上的幂律），每档用偶/奇步切分，对任意 γ = ρ^(−p) 拟合最优 p* 与 MSE：
+
+- 几何滞后：p\* 从 **0.56（H=7）单调降到 0.28（H=27）、0.04（H≈213）、0（H=1000）**——p 随 H 下降的预测方向被证实。
+- 但“静态增益什么时候失效”不是一个 H 值：几何滞后的最优静态增益相对 unit 的 MSE 优势在 **H≈14–20 就跌破 2%**（H=14 还有 2.9%，H=20 只剩 1.4%，H=27 时 0.7%，与阶段 A 的 mse-vs-μ 曲线平坦度一致）；双峰 {2,H} 的优势保持 ~9% 不消失（p\* 升到 ~1.04，即趋向全白化）；幂律滞后从 20.7%（H=5）缓慢衰减，H=425 时仍有 2.2%，H≈500 前后才穿过 2%，H=1000 只剩 0.4%。
+- Cor 3.8 滤波器自身的全局 log-log 斜率在大 H 处变负（退化为“只读慢行”）；局部公式 p = 4τ/(2τ+H−1) 在我们的参数区（擦除项 2μλc 与 1−λ 同量级，并非纯衰减主导）系统性高估全局 p\*。
+
+**判断变化**：p–H 的方向关系成立，但**静态增益的价值由滞后分布的形状决定**——单一典型尺度（几何）时 H≈15–20 就失效，重尾分布（幂律/双峰）在 H≈400+ 仍有 2–9% 的收益。这正好解释论文自己的现象：1M 单 needle（末端单一滞后）static γ 就够，10M 多 lag 流必须 dynamic γ。图 `assets/muir-p-vs-h.png`：(a) 三族 p\* 与 Cor 3.8 滤波器斜率随 H；(b) 静态增益优势与 2% 失效线。重跑：`python code/p_vs_h.py`（单核 ~2 min）。
+
 ## 判定与边界
 
 **已核验（推导 + 数值）**：
 
-- 行能量律的幂律形状在合成流上精确成立（Spearman 1.0），常数偏移 1.12 来自被丢掉的跨行耦合项。
+- 行能量律的幂律形状在合成流上精确成立（Spearman 1.0）；阶段 B 进一步把 11% 常数钉死：D.2 扰动修正 1/(1−A)（A=0.1115）与实测中位比 1.1192 差 0.56%，实测四阶矩的精确线性系统把中位残差压到 0.30%——剩余残差是 Monte Carlo 噪声量级。
+- 写入/擦除敏感度比（Prop 3.1）：条件恒等式的方向无关性验证到 ≤1%；但比率是平台相关的动力学量——E.1 合成流 2.6–3.3×、论文 LM ~13×（layer-wise 2.5–29.7×），且行能量闭式 1/Σc²λτ_eff 跨 retention 指派失效（预测 1.40 vs 16.8，实测均 ~2.6）。13× 不是普适常数，也不能由二阶谱闭式算出。
+- p–H 关系（Cor 3.8）方向成立：几何滞后下 MSE 最优指数 p* 从 0.56（H=7）单调降到 0（H=1000）；静态增益的失效边界依赖滞后分布（几何 H≈14–20、幂律 H≈500、双峰不失效）。
 - 匹配滤波/分数幂律的定性预测成立：half 与 corr 优于 unit，full whitening 更差，最优 μ 随读出 profile 左移，且随 H 增大而减小。
 - 双峰滞后下，逐滞后读出远优于静态读出；解析 filter 的方向与 LS 一致（cos 0.96–0.99），但单标量在短滞后上不够。
-- boundary-pivoted kernel 的数值动机成立：朴素分解 75.4% 非有限，pivot 0%，误差 6.1e−8。
+- boundary-pivoted kernel 的数值动机成立：朴素分解 75.4% 非有限，pivot 0%，误差 6.1e−8；相图上 pivot 在全部 (C, 衰减范围, 精度) 组合下均无非有限值。
 
 **未核验（缺代码/权重）**：
 
@@ -123,6 +159,16 @@ Muir 的理论是“读出几何”这条线上目前最完整的一篇：它把
 - `code/stationary_retrieval.py` — Appendix E.1 的单头平稳检索复现。
 - `code/plot_muir.py` — 三张报告图。
 - `code/kernel_stability.py` — boundary-pivot 的浮点溢出对照。
+- `code/kernel_phase.py` — (C, 衰减范围, 精度) 的朴素分解非有限值相图。
+- `code/row_energy_correction.py` — 行能量律 11% 常数的三个钉死方式（中位比 / D.2 修正 / 精确四阶矩系统）。
+- `code/sensitivity_ratio.py` — Prop 3.1(ii) 条件恒等式下的敏感度比测量 + key 分布三轴扫描 + retention 指派置换。
+- `code/sensitivity_assignment.py` — 只置换“通道→衰减时间”指派的对照实验（闭式预测失效的独立证据）。
+- `code/plot_sensitivity.py`、`code/plot_p_vs_h.py` — 证据 5 / 证据 6 的图。
+- `code/p_vs_h.py` — Cor 3.8 的 p–H 关系与静态增益失效边界。
+- `code/learned_mar.py` — Appendix E.2 的 learned multi-query associative recall（unit/static/dynamic γ，`--fresh-every` 支持流式换批）。
+- `code/learned_mar_merge.py` — 三个 variant 结果合并；其主图依赖的准确率在本轮为随机水平，故该图未纳入运行包。
+- `code/learned_mar_fixedbatch_unit.json`、`code/learned_mar_fixedbatch_static.json`、`code/learned_mar_fixedbatch_dynamic.json` — 固定批次负对照（记忆化失败：训练 CE ~5e-4、held-out 精度随机、μ̄ 冻结在初值）。
 - `code/muir_probe.json` — 扫描原始结果。
-- `code/kernel_stability.json` — kernel 数值结果。
+- `code/kernel_stability.json`、`code/kernel_phase.json`、`code/row_energy_correction.json`、`code/sensitivity_ratio.json`、`code/sensitivity_assignment.json`、`code/p_vs_h.json`、`code/learned_mar.json` — 各实验数值结果。
 - `assets/muir-mse-vs-mu.png`、`assets/muir-bimodal.png`、`assets/muir-row-energy.png` — 报告图。
+- `assets/muir-row-energy-correction.png`、`assets/muir-sensitivity-ratio.png`、`assets/muir-p-vs-h.png`、`assets/muir-kernel-phase.png` — 阶段 B 图（学习门控探针的主图因负对照失败已删除，不随运行包发布）。
