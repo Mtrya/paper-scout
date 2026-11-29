@@ -95,7 +95,7 @@
 
 <p>这张图里，baseline 与“关掉 depth bank”都保留 <latex>t+1</latex> 阶梯，残差回喂只剩位置 0，放宽 mask 则整片不收敛。注意“关掉 depth bank”的图与 baseline 几乎一样：这张图量的是 schedule 等价，不是质量；它的输出与 baseline 的 0.601 偏差在图上不会显示。</p>
 
-<h3>训练 loop 深度决定固定点质量，而非前向质量</h3>
+<h3>训练 loop 深度改变的是固定点质量，而非前向质量</h3>
 
 <p>论文对单趟递推能够超越训练视野（beyond the training loop horizon）寄予厚望，但这里潜藏着两个完全独立的命题：一个是代数层面的等价性是否成立，另一个是单趟递推逼近的固定点表征质量究竟如何。前者是图结构的数学必然，后者是优化动力学在真实语料上的经验结果。我们在 WikiText-2 缓存语料上对官方最小 U-MoLT（10.3M 参数、词表 4096、序列长度 256、批大小 16）设定严格一致的两千万 token 训练预算（4882 步，AdamW 学习率 3e-4，余弦退火，Tesla T4 耗时 737 秒与 1452 秒），对比了训练循环数 <latex>N_{\text{train}} = 1</latex> 与 <latex>N_{\text{train}} = 2</latex> 的固定点演化；<latex>N_{\text{train}} = 4</latex> 单元在交付前未能完成训练，故本轮不做引述。</p>
 
