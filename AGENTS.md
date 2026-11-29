@@ -73,7 +73,7 @@ Each file has a distinct job. Do not let them bleed into each other.
 
 **`workspace/.agents/skills/paper-deep-dive/SKILL.md`** — deep investigation of a selected paper or research article: reading, code inspection, resource-proportional research actions chosen by run stream (`full` favors real experiments, `lite` favors source tracing and derivation), related-work comparison, and structured analysis notes.
 
-**`workspace/.agents/skills/report-compose/SKILL.md`** — DocxXML research report composition as a streamlined pipeline: motivation and cause-and-effect first, scope-matched writer briefs, explicit model routing for writing and cold reading, two human review gates (storyline/fact-check and sequential no-lookahead cold reading) plus a machine hard-stop gate, Feishu doc creation, media insertion, user notification, and run-packet report preservation. Formatting rules, gate definitions, modern AI-tone pitfalls, and the manual delivery flow live in `references/`; `scripts/push_report.py` automates chunked push, anchor-based image placement, and verification. Uses `lark-doc` and `lark-im` for command details.
+**`workspace/.agents/skills/report-compose/SKILL.md`** — DocxXML research report composition as a streamlined pipeline: motivation and cause-and-effect first, scope-matched writer briefs, explicit model routing for writing and cold reading, two human review gates (storyline/fact-check and sequential no-lookahead cold reading) plus a machine hard-stop gate, Feishu doc creation, media insertion, user notification, and run-packet report preservation. Formatting rules, gate definitions, modern AI-tone pitfalls, multi-author paragraph-level writing craft exemplars with analysis (`writing-craft.md`, writer-only), subagent delegation prompt templates (`subagent-prompts.md`), and the manual delivery flow live in `references/`; `scripts/push_report.py` automates chunked push, anchor-based image placement, and verification. Uses `lark-doc` and `lark-im` for command details.
 
 **`workspace/.agents/skills/remote-compute/SKILL.md`** — backend selection for compute-bound research actions in `full`-stream deep dives: local first, then Colab for short single-GPU work, then the Inspire platform for multi-GPU or long jobs, with unchanged evidence-promotion rules and an explicit blocker when no backend is available. Defers command details to the harness-level `inspire` skill and project context to `workspace/INSPIRE.md`.
 
@@ -93,7 +93,7 @@ Each file has a distinct job. Do not let them bleed into each other.
 ## What Not to Add
 
 - Executable application code. The runtime is the reading agent, not a script. Repo guards (`verify_run.py`, `scan_secrets.py`) are verifiers, not application code.
-- Example outputs. They go stale and become de facto templates the reading agent imitates instead of thinking through.
+- Full-report example outputs. They go stale and become de facto templates the reading agent imitates instead of thinking through. (Curated, multi-author paragraph-level craft exemplars with comparative analysis — such as `report-compose/references/writing-craft.md` — are allowed because they demonstrate discrete craft moves across diverse styles without locking a report skeleton.)
 - A setup/install/distribution layer. That architecture was deliberately removed.
 
 ## Workspace Invariants
