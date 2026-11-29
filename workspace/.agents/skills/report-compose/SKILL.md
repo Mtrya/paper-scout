@@ -8,7 +8,7 @@ user-invocable: false
 
 本技能负责写作与交付两个步骤。产出是一份权威研究报告:本地的 `runs/<run-id>/report.docxxml` 源文件和发布的飞书文档。论文文本、代码探针、补丁、MinerU 输出和工作笔记是源材料,不是并行的用户交付物。塑造本技能的失败校准例见 `references/calibration.md`。
 
-起草或发布前加载 `lark-doc`,遵循其 DocxXML 参考;通知前加载 `lark-im`。细则分文件存放:格式与排版 `references/format.md`,审校流程 `references/review-gates.md`,写作避坑 `references/anti-ai-zh.md`,图片插入 `references/figure-embedding.md`,交付手工流程 `references/delivery.md`。
+起草或发布前加载 `lark-doc`,遵循其 DocxXML 参考;通知前加载 `lark-im`。细则分文件存放:格式与排版 `references/format.md`,审校流程 `references/review-gates.md`,写作避坑 `references/anti-ai-zh.md`,段落级写作标杆与剖析 `references/writing-craft.md`(仅写手必读,不提供给冷读者),子代理派发模板 `references/subagent-prompts.md`(主代理派发用),图片插入 `references/figure-embedding.md`,交付手工流程 `references/delivery.md`。
 
 ## 报告契约
 
@@ -54,18 +54,18 @@ user-invocable: false
 - **衔接契约**:只取全文提纲中与本线程有关的输入、输出与职责边界。
 - **图示计划**:产物类型、来源、目的、位置(模板见 `references/format.md`)。
 - **材料路径**:线程包、本作与承重前作的论文缓存、适用记忆条目(术语译法口径;同题 hypothesis 是待验证先验,其"下一项判别性实验"是本轮实验的第一候选)——给原始文件路径,不给二手摘要。
-- **必读**:`references/format.md`、`references/anti-ai-zh.md`、`lark-doc` 的 DocxXML 参考。
-- **硬约束**:读者没读过这篇论文;先理顺动机、前因后果与核心矛盾再讲机制;材料回答不了的问题,回报障碍,不要编;允许有立场的锐利判断,但事实与推测边界分明;留出自然的逻辑过渡与呼吸感,不把句子硬焊在一起;实验细节只在它支撑的判断旁入场,复现专有细节留在证据包;正文只解读读者该带走什么,原始矩阵交给表格。
+- **必读**:`references/format.md`、`references/anti-ai-zh.md`、`references/writing-craft.md`、`lark-doc` 的 DocxXML 参考。
+- **硬约束**:读者没读过这篇论文;先理顺动机、前因后果与核心矛盾再讲机制;彻底从线程 `README.md` 与实验日志脱壳,不照抄压缩清单骨架与内部脚本编年史;术语随图景自然落地,不设前置代号表、不用行话解释行话,全文仅用一两次的概念直接用人话表达;材料回答不了的问题,回报障碍,不要编;允许有立场的锐利判断,但事实与推测边界分明;留出自然的逻辑过渡与呼吸感,不把句子硬焊在一起;实验细节只在它支撑的判断旁入场,复现专有细节留在证据包;正文只解读读者该带走什么,原始矩阵交给表格。
 
 线程写手只接收本线程提纲、衔接契约与所需材料,不接收整份全文提纲。它可以直接反驳本线程提纲;涉及全文顺序或其他线程的异议交回主代理,不让局部写手越权重排全篇。
 
 ### 提纲反驳与线程写作
 
-先让写手审查线程提纲与衔接契约,不直接成文。提纲异议解决后,再续派同一写手写作 DocxXML 片段 `drafts/sections/<thread-id>.docxxml`;小型巡航可以由主代理同时拥有两层提纲,但不省略提纲审查。写手每完成一个线程,先对照 `references/anti-ai-zh.md` 自检一遍再交回。
+主代理按 `references/subagent-prompts.md`(模板一)派发写手:先让写手审查线程提纲与衔接契约,不直接成文。提纲异议解决后,再续派同一写手写作 DocxXML 片段 `drafts/sections/<thread-id>.docxxml`;小型巡航可以由主代理同时拥有两层提纲,但不省略提纲审查。写手每完成一个线程,先对照 `references/anti-ai-zh.md` 与 `references/writing-craft.md` 自检一遍再交回。
 
 ### 审校与装配
 
-交付前过两道人工关 + 一道机器门禁,定义见 `references/review-gates.md`。第一关由持有全部材料的审校者做写前主线、写后零编造核对与四问深度锐评(具名前作是否先登场、相邻常数是否算穿、夹具设定是否冒充机制律、反证与最不利数字是否上纸);第二关由独立冷读者按原文顺序小步首读——挑出最像规格说明的段落,并回答能否把"论文结论"与"作者自己赢得的判断"分开说出、整篇是否承重而非并列 survey。结构性修订后由新的冷读者重新顺序首读,最后跑机器门禁(verify_run prepublish)并进入交付。
+全部深度线程定稿后,优先按 `references/subagent-prompts.md`(模板二)派发全新上下文的**全文装配写手**完成外框撰写与衔接打通(不因线程较少就由主代理在满载调查日志的上下文中直写开篇、导语与跨主题收尾)。交付前过两道人工关 + 一道机器门禁,定义见 `references/review-gates.md`,派发子代理时直接套用 `references/subagent-prompts.md`(模板三、模板四),避免主代理把自身审计上下文带偏下游。第一关由持有全部材料的审校者做写前主线、写后零编造核对与四问深度锐评(具名前作是否先登场、相邻常数是否算穿、夹具设定是否冒充机制律、反证与最不利数字是否上纸);第二关由独立冷读者按原文顺序小步首读(严格隔离源材料与 `writing-craft.md`)——挑出最像规格说明的段落,并回答能否把"论文结论"与"作者自己赢得的判断"分开说出、整篇是否承重而非并列 survey。结构性修订后由新的冷读者重新顺序首读,最后跑机器门禁(verify_run prepublish)并进入交付。
 
 ## 结构
 
