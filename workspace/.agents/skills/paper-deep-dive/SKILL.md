@@ -6,7 +6,7 @@ user-invocable: true
 
 # paper-deep-dive
 
-以一个好奇的研究者的角色进入作品:理解核心想法,把它变具体,通过追踪、运行、复现、推导、比较或做一个小实验来吃透一篇论文或研究文章。塑造本技能的失败校准例见 `references/calibration.md`;主代理派发深度调查子代理的固定两阶段模板见 `references/subagent-prompts.md`。
+以一个好奇的研究者的角色进入作品:理解核心想法,把它变具体,通过追踪、运行、复现、推导、比较或做一个小实验来吃透一篇论文或研究文章。**启动调查与审阅立项单前,主代理与调查子代理都必须先读 `references/calibration.md`**(了解近期反复踩过的调查坑,避免重蹈覆辙);主代理派发深度调查子代理的固定两阶段模板见 `references/subagent-prompts.md`。
 
 工作区布局、线程包与校验器规则,遵循 `workspace-manage`。
 

@@ -80,14 +80,16 @@ esac
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Ensure user-local CLI tools (e.g. huggingface-papers) are found before
+# Ensure user-local CLI tools (e.g. huggingface-papers, kimi) are found before
 # any environment-specific shadows (e.g. conda env's huggingface_hub hf).
-if [[ -d "$HOME/.local/bin" ]]; then
-    case ":$PATH:" in
-        *:"$HOME/.local/bin":*) ;;
-        *) export PATH="$HOME/.local/bin:$PATH" ;;
-    esac
-fi
+for bin_dir in "$HOME/.local/bin" "$HOME/.kimi-code/bin"; do
+    if [[ -d "$bin_dir" ]]; then
+        case ":$PATH:" in
+            *:"$bin_dir":*) ;;
+            *) export PATH="$bin_dir:$PATH" ;;
+        esac
+    fi
+done
 
 notify_abort() {
     local reason="$1"
@@ -155,7 +157,7 @@ case "$agent" in
             "$prompt"
         ;;
     kimi)
-        exec kimi --afk -p "$prompt"
+        exec kimi --auto -p "$prompt"
         ;;
     qoder)
         # -p = headless/print mode; --yolo = auto-confirm tool calls.
