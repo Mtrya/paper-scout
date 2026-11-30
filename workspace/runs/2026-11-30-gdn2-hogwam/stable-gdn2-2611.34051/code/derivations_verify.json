@@ -1,0 +1,127 @@
+{
+  "q1_row_energy": {
+    "stable_b0.05": {
+      "mc_fast_j0": 0.06851430267101018,
+      "th_fast_j0": 0.06970155147221518,
+      "mc_slow_j15": 0.46783617273844413,
+      "th_slow_j15": 0.45814974207628717,
+      "max_rel_err": 0.062148714152502435
+    },
+    "stable_no_rw_b0.05": {
+      "mc_fast_j0": 0.004878652842298357,
+      "th_fast_j0": 0.004945202577411733,
+      "mc_slow_j15": 0.33209495739153766,
+      "th_slow_j15": 0.30758568541459924,
+      "max_rel_err": 0.07968274578156007
+    },
+    "stable_no_dr_b0.05": {
+      "mc_fast_j0": 0.0982344188756146,
+      "th_fast_j0": 0.09890405154823469,
+      "mc_slow_j15": 6.047638531661602,
+      "th_slow_j15": 6.151713708291985,
+      "max_rel_err": 0.026473629676571214
+    },
+    "stable_b0.25": {
+      "mc_fast_j0": 0.07943648265104283,
+      "th_fast_j0": 0.07972982388604592,
+      "mc_slow_j15": 0.5412603304743339,
+      "th_slow_j15": 0.5367465417907031,
+      "max_rel_err": 0.02159933080575187
+    },
+    "stable_no_rw_b0.25": {
+      "mc_fast_j0": 0.026057363301651173,
+      "th_fast_j0": 0.025381782271284695,
+      "mc_slow_j15": 0.4595803414852516,
+      "th_slow_j15": 0.4708693945389699,
+      "max_rel_err": 0.036988209654248004
+    },
+    "stable_no_dr_b0.25": {
+      "mc_fast_j0": 0.10183781334738348,
+      "th_fast_j0": 0.10152712908513878,
+      "mc_slow_j15": 1.8420899759865672,
+      "th_slow_j15": 1.8834775781558797,
+      "max_rel_err": 0.026806694091908143
+    },
+    "stable_b0.7": {
+      "mc_fast_j0": 0.10191289973244214,
+      "th_fast_j0": 0.10278422501153854,
+      "mc_slow_j15": 0.6125068579790401,
+      "th_slow_j15": 0.622222555138435,
+      "max_rel_err": 0.022117507057672344
+    },
+    "stable_no_rw_b0.7": {
+      "mc_fast_j0": 0.07986419382808771,
+      "th_fast_j0": 0.07968778958574164,
+      "mc_slow_j15": 0.6070590449565465,
+      "th_slow_j15": 0.6021142473485293,
+      "max_rel_err": 0.02787471269537727
+    },
+    "stable_no_dr_b0.7": {
+      "mc_fast_j0": 0.11149584120754405,
+      "th_fast_j0": 0.11383969940820228,
+      "mc_slow_j15": 0.8556315214222431,
+      "th_slow_j15": 0.8601632104978987,
+      "max_rel_err": 0.029025469952639552
+    }
+  },
+  "q2_b02_bounds": {
+    "max_gdn2_01_mc": 1.1547005383607816,
+    "theory_2_over_sqrt3": 1.1547005383792517,
+    "max_gdn2_02_mc": 1.4142135620652254,
+    "theory_sqrt2": 1.4142135623730951,
+    "max_sym_02_mc": 1.000000000000001,
+    "counterexample_T500_norm": 707.1067811866092,
+    "counterexample_expected_sqrt2_T": 707.1067811865476,
+    "counterexample_abs_err": 6.161826604511589e-11,
+    "bmax_scaling": [
+      {
+        "b_max": 1.0,
+        "margin": 1.0,
+        "alt_resonance_norm_T4000": 1.0,
+        "iid_sign_norm_T4000": 1.0,
+        "prop42_bound_sqrt_bT": 63.245553203367585,
+        "bound_with_margin_sqrt_1_over_delta": 1.0
+      },
+      {
+        "b_max": 1.6,
+        "margin": 0.3999999999999999,
+        "alt_resonance_norm_T4000": 3.16227766016838,
+        "iid_sign_norm_T4000": 0.31409272708004266,
+        "prop42_bound_sqrt_bT": 80.0,
+        "bound_with_margin_sqrt_1_over_delta": 1.5811388300841898
+      },
+      {
+        "b_max": 1.8,
+        "margin": 0.19999999999999996,
+        "alt_resonance_norm_T4000": 6.7082039324993685,
+        "iid_sign_norm_T4000": 1.0818331419076366,
+        "prop42_bound_sqrt_bT": 84.8528137423857,
+        "bound_with_margin_sqrt_1_over_delta": 2.23606797749979
+      },
+      {
+        "b_max": 1.9,
+        "margin": 0.10000000000000009,
+        "alt_resonance_norm_T4000": 13.784048752090154,
+        "iid_sign_norm_T4000": 1.483162518127559,
+        "prop42_bound_sqrt_bT": 87.17797887081348,
+        "bound_with_margin_sqrt_1_over_delta": 3.1622776601683777
+      },
+      {
+        "b_max": 1.95,
+        "margin": 0.050000000000000044,
+        "alt_resonance_norm_T4000": 27.928480087537718,
+        "iid_sign_norm_T4000": 0.6790839790998549,
+        "prop42_bound_sqrt_bT": 88.31760866327846,
+        "bound_with_margin_sqrt_1_over_delta": 4.472135954999578
+      },
+      {
+        "b_max": 1.98,
+        "margin": 0.020000000000000018,
+        "alt_resonance_norm_T4000": 70.35623639735132,
+        "iid_sign_norm_T4000": 2.0694980227108433,
+        "prop42_bound_sqrt_bT": 88.99438184514796,
+        "bound_with_margin_sqrt_1_over_delta": 7.071067811865472
+      }
+    ]
+  }
+}
