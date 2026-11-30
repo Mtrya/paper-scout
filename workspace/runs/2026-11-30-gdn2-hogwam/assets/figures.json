@@ -1,0 +1,46 @@
+{
+  "gdn2:fig1-geometry": {
+    "file": "assets/gdn2-fig1-geometry.png",
+    "caption": "图 1：GDN-2 非正规擦除算子（左）与 Stable GDN-2 对称擦除算子（右）的二维几何对比。左侧读取方向与修改方向错位形成上三角剪切项，把正交分量泄漏进保留方向并导致单步谱范数大于 1；右侧将擦除门开方均分到左右因子，消除剪切。"
+  },
+  "gdn2:fig3-arch": {
+    "file": "assets/gdn2-fig3-arch.png",
+    "caption": "图 2：Stable GDN-2 计算块与状态更新数据流。衰减门与输出门走低秩投影，擦除门与写入门走全秩线性投影；状态更新先经对称擦除，再叠加基础写入与受衰减调节的残差写入。"
+  },
+  "gdn2:write-phase": {
+    "file": "assets/gdn2-mechanism-write-phase.png",
+    "caption": "图 3：总写入系数与慢通道写-擦耦合二维相图。当擦除门趋近 0 时，残差写入仅在衰减强的快通道上放行，在记忆保留的慢通道上趋近于 0，将慢通道重新推回写入与擦除的耦合区间。"
+  },
+  "gdn2:timescale-recall": {
+    "file": "assets/gdn2-timescale-recall-probe.png",
+    "caption": "图 4：七种线性注意力变体在多尺度联想召回探针上的短程与长程准确率（训练长度 192、外推至 512，三随机种子）。Stable GDN-2 同时守住短程与长程外推并将状态范数比 GDN-2 压低 30.2%；裁剪衰减的基线长程崩塌，缺少残差写入的变体在不可区分干扰下短程下滑。"
+  },
+  "gdn2:state-tracking": {
+    "file": "assets/gdn2-state-tracking-02.png",
+    "caption": "图 5：擦除门上界放宽到 [0, 2] 后的三阶置换群状态追踪测试。传统 GDN-2 在 [0, 2] 下外推至 2048 步时状态范数发散到十亿量级；Stable GDN-2 全种子将单步谱范数压在 1.0 以内且状态有界，最优种子仍学到 0.989 准确率，但存在优化双峰。"
+  },
+  "gdn2:lyapunov-numerics": {
+    "file": "assets/gdn2-lyapunov-numerics.png",
+    "caption": "图 6：GDN-2 与 Stable GDN-2 的长程 Lyapunov 增长轨迹及 BF16 梯度奇点对比。存在慢通道方向对齐时，GDN-2 在 4K 长度内仅见有效秩跌至 1 而对数范数仍处安全区，在 32K 至 40K 之间冲破单精度上限；右图显示原生平方根衰减项在半精度慢通道处梯度发散，需在单精度下改用指数差形式。"
+  },
+  "hogwam:fig1-arch": {
+    "file": "assets/hogwam-fig1-arch.png",
+    "caption": "图 7：HOG-WAM 训练期三分支数据流。RGB 图像序列与确定性定向梯度栅格序列共用同一冻结三维变分自编码器进入潜空间，由独立的辅助扩散塔提供未来梯度监督；推理期移除辅助梯度塔，保留视觉与动作两条路径。"
+  },
+  "hogwam:fig3-mask": {
+    "file": "assets/hogwam-fig3-asymmetric-mask.png",
+    "caption": "图 8：耦合扩散块内的五乘五非对称注意力掩码。观测 RGB 与动作分支均屏蔽辅助梯度键和值，保证推理切除辅助塔后零数值落差；同时梯度未来块读取干净第 0 帧梯度条件，构成可绕过视觉反传的潜在旁路。"
+  },
+  "hogwam:raster-teaching": {
+    "file": "assets/hogwam-hog-raster-teaching.png",
+    "caption": "图 9：真实真机与仿真观测图上的三通道定向梯度栅格教学对比。混合像素噪声在平滑绿幕背景上经二乘二块级局部归一化与全局缩放被放大为均匀假梯度，导致方向栅格保真度暴跌；而强卵石桌布纹理与斜向硬阴影则作为真实高频边缘与前景物体竞争归一化上限。"
+  },
+  "hogwam:snr-probe": {
+    "file": "assets/hogwam-snr-and-space-probe.png",
+    "caption": "图 10：四种图像扰动下的逐级梯度保真度曲线（像素与梯度栅格空间测得，未经视频自编码器）与 LIBERO-Plus 九十九对样本上的跨空间坐标系对比。左图显示方向梯度对仿射光色变化几乎完全免疫，唯独在混合噪声的块级归一化后骤跌；右图同轴对比了梯度栅格与 DINOv3、Wan2.2 VAE 潜空间的同场景与跨任务相似度。"
+  },
+  "hogwam:stats-audit": {
+    "file": "assets/hogwam-robotwin-franka-audit.png",
+    "caption": "图 11：RoboTwin 五十任务配对增量分布与 Franka 真机四任务百分之九十五置信区间审计。RoboTwin 混合噪声增益的近七成由三个任务贡献，而真机干净增益的六成以上来自绿幕积木堆叠单任务，其余三任务合并未达统计显著。"
+  }
+}

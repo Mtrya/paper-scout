@@ -1,0 +1,786 @@
+<title>Paper Scout 研究报告 - 2026-11-30</title>
+
+<p>本期围绕线性注意力稳定性与具身世界动作模型两个主题展开。在线性注意力这边，将记忆擦除与写入拆成相互独立的通道门控后，循环状态为何会在看似正常的序列更新里逐步失控，而试图拉回算子稳定性的改写又给长程记忆施加了哪些新限制；在具身世界动作模型这边，把未来边缘梯度预测作为训练期监督目标而非策略输入，究竟改变了视觉表征对哪类现实扰动的敏感边界。</p>
+
+<h1>线性注意力的算子稳定性与表达代价</h1>
+<p>固定尺寸的状态矩阵要想在长序列里逼近全注意力，正越来越多地依赖通道级独立擦写来区分快慢记忆。当擦除与写入不再共用同一个标量门控，转移算子本身的几何性质与数值稳定边界也随之改写。</p>
+
+<h2>Stable Gated DeltaNet-2：拆解非正规擦除的无写自爆与对称化残差写入的代价</h2>
+<p>Xichong Zhang 等 (2026) · <a href="https://huggingface.co/papers/2611.34051">HF</a> · <a href="https://arxiv.org/pdf/2611.34051">PDF</a></p>
+
+<p>当一个线性注意力模型在 4K 序列上平稳跑完千亿 token 预训练，人们很容易以为它的循环记忆算子已经安全过关。然而把完全相同的架构推到 64K 上下文时，危机突然集中爆发：在 MemTensor（含科学空间苏剑林参与）针对 Gated DeltaNet-2（下称 GDN-2）的复现与稳定性诊断中，约 1.6B 参数规模（纯线性版 1.60B、混合注意力版 1.55B）的 8 次 64K 预训练里有 3 次因为损失出现非有限数值（NaN）而中断；从随机初始化直接按独立问答片段重置循环状态的 8 次后训练里也有 4 次崩溃（而先经预训练再做后训练的 5 次运行则全部完赛）。更让人不安的是，那些表面上平安完赛、训练损失曲线毫无异样的运行轨迹同样藏着暗雷——在其中一次顺利用完所有训练步的纯线性种子里，循环状态矩阵的单个元素竟一度飙升到 <latex>3.157 \times 10^{36}</latex>，距离单精度浮点（FP32）的表示上限 <latex>3.403 \times 10^{38}</latex> 只差 <latex>107.8</latex> 倍（约两个数量级）；按后文校准的 64K 爆破斜率（每千词元约 1.16 个数量级）折算，这只剩约 1,750 个词元（不足 64K 序列的 3%）的缓冲余量。</p>
+
+<callout emoji="💡" background-color="light-blue">
+  <p><b>贯穿全篇的两个疑问：</b><u>第一，为什么一个在 4K 长度下风平浪静、损失曲线也给不出预警的循环状态，会在更长的序列上突然冲向溢出？第二，如果把擦除算子强行改回对称压缩来压住状态能量，模型是否还能保留“保护旧记忆的同时精准写入新信息”的能力？</u></p>
+</callout>
+
+<h3>从标量门控到非对称擦除：GDN-2 究竟改坏了什么</h3>
+
+<p>要看清 <latex>10^{36}</latex> 的巨幅膨胀从何而来，先把视线放回循环状态矩阵 <latex>\mathbf{S}_t \in \mathbb{R}^{d_k \times d_v}</latex> 的演化方式。线性注意力放弃了随上下文线性膨胀的键值缓存，改为把历史信息不断压进这张固定大小的二维表格里：单位长度的键向量 <latex>\mathbf{k}_t \in \mathbb{R}^{d_k}</latex>（<latex>\|\mathbf{k}_t\|_2 = 1</latex>）对应行空间，值向量 <latex>\mathbf{v}_t \in \mathbb{R}^{d_v}</latex> 对应列空间，读取时只用查询向量做一次矩阵向量乘 <latex>\mathbf{o}_t = \mathbf{S}_t^\top \mathbf{q}_t</latex>。</p>
+
+<p>早期线性注意力只是把外积 <latex>\mathbf{k}_t \mathbf{v}_t^\top</latex> 一笔笔往上叠，旧关联永远占着格子，长序列一多就会互相串扰。后来的<b>增量规则</b>（DeltaNet）借鉴了快速权重编程的在线梯度下降思路：写入新值前，先沿着当前键 <latex>\mathbf{k}_t</latex> 读出记忆里已经存着的旧预测 <latex>\mathbf{S}_{t-1}^\top \mathbf{k}_t</latex>，把两者差值写回去，从而完成定向覆盖。紧接着，两篇直接奠基的前作把记忆寿命精细化到了通道级别：<b>Gated DeltaNet（GDN）</b> 在覆盖之前乘上一个随输入变化的标量衰减率，让模型能主动忘记远古背景；<b>Kimi Delta Attention（KDA）</b> 则把这记标量衰减拆成按键通道独立的对角矩阵 <latex>\mathbf{D}_t = \mathrm{Diag}(\mathbf{d}_t)</latex>，使一部分慢通道可以把关键线索保留数百步，另一部分快通道则迅速腾空。不过在 GDN 和 KDA 里，控制“沿旧键擦除多少”与“向值写入多少”的开关，依然绑在同一个标量门控 <latex>\beta_t \in [0, 1]</latex> 上。</p>
+
+<p><b>Gated DeltaNet-2（GDN-2）</b> 正是顺着这最后一道捆绑下刀：既然擦除决定的是要改写哪几行旧记忆（键侧），而写入决定的是要把新信息的哪几列放进来（值侧），强行共用一个标量 <latex>\beta_t</latex> 显然束手束脚。于是 GDN-2 保留了 KDA 的通道级对角衰减 <latex>\mathbf{D}_t</latex>，把标量 <latex>\beta_t</latex> 彻底拆成两个独立的向量门控——键侧擦除门 <latex>\mathbf{b}_t \in (0, 1)^{d_k}</latex> 与值侧写入门 <latex>\mathbf{w}_t \in (0, 1)^{d_v}</latex>：</p>
+
+<latex>\mathbf{S}_t = \bigl[\mathbf{I} - \mathbf{k}_t(\mathbf{b}_t \odot \mathbf{k}_t)^\top\bigr]\mathbf{D}_t \mathbf{S}_{t-1} + \mathbf{k}_t(\mathbf{w}_t \odot \mathbf{v}_t)^\top</latex>
+
+<p>公式写到这里看起来再正常不过：衰减因子 <latex>d_{t,i}</latex> 和擦除门 <latex>b_{t,i}</latex> 全部夹在 0 与 1 之间，键向量也做过单位长度归一化。按常理，每一步都只是做一次衰减加局部擦除，状态能量只可能缩小或有界积累，怎么会自发飙到 <latex>10^{36}</latex>？</p>
+
+<p>破绽藏在擦除算子 <latex>\mathbf{A}_t = \mathbf{I} - \mathbf{k}_t(\mathbf{b}_t \odot \mathbf{k}_t)^\top</latex> 的两个向量方向不再重合。在 GDN 和 KDA 里，读出旧值用的向量和修改状态用的向量都是 <latex>\mathbf{k}_t</latex>，擦除矩阵对称且半正定，所有奇异值都不会超过 1。可在 GDN-2 中，通道门控 <latex>\mathbf{b}_t</latex> 把读取向量扭成了 <latex>\mathbf{a}_t = \mathbf{b}_t \odot \mathbf{k}_t</latex>，而修改依然沿着原始的 <latex>\mathbf{k}_t</latex> 施加。只要各通道的擦除门不完全相等，<latex>\mathbf{a}_t</latex> 就会偏离 <latex>\mathbf{k}_t</latex>，可以在二维子空间里拆成平行分量与正交分量 <latex>\mathbf{a}_t = \mu \mathbf{e}_\parallel + \gamma \mathbf{e}_\perp</latex>（其中 <latex>\mathbf{e}_\parallel = \mathbf{k}_t</latex>）。在这组正交基下，高维矩阵 <latex>\mathbf{A}_t</latex> 的真实动作就是一个紧凑的二维上三角剪切矩阵：</p>
+
+<latex>\mathbf{T} = \begin{pmatrix} 1 - \mu &amp; -\gamma \\ 0 &amp; 1 \end{pmatrix}</latex>
+
+<p><b>看特征值会骗人，看奇异值才能暴露单步的真实放大倍率。</b>这个二维矩阵的两个特征值分别是 <latex>1 - \mu</latex> 和 <latex>1</latex>，表面上绝对值都不超过 1；但它是一个典型的<b>非正规矩阵</b>（non-normal matrix），右上角的剪切项 <latex>-\gamma</latex> 打破了正交性。设想上一刻状态里存着一个与当前键垂直的单位向量 <latex>\mathbf{S}_{t-1} = \mathbf{e}_\perp</latex>：擦除动作本来不该碰它，可矩阵乘下来不仅原封不动保留了这份 <latex>\mathbf{e}_\perp</latex>，还顺手往 <latex>\mathbf{k}_t</latex> 方向额外漏出了一块 <latex>-\gamma \mathbf{e}_\parallel</latex>，单步能量直接从 1 涨到 <latex>1 + \gamma^2</latex>。当擦除门落在 <latex>[0, 1]</latex> 时，单步算子的最大奇异值（谱范数）可达 <latex>2/\sqrt{3} \approx 1.1547</latex>。</p>
+
+<p>单步放大百分之十几，如果后续序列把方向随机打散，问题其实并不严重。真正的灾难来自跨步对齐与能量集中：只要连续词元的转移方向恰好把前一步拉长出来的输出奇异向量，接力送进下一步的放大输入方向里，增益就会连乘滚雪球。论文作者回放了第 2,058 步崩溃的那条 64K 序列（状态在第 52,736 个词元首次溢出）：他们只保留前 64 个词元的正常写入，从第 65 个词元起把所有新写入项强行设为零，同时固定其余键和门控不变。结果 GDN 和 KDA 的状态能量如预期一路衰减下去，唯有 GDN-2 在彻底停止新写入之后依然呈指数级暴涨。而且因为能量全部往单一主导奇异方向汇集，衡量状态实际上动用了多少正交维度的<b>有效秩</b>（<latex>\|\mathbf{S}_t\|_F^2 / \|\mathbf{S}_t\|_2^2</latex>）早已一路跌到 1 附近——也就是说，在损失函数炸出 NaN 之前很久，循环记忆的表达维度就已经坍缩成了一条线。</p>
+
+<blockquote>
+  <p>"In GDN-2, the asymmetric coupling between the channelwise erase gate and the key yields a generally non-normal erase operator, breaking the non-expansiveness guaranteed by symmetric erasure in GDN and KDA. Across time-varying transitions, directional gains from this non-normality can accumulate when amplified state directions align with subsequent expanding directions, allowing stored memory to grow even after new writes cease."</p>
+</blockquote>
+
+<p>这段话把 GDN-2 失稳的物理图像归结为两点：问题不出在新写进来的数值太大，而出在非对称擦除本身就是一台能无中生有放大旧记忆的剪切机器。下面这张论文原图对比了这种几何错位与随后要引入的对称解法——阅读时先盯住左侧图中的红色剪切箭头如何把正交分量泄漏进保留方向，右侧则直观预告了把擦除门开方均分后如何把输出状态收回到单位圆内。</p>
+
+[[figure-anchor:gdn2:fig1-geometry]]
+
+<h3>两条先行修补路线的死胡同，以及为什么 GDN-2 原作曾拒绝“开方对称”</h3>
+
+<p>一旦看清了 <latex>\|\mathbf{A}_t \mathbf{D}_t\|_2 &gt; 1</latex> 是导火索，最先浮出水面的修补思路不是推翻公式，而是“打补丁”把每一步的转移谱范数按回 1 以内。在 Stable GDN-2 之前，社区与原作者已经各自试过两条路，但实测下来都在长程慢通道上付出了沉重代价。</p>
+
+<ul>
+  <li><b>路线一：用更狠的遗忘去抵消剪切放大（科学空间 D-Clip，文献及代码审计 #11945）。</b>苏剑林在推导任意非对称算子 <latex>\mathbf{A}_t</latex> 的解析谱范数 <latex>\rho_t = \|\mathbf{A}_t\|_2</latex> 后提出，只要在每个词元位置把对角衰减裁剪为 <latex>\mathbf{D}_t \leftarrow \min(\mathbf{D}_t, \mathbf{I}/\rho_t)</latex>，就能严格保住转移阵的非扩张性。代价来得很直接：当单步剪切把 <latex>\rho_t</latex> 推高到接近 1.1547 时，负责长程记忆的慢通道（衰减原本接近 0.999、半衰期约 693 个词元）会被一刀削低。我们在 64K 轨迹审计中直接测到，D-Clip 几乎步步触发（99.98% 的词元被裁剪），把 <latex>d=0.999</latex> 的慢通道平均衰减拉低到 0.9614，有效半衰期从 693 骤缩到不足 18 个词元。</li>
+  <li><b>路线二：把头内擦除对比度往均值收缩（NVlabs <latex>\beta</latex>-Guard，代码审计提交 <latex>de8476d</latex>）。</b>GDN-2 官方仓库随后上线的守护核函数保留了非对称公式与原始衰减，转而按当前注意力头里最慢的那个衰减率算出临界半径，一旦检测到通道级擦除方差超标，就把所有通道的擦除门按比例 <latex>\eta \in [0, 1]</latex> 向均值靠拢（代码审计确认其采用直通梯度绕开反向图，并预留 1/32 安全裕度）。问题在于“木桶效应”由全头最慢的通道决定：只要头里存在一个 <latex>d \approx 0.999</latex> 的长程通道，允许的擦除偏差空间就被压缩到极窄，全头所有通道的擦除差异不得不跟着一起抹平。</li>
+</ul>
+
+<p>既然修补衰减和压扁对比度都会误伤慢通道，最直接的几何思路似乎只有一个：把擦除门 <latex>\mathbf{b}_t</latex> 拆成两个平方根分别乘进左右两侧，构造对称矢量 <latex>\mathbf{u}_t = \sqrt{\mathbf{b}_t} \odot \mathbf{k}_t</latex>，令擦除算子变成 <latex>\mathbf{A}_t^{\text{sym}} = \mathbf{I} - \mathbf{u}_t \mathbf{u}_t^\top</latex>。其实在 GDN-2 发表的同期，另一项名为 <b>FG<latex>^2</latex>-GDN+</b> 的并发工作就采用了这种对称开方结构，而且我们随后审计开源生态时发现，MemTensor 自家发布的 <b>MemT-1.0</b>（在代码里标注为“SGDN-2”）推理实现实质上也是这一套对称骨架。</p>
+
+<p>但 GDN-2 原论文在附录里专门对比过 FG<latex>^2</latex>-GDN+，并且明确否决了直接开方对称的做法——这正是读懂 Stable GDN-2 设计的钥匙：</p>
+
+<blockquote>
+  <p>"The same vector <latex>\hat{\mathbf{k}}_t</latex> controls key-side erasure and key-side writing. Weakening erasure on key channel <latex>i</latex> therefore also weakens every write into row <latex>i</latex> of the state. The value gate <latex>\beta_t^v</latex> cannot compensate, because it scales value channels, the columns of <latex>\mathbf{S}_t</latex>, rather than key channels, the rows."</p>
+</blockquote>
+
+<p>把这段批注里的符号对齐到同一块白板上（FG<latex>^2</latex>-GDN+ 的 <latex>\hat{\mathbf{k}}_t</latex> 就是这里的 <latex>\mathbf{u}_t = \sqrt{\mathbf{b}_t} \odot \mathbf{k}_t</latex>，值门控 <latex>\beta_t^v</latex> 就是 <latex>\mathbf{w}_t</latex>），就能一眼看出症结所在：<b>对称化把“保旧”和“写新”重新绑死在了同一根键通道上。</b>为了不把第 <latex>i</latex> 行存了许久的记忆擦掉，模型必须把 <latex>b_{t,i}</latex> 压近于 0；可一旦 <latex>b_{t,i} \to 0</latex>，写入方向上的 <latex>u_{t,i} = \sqrt{b_{t,i}} k_{t,i}</latex> 也跟着归零，哪怕把值门控 <latex>w_t</latex> 拉满也无济于事——它只能缩放矩阵的列，填不满被按住的那一行。这也是为什么 GDN-2 当初宁可冒着非正规失稳的风险，也要让写回方向继续留在完整的 <latex>\mathbf{k}_t</latex> 上。</p>
+
+<h3>Stable GDN-2 的切口：对称擦除、衰减调节残差，以及被悄悄还原的慢通道耦合</h3>
+
+<p>Stable GDN-2 给出的方案非常干净：<b>先用对称擦除保住状态传播的绝对安全，再沿被开方减损掉的键方向 <latex>\mathbf{k}_t - \mathbf{u}_t</latex> 补回一条写入旁路，并用衰减率去调节它的幅度。</b></p>
+
+<latex>\mathbf{r}_t = \sqrt{1 - \mathbf{d}_t^2} \odot (\mathbf{k}_t - \mathbf{u}_t)</latex>
+
+<latex>\mathbf{S}_t = (\mathbf{I} - \mathbf{u}_t \mathbf{u}_t^\top)\mathbf{D}_t \mathbf{S}_{t-1} + (\mathbf{u}_t + \mathbf{r}_t)(\mathbf{w}_t \odot \mathbf{v}_t)^\top</latex>
+
+<p>作者选择 <latex>\sqrt{1 - \mathbf{d}_t^2}</latex> 作为调节因子，并不只是拍脑袋的启发式缩放：</p>
+
+<blockquote>
+  <p>"To supplement the suppressed writes, we introduce a residual along <latex>\mathbf{k}_t - \mathbf{u}_t</latex> and regulate its amplitude by decay. Decay retains a fraction <latex>d_{t,i}^2</latex> of the recurrent state energy in channel <latex>i</latex>. We therefore scale the residual by the square root of the complementary fraction, <latex>\mathbf{r}_t = \sqrt{1 - \mathbf{d}_t^2} \odot (\mathbf{k}_t - \mathbf{u}_t)</latex>. As <latex>d_{t,i}</latex> approaches one, the residual write vanishes in that channel; stronger decay permits a larger additional write."</p>
+</blockquote>
+
+<p>这套配对在理论上有两层漂亮之处。第一，因为每个词元写入时残差向量 <latex>\mathbf{r}_t</latex> 只依赖当前输入而不依赖旧状态，分块并行训练仍然保持标准的对角加低秩（DPLR）三角求解结构：在块长为 <latex>C</latex> 的下三角求解中，只需要把主写方向 <latex>\mathbf{u}_t</latex> 与残差修正方向 <latex>\mathbf{r}_t</latex> 的右侧输入拼进同一套低秩矩阵即可一次解出：</p>
+<latex>(\mathbf{I}_C + \mathbf{L})[\mathbf{W},\, \mathbf{U}] = [\mathbf{E},\, (\mathbf{I}_C - \mathbf{J})\mathbf{Z}]</latex>
+<p>其中 <latex>\mathbf{L}</latex> 与 <latex>\mathbf{J}</latex> 分别编码块内的严格下三角与衰减耦合矩阵，因此无需重写整套并行范式，只多出一次输入侧右端修正项和对应输出矩阵乘。第二，对称算子首先保证了停写后状态单调不增（<latex>\|\mathbf{A}_t^{\text{sym}}\mathbf{D}_t\|_2 \le \|\mathbf{d}_t\|_\infty \le 1</latex>）；更重要的是，当连续写入且某些通道衰减极弱时，去掉 <latex>\sqrt{1 - \mathbf{d}_t^2}</latex> 会让多次微弱写入累加出与序列长度 <latex>T</latex> 呈线性 <latex>O(T)</latex> 的能量堆积，而乘上这记衰减补数因子后，分子与分母刚好在长期稳态下互相抵消，使任意门控序列从零状态出发都严格满足 <latex>\|\mathbf{S}_T\|_F \le \sqrt{3T/2}\,V</latex>（其中 <latex>\|\mathbf{v}_t\|_2 \le V</latex>）。论文原图已经把整条信息流画得很直白：所有投影参数量与 GDN-2 完全相同（衰减门和输出门走低秩，擦除和写入门走全秩），真正的算子改动全在底部那条拆成主写与残差写的双路汇合线上。</p>
+
+[[figure-anchor:gdn2:fig3-arch]]
+
+<p>然而，当我们把论文最后那句 <b>“当 <latex>d_{t,i}</latex> 趋近 1 时，该通道上的残差写入消失”</b> 放到显微镜下推演，会撞见一个论文正文没有明说、却直接决定它能力边界的事实：<b>残差写入真正救活的是快通道写与全局能量封顶，但在负责长程记忆的慢通道上，它又把“少擦除”和“写不进”重新绑回了一起。</b></p>
+
+<p>把单个通道 <latex>j</latex> 合并起来看，它的有效写入权重等于 <latex>p_{t,j} = \sqrt{b_{t,j}} + \sqrt{1 - d_{t,j}^2}(1 - \sqrt{b_{t,j}})</latex>。我们推导了各向同性随机键驱动下该算子的精确二阶稳态行能量线性方程（在双精度 20,000 步 Monte Carlo 模拟上实测最大相对误差仅 2.2% 到 8.0%），立即读出了快慢通道截然不同的物理命运：</p>
+
+<ul>
+  <li><b>快、中速通道（<latex>d_j \le 0.95</latex>）：残差路径真正打通写入。</b>此时 <latex>\sqrt{1-d_j^2}</latex> 足够大，即使模型把 <latex>b_j</latex> 压到 0.05，写入权重依然可观。在 <latex>b=0.05</latex> 的稳态模拟里，完整 Stable GDN-2 的快通道行能量为 0.0685，而砍掉残差写入（相当于 MemT-1.0 结构）则直接暴跌 14 倍到 0.0049。</li>
+  <li><b>长程慢通道（<latex>d_j \to 1</latex>）：稳态幅度被拉平，但单步绑定振幅依然塌缩。</b>如果某条慢通道为了跨越上千词元而取 <latex>d_j = 0.999</latex>（半衰期约 693 步），在 <latex>b_{t,j} \to 0</latex> 时残差系数 <latex>\sqrt{1 - d_j^2}</latex> 只剩下 0.0447——也就是说，<u>遇到一个只出现一次的长期关键信息时，如果模型不敢抬高擦除门去冒擦掉旧账的风险，单步写入只能塞进全幅值的 4.47%</u>（要把正交记忆写到满幅值，同一线索必须连续同向出现约 <latex>1 / 0.0447 \approx 22</latex> 次）；要写得进，就只能临时抬高 <latex>b_{t,j}</latex> 去挤占已经存好的长程内容。而一旦去掉衰减调节因子（改为全幅写入），模拟中慢通道能量在 <latex>b=0.05</latex> 时立刻暴涨 12.9 倍（从 0.4678 冲到 6.0476），印证了为什么论文必须在慢通道上掐掉这一路残差写。</li>
+</ul>
+
+<p>下面这张二维相图把这套权衡画成了两张对照切片：左图左上角那片浅黄色区域，标出了高保留慢通道在低擦除区依然写不进的狭窄区；右图则把四种机制放在同一个 <latex>d_{\text{slow}}=0.999</latex> 的横截面上对照——D-Clip 顺着橘线拉低了记忆半衰期，<latex>\beta</latex>-Guard 竖起一道抹平对比度的蓝墙，唯有 Stable GDN-2 稳稳横跨在 693 词元的水平线上，而左图左上与右上之间的张力，正是它换取长期稳态的内部代价。</p>
+
+[[figure-anchor:gdn2:write-phase]]
+
+<p>横向来看，同一时期的谷歌架构研究 <b>Muir</b> 从读出侧给出了互补诊断。Muir 发现 GDN-2 在慢通道上还有另一重毛病：对于任意键通道 <latex>j</latex>，若用 <latex>\lambda_j</latex> 表示该行状态保留率（对应前文的 <latex>d_j^2</latex>）、<latex>c_j</latex> 表示键能量占比、<latex>\bar{b}_j</latex> 为平均擦除率、<latex>\sigma_v^2</latex> 为值向量方差，则慢衰减行在长期写入中积累的稳态能量 <latex>m_j^* \propto c_j \sigma_v^2 / (1 - \lambda_j + 2\lambda_j \bar{b}_j c_j)</latex> 远高于快通道。这会导致读取内积 <latex>\mathbf{S}_t^\top \mathbf{q}_t</latex> 时慢行噪声淹没快行，逼得 GDN-2 在写入时不得不调高擦除率去硬压干扰。于是 Muir 选择在<b>读出侧</b>把查询向量乘上匹配滤波增益 <latex>\boldsymbol{\gamma}_t \odot \mathbf{q}_t</latex> 来均衡各行信噪比；此外，Muir 的附录消融还测出，把 GDN-2 的擦除门强行各向同性化仅使验证损失微升 0.084 nats，比冻结写入门小 8 至 10 倍，说明擦除门的动态作用主要被沿键方向的标量均值所捕获。相比之下，Stable GDN-2 守的是<b>传播与写入侧</b>的谱范数守恒，Muir 调的是<b>读出侧</b>的跨通道信噪比均衡，两条路线正交且在理论上彼此相容。</p>
+
+<p>回到论文自己的大尺度实测背景（以下为<b>论文自报结果</b>，基于 1.6B 参数、64K 长度、82.78B 词元的 ProLong 语料预训练），这番机制分析在总表上呈现出典型的“长程召回拉开、语言模型困惑度与部分问答回退”的权衡——具体指标见下表。论文自己的消融实验也证实了两个组件的分工：砍掉残差写入后，短程常识均分从 50.39% 掉到 49.43%，RULER 均分从 25.43 降到 22.22；而一旦撤掉衰减调节因子，虽然机制上依旧非扩张，RULER 检索均分却直接跌到 13.53——真实语料里的噪声写入没有调节阀约束，很快就把长程记忆冲垮了。</p>
+<table>
+  <colgroup>
+    <col width="160"/>
+    <col width="145"/>
+    <col width="150"/>
+    <col width="165"/>
+    <col width="170"/>
+  </colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray"><p>1.6B 架构与设定</p></th>
+      <th background-color="light-gray"><p>9 项常识均分</p></th>
+      <th background-color="light-gray"><p>RULER 32K / 64K / 128K</p></th>
+      <th background-color="light-gray"><p>LAMBADA / WikiText 困惑度</p></th>
+      <th background-color="light-gray"><p>关键优势与回退项</p></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><p>GDN-2（纯线性）</p></td>
+      <td><p>50.39%</p></td>
+      <td><p>— / — / 4.82</p></td>
+      <td><p><b>7.856</b> / —</p></td>
+      <td><p>短程极强，但 64K 崩溃 3/8 且长程掉底</p></td>
+    </tr>
+    <tr>
+      <td><p>D-Clip / <latex>\beta</latex>-Guard（纯线性）</p></td>
+      <td><p>49.10% / 48.89%</p></td>
+      <td><p>— / — / 7.02（D-Clip）</p></td>
+      <td><p>8.691（D-Clip） / —</p></td>
+      <td><p>稳住训练，但 128K RULER 受创</p></td>
+    </tr>
+    <tr>
+      <td><p>KDA（纯线性）</p></td>
+      <td><p>49.02%</p></td>
+      <td><p>—</p></td>
+      <td><p>9.250 / <b>7.697–7.677</b></p></td>
+      <td><p>WikiText 困惑度最佳</p></td>
+    </tr>
+    <tr>
+      <td><p><b>Stable GDN-2（纯线性）</b></p></td>
+      <td><p><b>50.39%</b></p></td>
+      <td><p><b>17.35 / 16.34 / 11.62</b></p></td>
+      <td><p>9.333 / 7.801–7.759</p></td>
+      <td><p>128K RULER 领先，但 LAMBADA 困惑度劣 1.48</p></td>
+    </tr>
+    <tr>
+      <td><p>GDN-2（混合注意力）</p></td>
+      <td><p>49.91%</p></td>
+      <td><p>VT 32K/64K 为 0.00</p></td>
+      <td><p>— / <b>7.546–7.493</b></p></td>
+      <td><p>32K 问答 QA-H 19.00、QA-S 10.27</p></td>
+    </tr>
+    <tr>
+      <td><p><b>Stable GDN-2（混合注意力）</b></p></td>
+      <td><p><b>50.53%</b></p></td>
+      <td><p>VT <b>31.88 / 17.80</b>；18.69 / 8.78</p></td>
+      <td><p>— / 7.594–7.558</p></td>
+      <td><p>VT 大幅跃升；64K/128K 均分劣于 <latex>\beta</latex>-Guard（19.13/10.52），QA-H/S 降至 12.20/6.47</p></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>实测七变体多尺度召回：残差写入究竟在帮谁，不调节又会怎样？</h3>
+
+<p>不过，大模型的最终基准往往混杂着词表容量与多层前馈网络的补偿，看不清门控到底在怎么分工。为了在可控条件下把 7 种变体的快慢通道写入行为彻底拆开，我们在本地 RTX 3060 上设计了一组<b>去除了正交作弊空间的流式多尺度联想召回探针</b>：模型只有 2 个头、每头键值维度 16，但所有序列共享一个高达 128 个键的随机词池——既然键总数远大于模型总维度 32，模型就绝不可能靠“慢键走 1 号头、快键走 2 号头”的静态空间切分偷懒，只能老老实实依靠对数分布的跨尺度衰减（时间常数从 2 到 500 词元）以及学到的擦除门、写入门来调度记忆。更关键的是，我们把普通快写入与中间大量的背景干扰写入贴上了完全相同的写入标签，防止门控靠一个“噪声提示位”作弊。序列在训练长度 192 下训练 900 步（每变体 3 个随机种子），并在不微调的情况下直接零样本外推到 384 与 512 长度检验长程保留和短程刷新。</p>
+
+<table>
+  <colgroup>
+    <col width="145"/>
+    <col width="75"/>
+    <col width="75"/>
+    <col width="75"/>
+    <col width="75"/>
+    <col width="80"/>
+    <col width="80"/>
+    <col width="80"/>
+  </colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray"><p>架构变体（3 种子均值）</p></th>
+      <th background-color="light-gray"><p>短程 @192</p></th>
+      <th background-color="light-gray"><p>长程 @192</p></th>
+      <th background-color="light-gray"><p>短程 @512</p></th>
+      <th background-color="light-gray"><p>长程 @512</p></th>
+      <th background-color="light-gray"><p>慢带行能量</p></th>
+      <th background-color="light-gray"><p>快带行能量</p></th>
+      <th background-color="light-gray"><p>均值状态范数</p></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><p>GDN-2（原始基线）</p></td>
+      <td><p>0.829</p></td>
+      <td><p>0.423</p></td>
+      <td><p>0.731</p></td>
+      <td><p>0.382</p></td>
+      <td><p>153.45</p></td>
+      <td><p>55.58</p></td>
+      <td><p>40.35</p></td>
+    </tr>
+    <tr>
+      <td><p>KDA（标量擦写门）</p></td>
+      <td><p>0.503</p></td>
+      <td><p>0.709</p></td>
+      <td><p>0.495</p></td>
+      <td><p>0.648</p></td>
+      <td><p>23.24</p></td>
+      <td><p>7.00</p></td>
+      <td><p>16.73</p></td>
+    </tr>
+    <tr>
+      <td><p>D-Clip（裁剪衰减）</p></td>
+      <td><p><b>0.921</b></p></td>
+      <td><p>0.124</p></td>
+      <td><p>0.835</p></td>
+      <td><p>0.086</p></td>
+      <td><p>119.06</p></td>
+      <td><p>60.84</p></td>
+      <td><p>36.86</p></td>
+    </tr>
+    <tr>
+      <td><p><latex>\beta</latex>-Guard（收缩对比度）</p></td>
+      <td><p>0.788</p></td>
+      <td><p>0.421</p></td>
+      <td><p>0.787</p></td>
+      <td><p>0.390</p></td>
+      <td><p>119.13</p></td>
+      <td><p>43.46</p></td>
+      <td><p>34.43</p></td>
+    </tr>
+    <tr>
+      <td><p><b>Stable GDN-2</b></p></td>
+      <td><p>0.847</p></td>
+      <td><p>0.611</p></td>
+      <td><p>0.835</p></td>
+      <td><p>0.593</p></td>
+      <td><p>80.97</p></td>
+      <td><p>67.54</p></td>
+      <td><p>28.15</p></td>
+    </tr>
+    <tr>
+      <td><p>Stable w/o RW（MemT-1.0）</p></td>
+      <td><p>0.789</p></td>
+      <td><p>0.619</p></td>
+      <td><p>0.804</p></td>
+      <td><p>0.609</p></td>
+      <td><p>44.91</p></td>
+      <td><p><b>19.96</b></p></td>
+      <td><p>20.69</p></td>
+    </tr>
+    <tr>
+      <td><p>Stable w/o DR（无衰减调节）</p></td>
+      <td><p>0.830</p></td>
+      <td><p><b>0.757</b></p></td>
+      <td><p><b>0.854</b></p></td>
+      <td><p><b>0.720</b></p></td>
+      <td><p>80.06</p></td>
+      <td><p><b>101.46</b></p></td>
+      <td><p>35.89</p></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>下面这张三联图把上表背后的机制拆成了三面：左图看跨尺度准确率对各家修补路线的拉扯，中图看实际学到的慢通道擦除与写入门控均值，右图对比长、中、短三段衰减通道的稳态行能量分布。</p>
+
+[[figure-anchor:gdn2:timescale-recall]]
+
+<p>把表与图合在一起看，会浮现三组比论文主表更锋利的机制事实：</p>
+
+<ol>
+  <li><b>三类已有方案各自暴露出了结构性跛脚。</b>GDN-2 的平均状态范数最高（40.35），外推到 512 长度时短程召回掉了 9.8 个百分点。KDA 用标量门控守住了长程，却因擦除与写入绑定在同一尺度，短程准确率比第一梯队落后约 34 个百分点且种子方差极大（最差种子长程仅 0.317）。D-Clip 有 59.1% 的慢通道词元被削减衰减，在这个仅 2 头 16 维、无多层前馈补偿的紧凑瓶颈里，把 2/3 个种子拉低到 6.5% 至 6.6% 的近随机水平；相比之下，前文 1.6B 混合大模型靠多层与全注意力冗余掩盖了这一瓶颈，Hybrid D-Clip 常识均分反而略高于 GDN-2。<latex>\beta</latex>-Guard 则在 97.0% 的步数里触发收缩（平均对比度因子仅 0.074），抹平对比度后长程停在 0.390。</li>
+  <li><b>残差写入主要救活了快通道，“MemT-1.0 缺路径”的代价落在短程刷新带宽上。</b>对比完整 Stable GDN-2 与去掉残差写入的 MemT-1.0 结构：两者的长程准确率几乎贴在一起（0.611 对 0.619），MemT-1.0 在长程外推（0.609）与平均范数（20.69）上甚至略占优势；但中间图（b）揭示了背后的代价——在这套干扰与快写混在一起的密集写流下，Stable GDN-2 慢通道的等效写入系数只学到 0.496，甚至“普通写流”上的慢通道擦除门均值（0.372）还高于“持久记忆”词元（0.266），模型靠抬高瞬时擦除门来硬写慢通道。而没有残差路径的 MemT-1.0 只能进一步向慢通道妥协，导致它的<b>快通道行能量直接暴跌 3.4 倍（67.54 降至 19.96），短程准确率同步下滑 5.8 个百分点</b>。</li>
+  <li><b>一个值得坦诚指出的反直觉对照：去掉衰减调节在“洁净任务”上反而得分最高。</b>请看表里最后一行：没有 <latex>\sqrt{1-\mathbf{d}_t^2}</latex> 的变体在 192 和 512 下的长程均值达到了全场最高的 0.757 和 0.720，甚至领先完整版（0.611 与 0.593）十几个百分点。这不是实验出错，恰恰验证了前文的相图分析——在这个词池洁净、长度只有几百步的基准里，放开全幅写入正好解开了慢通道的写-擦耦合；但它立刻在能量遥测上露出了破绽：快通道行能量冲到 101.46（超过 MemT-1.0 的 5 倍），平均状态范数重新膨胀回 35.89。一旦搬到充满长篇噪声干扰的真实语言模型（如前面提到的 RULER 基准），这股无调节的写入堆积就会迅速把慢通道填满，使检索分从 25.43 跌到 13.53。相比之下，完整 Stable GDN-2 在同时兼顾短程刷新（0.835）与长程外推（0.593）的同时，把状态范数比 GDN-2 压低了 30.2%。</li>
+</ol>
+
+<h3>放开负特征值区间 [0, 2]：对称化能保住群状态追踪，代价是优化双峰</h3>
+
+<p>前面讨论的擦除门一直被关在 <latex>(0, 1)</latex> 区间里，这意味着特征值永远是非负的——状态沿着键方向最多缩到零，永远不能翻面。可对于奇偶反转或非交换群组合这类“状态追踪”任务（比如不断输入置换群 <latex>S_3</latex> 的元素，要求每一步输出当前累计乘积），只有 <latex>[0, 1]</latex> 的线性系统根本表达不出置换所需的正负翻转，必须把擦除门上界放宽到 <latex>[0, 2]</latex>，让转移矩阵拥有落在 <latex>[-1, +1]</latex> 之间的负特征值（数学上正对应 Householder 反射）。GDN-2 原作正是靠 <latex>b_t \in [0, 2]</latex> 在群追踪上大幅领先了常规模型，于是自然要问：把对称化机制推到 <latex>[0, 2]</latex> 上界时，稳定性证明还作数吗？</p>
+
+<p>我们先从解析上划出了两条截然不同的边界，并用双精度脚本完成了核验：</p>
+
+<ul>
+  <li><b>单步谱范数依然严丝合缝地守在 1 以内，与 GDN-2 彻底分道扬镳。</b>在原始 GDN-2 中，把 <latex>b_j</latex> 放宽到 2 会让单步最大谱范数上限从 <latex>2/\sqrt{3} \approx 1.1547</latex> 进一步扩大到 <latex>\sqrt{2} \approx 1.4142</latex>。而在 Stable GDN-2 中，<latex>\|\mathbf{u}_t\|_2^2 = \sum_j b_{t,j} k_{t,j}^2 \in [0, 2]</latex>，这意味着对称算子 <latex>\mathbf{A}_t^{\text{sym}} = \mathbf{I} - \mathbf{u}_t \mathbf{u}_t^\top</latex> 的全部特征值恰好落在 <latex>[-1, +1]</latex>，因此<b>在整个 <latex>[0, 2]^{d_k}</latex> 区间上，单步谱范数依然严格不超过 1</b>。</li>
+  <li><b>但 <latex>O(\sqrt{T})</latex> 的长期能量上界在精确边界 <latex>b_t = 2</latex> 处会失效。</b>原因藏在对称算子的耗散项里：<latex>\mathbf{I} - (\mathbf{A}_t^{\text{sym}})^2 = (2 - \|\mathbf{u}_t\|_2^2)\mathbf{u}_t \mathbf{u}_t^\top</latex>。当 <latex>b_t</latex> 真正贴死 2 时，反射变成纯粹的无损耗翻转，不再消化旧能量。我们构造了一个极简的极限反例：取 <latex>\mathbf{k}_t = \mathbf{e}_0</latex>、<latex>b_t = 2</latex>、<latex>d_t = 1</latex> 并交替写入正负号的值向量 <latex>\mathbf{z}_t = (-1)^t V \mathbf{e}_0</latex>，状态每步精准变号并与新写入同向累加，诱导出精确的线性增长 <latex>\|\mathbf{S}_T\|_F = \sqrt{2}\, T V</latex>（在 <latex>T=500, V=1</latex> 的双精度测试中实测范数为 707.106781，与理论值之差仅 <latex>6.16 \times 10^{-11}</latex>）。只要一致留出一丁点裕度 <latex>b_t \le b_{\max} &lt; 2</latex>，平方根增长上界即可恢复，只是常数系数会按 <latex>1/\sqrt{2 - b_{\max}}</latex> 放大。</li>
+</ul>
+
+<p>为了看看真实小模型在 <latex>[0, 2]</latex> 上能不能既学得会又不炸范数，我们在 RTX 3060 上训练了 2 层因果模型（特征维 64、4 个头、慢衰减初始化在 64 到 4096 之间）：在长度 64 上预测随机三阶置换群 <latex>S_3</latex>（共 6 个元素）的每步累计乘积，再零样本外推到 128、512、1024 与 2048 步（下表列出 64、128、512 与 2048 步关键节点，共 6 组对照、每组 3 个随机种子）。</p>
+
+<table>
+  <colgroup>
+    <col width="150"/>
+    <col width="120"/>
+    <col width="75"/>
+    <col width="75"/>
+    <col width="75"/>
+    <col width="140"/>
+    <col width="80"/>
+  </colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray"><p>模型变体与擦除范围</p></th>
+      <th background-color="light-gray"><p>L=64（3 种子分布）</p></th>
+      <th background-color="light-gray"><p>L=128</p></th>
+      <th background-color="light-gray"><p>L=512</p></th>
+      <th background-color="light-gray"><p>L=2048</p></th>
+      <th background-color="light-gray"><p>@2048 最大范数（3 种子）</p></th>
+      <th background-color="light-gray"><p>最大 <latex>\|\mathbf{A}_t\|_2</latex></p></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><p>GDN-2 <latex>[0, 1]</latex></p></td>
+      <td><p>0.270</p></td>
+      <td><p>0.215</p></td>
+      <td><p>0.179</p></td>
+      <td><p>0.170</p></td>
+      <td><p>9.9e3 / 3.10e6 / 5.59e6</p></td>
+      <td><p>1.149</p></td>
+    </tr>
+    <tr>
+      <td><p>Stable GDN-2 <latex>[0, 1]</latex></p></td>
+      <td><p>0.265</p></td>
+      <td><p>0.216</p></td>
+      <td><p>0.179</p></td>
+      <td><p>0.169</p></td>
+      <td><p>214.5 / 200.3 / 128.2</p></td>
+      <td><p><b>1.000</b></p></td>
+    </tr>
+    <tr>
+      <td><p>GDN-2 <latex>[0, 2]</latex></p></td>
+      <td><p><b>0.828</b>（0.951, 1.000, 0.531）</p></td>
+      <td><p><b>0.733</b></p></td>
+      <td><p><b>0.488</b></p></td>
+      <td><p>0.254</p></td>
+      <td><p>51.8 / 7.87e4 / <b>4.18e9</b></p></td>
+      <td><p>1.392</p></td>
+    </tr>
+    <tr>
+      <td><p><b>Stable GDN-2 <latex>[0, 2]</latex></b></p></td>
+      <td><p>0.686（0.584, 0.485, <b>0.989</b>）</p></td>
+      <td><p>0.606</p></td>
+      <td><p>0.401</p></td>
+      <td><p>0.243</p></td>
+      <td><p><b>39.7 / 142.0 / 184.9</b></p></td>
+      <td><p><b>1.000</b></p></td>
+    </tr>
+    <tr>
+      <td><p>Stable w/o RW <latex>[0, 2]</latex></p></td>
+      <td><p>0.677</p></td>
+      <td><p>0.516</p></td>
+      <td><p>0.317</p></td>
+      <td><p>0.236</p></td>
+      <td><p>50.9 / 64.2 / 124.3</p></td>
+      <td><p><b>1.000</b></p></td>
+    </tr>
+    <tr>
+      <td><p>Stable w/o DR <latex>[0, 2]</latex></p></td>
+      <td><p>0.557</p></td>
+      <td><p>0.441</p></td>
+      <td><p>0.248</p></td>
+      <td><p>0.188</p></td>
+      <td><p>2357.9 / 241.5 / 39.8</p></td>
+      <td><p><b>1.000</b></p></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>下面这组两联折线图把群追踪上的“可优化性”与“状态安全性”直接摊开：左图（a）记录外推长度从 64 拉到 2048 步的准确率退化，右图（b）展示状态范数随序列长度的增长轨迹，并将各组实测的最大单步谱范数与学到的擦除门 99 分位数注记在图内。</p>
+
+[[figure-anchor:gdn2:state-tracking]]
+
+<p>结果非常耐人寻味。首先，所有 <latex>[0, 1]</latex> 组都被牢牢卡死在 27% 跌向 17%（贴近 16.7% 随机猜测），而所有 <latex>[0, 2]</latex> 组无一例外把学习到的擦除门 99 分位数顶到了精确上限 2.000——负特征值反射是置换追踪的硬需求。其次，<b>GDN-2 <latex>[0, 2]</latex> 的确最容易优化，但代价是灾难性的状态爆炸</b>：3 个种子里有 2 个轻松学会了 <latex>S_3</latex>（训练长度准确率 0.951 与 1.000），代价是最大单步谱范数均值冲到 1.392（峰值 1.407，贴紧 <latex>\sqrt{2}</latex>），外推到 2048 步时有两个种子的状态范数直接飙上 <latex>7.87 \times 10^4</latex> 和 <latex>4.18 \times 10^9</latex>。</p>
+
+<p>反观 <b>Stable GDN-2 <latex>[0, 2]</latex></b>，它把全种子、全长度的单步谱范数严格压在 1.000 以内，外推到 2048 步的最大状态范数不超过 184.9，比 GDN-2 整整压低了 7 个数量级以上；而且第 3 个种子依然学会了精确的 <latex>S_3</latex> 追踪（在 64 步和 128 步分别达到 0.989 和 0.958，外推至 512 步和 2048 步时则回落到 0.591 与 0.318）。但它也清楚暴露出了<b>优化双峰</b>的代价：另外两个种子分别停在 0.584 和 0.485，几乎停在“只学懂偶/奇置换 2 阶子群”的 50% 平台线上；甚至把残差写入直接拉满（去掉衰减调节）后准确率反而跌至 0.557，最大范数反弹到 2357.9（印证了 <latex>b \to 2</latex> 时耗散消失导致无调节写入堆积）。从算子结构来推断，这并非偶然：非对称的 <latex>\mathbf{I} - \mathbf{k}(\mathbf{b}\odot\mathbf{k})^\top</latex> 可以直接构造出像 <latex>\begin{pmatrix} 0 &amp; 0 \\ -1 &amp; 1 \end{pmatrix}</latex> 这样的单向跨通道剪切与复制算子，而对称的 <latex>\mathbf{I} - \mathbf{u}\mathbf{u}^\top</latex> 迫使任意两通道间的耦合必须互为对称，提高了用两层递推拟合非交换群置换的优化门槛。</p>
+
+<h3>4K 隐身、64K 爆破的相变面，与工程落地的三块数值暗礁</h3>
+
+<p>回到篇首留下的前半个谜题：既然 GDN-2 的单步非正规放大始终存在，为什么几乎所有 4K 预训练都能顺利收工，一到 64K 就频频出事？另外，如果要把 Stable GDN-2 真正放进生产训练管线里，公开代码与数值精度上还有哪些论文正文略过不提的实操陷阱？</p>
+
+<p>我们用一组 Lyapunov 指数相图测试锁定了爆炸的触发条件。首先必须澄清一个关键事实：<b>单纯满足单步谱范数大于 1 并不足以让状态爆炸。</b>我们在无写入的随机键以及带有 AR(1) 时间相关性（自相关系数 0 至 0.93）的 Sigmoid 线性单元（SiLU）随机键流上测试（序列长度 4096）发现，在存在 <latex>d_{\text{slow}} \ge 0.999</latex> 的慢通道时即便 100% 的词元步都满足 <latex>\|\mathbf{A}_t\|_2 d_{\max} &gt; 1</latex>，只要方向没有跨步共振，随机旋转会持续打散增长模式，无写入 Lyapunov 指数全程为负（-0.02338 至 -0.00088）。而在另一条持续包含正态新写入的 64K 正常流（自相关 0.75、慢衰减 0.999）测试中，GDN-2 的状态同样靠新写入维持稳态，跑满 64K 词元后状态对数范数依然停在 0.246（有效秩保持在 8.33）。</p>
+
+<p>真正的爆破扳机是<b>跨步亚空间持续对齐</b>：只要在最慢的两个通道上出现交替反持续的键方向配对（经 SiLU 激活后的正负不对称响应放大了错位，使两步交替周期的转移谱半径突破 1），连续扫过耦合权重 <latex>w \in [0, 0.85]</latex> 与最慢通道衰减 <latex>d_{\text{slow}} \in [0.95, 0.9997]</latex>，就能切出一张清晰的“4K 隐身、64K 爆破”相变面：当慢通道还停在短程窗口（<latex>d_{\text{slow}} \le 0.97</latex>）时，需要高达 0.72 以上的极强耦合才会越过零线；一旦慢衰减进入长程所需的 0.9985 以上，临界耦合骤然下降，在正 Lyapunov 指数 0.0006 到 0.009（每词元以 10 为底的对数斜率）之间撑开一条宽阔的延时爆破带。在校准点（<latex>w=0.625, d_{\text{slow}}=0.999</latex>）的 64K 演化中，GDN-2 在 4K 位置的状态对数范数为 5.03——量级仍在普通激活安全区内，但有效秩早已提前塌缩到 1.00；随后它以每千词元约 1.1 个数量级的斜率匀速攀升，在 32K 到 40K 之间（从 36.18 越至 44.50）一举击穿 FP32 上限，到 64K 冲上 <latex>10^{76.11}</latex>，重现了论文中 52,736 词元溢出的轨迹。同一条流上，Stable GDN-2 终值稳在 <latex>10^{0.05}</latex>，同时把有效秩保持在最高水平 6.63；下面这组三联诊断图把前文定位的相变边界、各类修补策略的 64K 演化轨迹与随后要重点剖析的数值精度陷阱一并摊开。</p>
+
+[[figure-anchor:gdn2:lyapunov-numerics]]
+
+<p>把这张三联图看完整，右侧图（c）直接把我们带入了工程落地的三块硬礁——这也是本轮代码与数值审计最需要提前排雷的部分：</p>
+
+<ol>
+  <li><b>社区至今没有公开含残差写入的 Stable GDN-2 训练实现（代码审计）。</b>我们核对了 MemTensor 在 GitHub 公开的仓库 MemT-1.0（核对提交 <latex>4b08b5d</latex>）及其配套 66 页技术报告附录，确认它虽然把自身模型标记为“SGDN-2”，但无论在 Qwen、DeepSeek 还是 Nemotron 适配的 SGLang 推理代码里，实际做法都是用对数 sigmoid 的半指数平稳算出 <latex>\sqrt{\mathbf{b}_t}</latex>，将缩放后的对称键与全 1 擦除门直接喂给标准 GDN-2 推理核。<b>整份仓库完全没有实现残差写入路径 <latex>\mathbf{r}_t</latex>，也没有释放任何分块训练的反向传播 Triton 核函数。</b>换言之，工程界目前能拿到手的只是“去掉残差写入的推理版”。</li>
+  <li><b>残差写入里的 <latex>\sqrt{1 - \mathbf{d}_t^2}</latex> 在半精度（BF16）慢通道藏着梯度炸弹。</b>如果按论文公式直白地写成 <latex>\sqrt{1 - \exp(2\mathbf{g}_t)}</latex>（其中 <latex>\mathbf{g}_t \le 0</latex> 为对数衰减），在 <latex>|g_t| \in [10^{-9}, 5.01]</latex> 的 72 个对数等距采样点上实测，一旦慢通道的 <latex>|g_t| \le 1.925 \times 10^{-3}</latex>（对应半衰期约 360 个词元以上，几乎囊括全部长程记忆通道），BF16 在前向就会把 <latex>\exp(2\mathbf{g}_t)</latex> 截断成 1.0，使开方结果直接归零（占 47/72 个采样点），反向求导 <latex>\partial r / \partial g</latex> 分母为零立刻炸出负无穷；哪怕换成 FP32，到 <latex>|g_t| \le 2.324 \times 10^{-8}</latex> 时（11/72 个采样点）照样炸成负无穷，而简单加零下界截断则会把慢通道梯度全数抹成零。工程上必须在 FP32 下改用精确恒等式 <latex>\sqrt{-\mathrm{expm1}(2\mathbf{g}_t)}</latex>（或再加 <latex>10^{-12}</latex> 保护项避开 <latex>g=0</latex> 除零奇点，见下方代码块）——在极慢的 <latex>|g|=10^{-9}</latex> 处，FP32 输出的前向值（<latex>4.472 \times 10^{-5}</latex>）与反向梯度（-22,360.68）均与 FP64 参考值一致（若末尾回转成 BF16，舍入后约为 <latex>4.458 \times 10^{-5}</latex> 与 -22,400.0）。</li>
+  <li><b>分块并行前缀除法的溢出边界。</b>论文在固定分块内用累积衰减前缀 <latex>\boldsymbol{\gamma}_c = \exp(\sum_{j=1}^c \mathbf{g}_j)</latex> 做除法归一化。我们在已对齐至双精度（误差 <latex>5.55 \times 10^{-16}</latex>）的参考分块实现上扫过不同块长与衰减档位：在极快衰减档（最大衰减率 1.5、半衰期不足 1 词元）下，块长 <latex>C=64</latex> 就足以让 <latex>1/\gamma</latex> 在 FP32 与 BF16 下发生上溢，必须将块长压到 <latex>C \le 32</latex> 才能守住有限值；中速衰减档（最大衰减率 0.5）则可安全撑到 <latex>C=128</latex>，到 <latex>C=256</latex> 才全盘溢出。若硬件需要大块来吃满矩阵单元，就必须改用 Muir 的无除法边界主元分块格式。</li>
+  <li><b>拆分求解与额外矩阵乘的实测代价。</b>前文式 <latex>(\mathbf{I}_C + \mathbf{L})[\mathbf{W},\, \mathbf{U}] = [\mathbf{E},\, (\mathbf{I}_C - \mathbf{J})\mathbf{Z}]</latex> 表明，论文原本只需一次拼接三角求解。若在未融合的 PyTorch 实现中把残差写入拆成两次独立三角求解，在 RTX 3060（批大小 2、8 头、64 维、块长 64）上实测耗时是单求解 GDN-2 的 <b>2.63 倍到 2.87 倍</b>（BF16 4K 序列从 21.54 毫秒升至 56.91 毫秒，16K 从 85.84 毫秒升至 226.69 毫秒），峰值显存增加 <b>13% 到 20%</b>（FP32 16K 从 644 MB 升至 773 MB）。生产级融合 Triton 核通过单次拼接三角求解即可消除多余的内核调度开销，但残差路径额外带来的分块矩阵乘与反向激活缓存仍属固有成本。</li>
+</ol>
+
+<pre lang="python" caption="BF16 慢通道残差缩放项的梯度奇点与 FP32 精确等价修复（及 MemT-1.0 擦除开方写法）"><code># 危险写法：BF16 下 |g| &lt;= 1.925e-3 时 exp(2g) 截断为 1，开方归零、反向梯度直接炸成 -inf
+res_naive = torch.sqrt(1.0 - torch.exp(g).square())
+
+# 工程必需写法：先转 FP32 再利用 expm1(2g) = exp(2g) - 1 避开大数相减抵消，|g|=1e-9 仍精确
+res_safe = torch.sqrt((-torch.expm1(2.0 * g.float())).clamp_min(0.0)).to(g.dtype)
+
+# MemT-1.0 对 sqrt(b_t) 采用的等价光滑写法（logit=-30 时 BF16 梯度仍精确）
+sqrt_b_safe = torch.exp(0.5 * F.logsigmoid(erase_logit.float())).to(erase_logit.dtype)</code></pre>
+
+<p>把全部分析收束在一起：Stable GDN-2 用一记极其简洁的开方对称化，彻底封住了 GDN-2 非正规擦除在长程自相关序列上的指数爆炸，也靠衰减调节把慢通道长期能量稳在了可控范围内；但它并没有解除慢通道“不擦就写不进”的根源矛盾，而且面向 <latex>[0, 2]</latex> 状态追踪的优化双峰、BF16 数值奇点以及缺失的开源训练核都还有待工程补课。对已经大规模把 GatedDeltaNet 变体写进骨干的工业界具身智能模型而言（比如近期采用混合线性注意力的具身策略模型 <latex>\tau_0</latex>-VLA，其 Qwen3.5-2B 骨干中 24 层有 18 层采用 GatedDeltaNet，且会在连续长视界滚动执行中面对高度自相关的视觉—动作流），想要把标量门控升级到通道级精细擦除，要么绕不开这套对称稳态与精确 FP32 数值护栏，要么就得同时引入读出侧的匹配滤波来真正解放慢通道。</p>
+
+<hr/>
+
+<h1>具身世界动作模型的训练期监督与推理期剥离</h1>
+<p>直接策略型的具身世界动作模型普遍借用训练期的未来预测来塑形视觉表征，并在部署阶段卸载生成分支；但监督目标自身的物理结构，直接决定了策略能免疫哪些干扰、又会在哪些真实工况里失效。</p>
+
+<h2>HOG-WAM: Improving Visual Robustness through Future Gradient Prediction</h2>
+<p>Boxuan Dong 等 (2026) · <a href="https://arxiv.org/abs/2611.34811">arXiv</a> · <a href="https://github.com/iPPLab/HOG-WAM">GitHub</a></p>
+
+<h3>未来视觉预测的两难：留住外观会引来噪点，直接改用边缘又会失明</h3>
+<p>想象一台桌面机械臂正准备伸手去拿杯子，指令只说“拿起那只红色的杯子”。直接策略型世界动作模型（World-Action Model，简称 WAM）之所以擅长规划动作，是因为它在训练期会强迫视觉骨干去预测未来几帧画面，借由场景随动作演变的规律来塑形当下的视觉表征。以直接前作 <b>Fast-WAM</b>（下文简称 FastWAM）为例，它在训练时联合预测未来视频与动作序列，到了推理部署阶段则切掉未来视频生成，只把当前观测画面编码一次便直接驱动动作生成。</p>
+<p>可一旦把镜头搬到真实世界，这个设计就会暴露出一个避不开的耦合矛盾：<b>预测未来的完整 RGB 画面，等于让视觉骨干同时学习物体几何边界、表面色彩、环境光照以及传感器像素噪点</b>。机械臂只需要看清桌面上杯子与夹爪的空间相对位置，可灯光偏暖、镜头欠曝或是画面里多出一层噪点雪花时，整条视觉表征都会跟着外观一起漂移。</p>
+<blockquote>
+  <p><em>"RGB prediction supervises object structure together with color, texture, and illumination. These appearance cues help identify objects, but they also vary with lighting and sensor conditions while the manipulation goal remains unchanged. An RGB objective alone thus ties the learned features to appearance factors that can change at deployment."</em></p>
+</blockquote>
+<p>顺着这个矛盾往直觉走，很容易想到另一条出路：既然外观变化最不可靠，不如在输入端直接把彩色图像转成纯粹的局部边缘方向统计——也就是计算机视觉里经典的方向梯度直方图（Histograms of Oriented Gradients，简称 HOG）。早前的表征学习工作 <b>MaskFeat</b> 已经证明，在遮挡预测任务里，回归局部方向梯度比还原原始像素更容易学到稳健的形状特征；而在具身控制方向上，<b>WAM4D</b> 也示范了如何用“训练期挂接未来深度预测、推理期整体拆除”的可移除读出头来给控制骨干注入几何先验。</p>
+<p>但如果把策略看到的 RGB 观测直接替换成手工梯度图像，两件事会同时崩塌。首先，纯边缘图抹掉了色度信息，遇到“按颜色区分目标”的语言指令时，策略立刻分不清桌上的红杯与蓝杯；更致命的是，真实或仿真测试中一旦加上传感器像素噪声，直接从受损画面上提取梯度反而会制造出比原图还糟糕的伪边缘，使策略表现发生断崖式滑坡。</p>
+<callout emoji="💡" background-color="light-blue">
+  <p><b>作者摊在白板上的核心追问：</b><em>"Why training-only supervision? A descriptor useful for supervising a representation need not replace its sensory input. Our HOG raster compresses orientation statistics and removes chromatic information; RGB retains cues for object identity and instruction grounding."</em></p>
+</callout>
+<p>这一问直接把“输入信息”和“训练目标”拆成了两条轨道：<b>HOG-WAM 保持推理端的“RGB 进、动作出”完全不变，只在训练期并接一条无参数的未来梯度监督分支</b>。在包含上万组视觉扰动的 LIBERO-Plus 仿真基准测试里，这套分工产生了鲜明反转——把梯度当成策略输入的替换方案在传感器噪声下全线垫底（64.02%），而只把干净未来梯度当作训练目标的 HOG-WAM 却把传感器噪声下的成功率推高到 78.89%（高于同协议 FastWAM 4.75 个百分点）。不过，此前在同类双塔世界动作模型 <b>SimWAM</b> 的推理审计中曾出现过另一种情形：论文声称“推理时丢弃未来预测”，代码里却只删掉了最后几步未来帧生成，那座 50 亿参数的视频扩散主干在部署时仍旧运行完整的单帧前向计算并常驻十几 GB 显存。因此对 HOG-WAM 的架构宣称，必须顺着代码调用链核实到底删掉了什么、又留下了什么。</p>
+
+<h3>非对称三塔与代码审计：真被切除的 5B 辅助塔，与仍在岗的 5B 视觉主干</h3>
+[[figure-anchor:hogwam:fig1-arch]]
+<p>看图 7 的训练期数据流时，第一眼要留意两个容易误读的细节。其一，<b>只有 RGB 图像序列与确定性 HOG 序列这两条视觉流一起送进同一个冻结的 Wan2.2 三维变分自编码器（Variational Autoencoder，简称 VAE）</b>，而底部的动作序列并不经过视觉自编码器，而是通过独立的线性投影层进入动作扩散 Transformer（Action DiT，30 层、约 10.21 亿参数）。其二，图 7 左上方画出的 HOG 序列缩略图是一张黑底细白线的清晰轮廓草图，但代码真正送进冻结自编码器的并非细白线稿，而是按 8×8 像素格子平铺的粗粒度三通道块状栅格——后面图 9 的真实可视化会立刻印证这一反差。</p>
+<p>训练期站在同一套条件上下文之上的，是三座并行的 30 层扩散 Transformer：50 亿参数的 RGB 主干塔、从它复制初始化而来的 50 亿参数辅助 HOG 塔，以及 10.21 亿参数的动作塔。为了让未来梯度能够反过来塑形控制所用的视觉表征，同时又保证推理时彻底卸下 HOG 塔不产生任何数值落差，每一层耦合模块都执行如图 8 所示的五乘五非对称注意力掩码。</p>
+[[figure-anchor:hogwam:fig3-mask]]
+<p>这张矩阵里的行代表查询、列代表键，<latex>V</latex> 与 <latex>H</latex> 分别表示 RGB 与 HOG 潜变量令牌，下标 <latex>0</latex> 和 <latex>f</latex> 区分当前观测帧与未来帧，底行 <latex>A</latex> 是动作令牌。顺着五行的可见性扫过去，整套剥离逻辑一清二楚：前两行里无论是当前观测 RGB（<latex>V_0</latex>）还是未来 RGB（<latex>V_f</latex>），对右侧所有 HOG 与动作列全盘屏蔽；底行动作令牌 <latex>A</latex> 也只读取当前观测 RGB（<latex>V_0</latex>）以及同一份动作副本自身（训练时每个视觉样本会并发打包 <latex>\tau=8</latex> 份独立加噪的动作副本，呈对角隔离），同样对 HOG 保持盲视。唯一跨界的是中间两行：观测梯度 <latex>H_0</latex> 读取 <latex>[V_0, H_0]</latex>，而真正参与训练损失计算的<b>未来梯度</b> <latex>H_f</latex> <b>则同时读取观测 RGB、未来 RGB、观测梯度与未来梯度四组键和值</b>（即 <latex>[V_0, V_f, H_0, H_f]</latex>）。</p>
+<latex>\frac{\partial \hat{u}^a}{\partial Z^h} = 0, \qquad \nabla_{\theta_v} \mathcal{L}_h \not\equiv 0</latex>
+<blockquote>
+  <p><em>"Observed RGB tokens use observed RGB keys and shared conditioning at every layer, so they remain independent of future visual and HOG tokens throughout the network. HOG queries read the same observed-frame RGB tokens as action queries, allowing the HOG loss to update features used for control through the RGB keys and values."</em></p>
+</blockquote>
+<p>沿着官方开源仓库的训练、导出与推理服务代码逐行追踪，SimWAM 那类“只删头不删塔”的担忧在这里得到了明确区分。在训练完成后导出半精度（bf16）推理权重时，导出函数确实在参数字典层面把整座 50 亿参数的辅助 HOG 塔（4,999,787,712 个参数）物理剔除；而在推理服务端加载双塔 FastWAM 骨架时，程序强制采用严格键名匹配且默认关闭 HOG 分支，标准模式下既不存在 HOG 扩散塔，也不调用梯度栅格转换函数。</p>
+<p>但这并不意味着部署端变成了一个轻量动作头。“推理零额外开销”严格来说只是<u>相对于同构的 FastWAM 基线成立</u>：在部署下来的 60.21 亿参数模型里，高达 <b>83.04% 的权重依然是那座 30 层 50 亿参数的 RGB 扩散塔</b>。以 RoboTwin 120 个视觉令牌的设定为例，每次重规划仍要先对当前帧跑一遍完整的 30 层预填充，消耗 1.248 万亿次浮点运算（TFLOPs，占单次推理总计算量 3.752 TFLOPs 的 33.3%，约等价于 5 步动作去噪）并常驻 44.24 MB 的键值（KV）缓存，随后动作塔再复用这份缓存跑完 10 步去噪积分（2.504 TFLOPs）；而在 LIBERO 98 个视觉令牌设定下，这笔视觉预填充同样占到 1.054 TFLOPs 与 36.13 MB 键值缓存。</p>
+<p>把视角转回训练端，辅助监督的算力代价就更加直观了：双 50 亿视觉塔让训练总参数量升至 1.83 倍（110.21 亿），半精度模型权重占用从 12.04 GB 涨到 22.04 GB，单样本训练计算量则升至 1.83 至 1.87 倍。在 RoboTwin 29,365 步、全局批大小 1,024 的完整训练里，总算力从 370.14 百亿亿次浮点运算（EFLOPs）飙升至 690.27 EFLOPs，多出 320.1 EFLOPs 的训练算力开销——约等价于 8,530 万次完整重规划推理。</p>
+<table>
+  <colgroup>
+    <col width="210"/>
+    <col width="145"/>
+    <col width="145"/>
+    <col width="145"/>
+    <col width="145"/>
+  </colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray">资源与计算量指标</th>
+      <th background-color="light-gray">FastWAM（训练与部署）</th>
+      <th background-color="light-gray">HOG-WAM（训练态）</th>
+      <th background-color="light-gray">HOG-WAM（部署态）</th>
+      <th background-color="light-gray">对应结构与实测口径</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>总参数量（RoboTwin 含本体状态）</td>
+      <td>60.21 亿</td>
+      <td>110.21 亿（1.83 倍）</td>
+      <td>60.21 亿</td>
+      <td>官方权重键清单实算</td>
+    </tr>
+    <tr>
+      <td>分塔参数：RGB / HOG / Action</td>
+      <td>50.00 亿 / — / 10.21 亿</td>
+      <td>50.00 亿 / 50.00 亿 / 10.21 亿</td>
+      <td>50.00 亿（83.04%）/ 已删 / 10.21 亿</td>
+      <td>辅助 HOG 塔精确 4,999,787,712</td>
+    </tr>
+    <tr>
+      <td>半精度（bf16）模型显存占用</td>
+      <td>12.04 GB</td>
+      <td>22.04 GB</td>
+      <td>12.04 GB（另加冻结 VAE）</td>
+      <td>参数量乘以 2 字节（十进制 GB）</td>
+    </tr>
+    <tr>
+      <td>RoboTwin 单样本训练计算量</td>
+      <td>12.31 TFLOPs</td>
+      <td>22.96 TFLOPs（1.87 倍）</td>
+      <td>—</td>
+      <td>并发 8 份动作副本，与日志对拍一致</td>
+    </tr>
+    <tr>
+      <td>RoboTwin 全程总训练算力</td>
+      <td>370.14 EFLOPs</td>
+      <td>690.27 EFLOPs（+320.1 EFLOPs）</td>
+      <td>—</td>
+      <td>29,365 步 × 批大小 1,024</td>
+    </tr>
+    <tr>
+      <td>单次重规划推理计算量（RoboTwin）</td>
+      <td>3.752 TFLOPs</td>
+      <td>—</td>
+      <td>1.248 视觉预填充 + 2.504 动作去噪</td>
+      <td>120 视觉令牌，44.24 MB KV 缓存</td>
+    </tr>
+  </tbody>
+</table>
+<p>顺着训练前向源码再往下翻两层，还能看到两处论文正文没有展开披露的实现细节。第一处是<b>第 0 帧干净梯度的潜在捷径</b>：训练时辅助塔不仅让未来梯度 <latex>H_f</latex> 直接看到未来 RGB 特征 <latex>V_f</latex>，还默认把干净第 0 帧的梯度潜变量 <latex>H_0</latex> 喂进条件输入（同时把第 0 帧排除在梯度预测损失之外），这意味着辅助塔可以借现成的 <latex>H_0</latex> 外推静态背景边缘，减弱梯度完全经由当前观测 <latex>V_0</latex> 反传的压力；源码注释里甚至已经实现了把第 0 帧替换为全零或纯高斯噪声的开关并明确告诫不要混入当前帧 HOG，但论文并未公布这组对照消融。第二处是<b>辅助塔默认直接复制预训练 RGB 塔权重</b>（代码中保留了随机初始化分支同样未汇报），因此训练早期的一部分表征稳定性，还难以与“百亿级等效体量叠加同源视频先验热启动”剥离开来。</p>
+
+<h3>8×8 梯度栅格的物理探针：为什么只免疫像素噪声，却赢不了杂波与阴影</h3>
+<p>理解架构之后，真正决定这套方法成败的问题摆在了物理层面上：为什么把 HOG 塞进输入端会在传感器噪声下崩盘，放到训练监督端就能在噪声下反超，可在背景变化和光照偏移上却反而略微掉分？要回答这几个看似矛盾的数字，不能只停在定性直觉上，得把源码里的确定性梯度算子从头拆开。</p>
+<p>为了匹配预训练视频 VAE 的三通道输入契约，代码先将图像转成灰度 <latex>Y = 0.2989R + 0.5870G + 0.1140B</latex>，做水平与垂直中心差分后统计每个 8×8 像素单元内 9 个无符号方向区间（<latex>0^\circ</latex> 至 <latex>180^\circ</latex>）的幅值直方图（让每个 16×16 的 VAE 图像块恰好覆盖 2×2 个梯度单元）。紧接着的关键一步，是<b>在重叠的 2×2 单元块上执行 L2-Hys 局部对比度归一化</b>——先按块内向量 L2 范数归一化，在 0.2 处截断后再做一次归一化，最后将四个重叠块平均回单个单元的直方图 <latex>h_{qk}</latex>。为了压缩进三个通道，代码利用二倍角 <latex>2\beta_k</latex>（把相差 <latex>\pi</latex> 的同向边缘统一对齐）提取每个单元的总能量与主方向矢量，再用整张图的能量最大值 <latex>b</latex> 做全局缩放并平移到 <latex>[-1, 1]</latex>：</p>
+<latex>e_q = \sum_{k=0}^{8} h_{qk}, \qquad c_q = \sum_{k=0}^{8} h_{qk}\cos(2\beta_k), \qquad d_q = \sum_{k=0}^{8} h_{qk}\sin(2\beta_k), \qquad b = \max(\max_q e_q, \varepsilon)</latex>
+<latex>r_q = \left(\operatorname{clip}\!\left(\frac{2e_q}{b}-1,\,-1,\,1\right),\; \frac{c_q}{b},\; \frac{d_q}{b}\right)</latex>
+<p>从这两行算式就能先看出它为什么会吸引人：对于任何全图统一乘加的光度变换 <latex>Y' = aY + \delta</latex>（比如整体暗一档或偏暖），中心差分天然消掉平移偏置 <latex>\delta</latex>，局部归一化又抵消了比例系数 <latex>a</latex>，理论上似乎对光照和色彩变化天然免疫。可一旦把这套算子放到真实相机画面上运行，局部与全局两次归一化就会展现出完全不同的一面。</p>
+<p>我们在纯 NumPy 中逐行复刻了仓库里的梯度栅格算子与四种图像扰动（通过仓库原有平图像与翻转单元测试验证），在 4 张提取自论文的 640×480 Franka 真机清洁观测帧、9 张 LIBERO 清洁锚帧（共 13 张），以及一组 <b>99 对真实 LIBERO 与 LIBERO-Plus 同场景配对图块（同一初始任务帧与对应视觉扰动变体）及 36 对跨任务对照样本</b>上做了逐阶段保真度测量。受限于本机未加载 Wan2.2 VAE 权重，这里所有新测物理量均直接落在<b>像素空间与进入自编码器之前的 3 通道 HOG 栅格空间</b>中；后文图 10 右侧引用的 DINOv3 与 Wan2.2 VAE 数值，则沿用该批同场景配对样本上测得的潜空间参考标尺。</p>
+[[figure-anchor:hogwam:raster-teaching]]
+<p>先把图 9 的真实可视化贴到眼前，一切机制便不用靠猜。看第 1、2 行 Franka 真机积木堆叠场景：第 1 行清洁画面背后是一块几乎没有纹理的纯色绿幕，能量图（第 3 列）里亮边缘干净地勾勒出机械臂与红蓝积木。一旦按论文混合噪声设定加入标准差 10 的高斯噪声与标准差 0.05 的乘性散斑噪声（speckle noise，第 2 行），看似在 8×8 单元均值阶段还能把余弦相似度撑在 0.890，可紧接着进入 <b>2×2 块级 L2-Hys 归一化</b>后，平坦绿幕上原本微弱的随机像素差分在各个方向上几乎均等，局部归一化立刻把这块各向同性的底噪向量整体抬升到与真实物体边缘同一个量级。</p>
+<p>具体量化下来，绿幕背景的平均归一化能量飙升了 1.29 倍（从最大值的 0.529 涨到 0.683，整张图的中位数与最大值之比从 0.481 抬高到 0.671），整张第 3 列瞬间染成一片均匀亮橙色噪声海，第 4 列方向分量几乎归零。经过减去 1 的基准平移映射进 <latex>[-1, 1]</latex> 后，真实 3 通道栅格在 13 张图像上的余弦保真度断崖跌至 <b>0.316（信噪比 -1.39 dB）</b>，在 4 张 Franka 真机画面上更是跌到 <b>0.069</b>（积木堆叠单张仅 0.109，信噪比 -3.26 dB；若不做中心化、直接保留 <latex>[0, 1]</latex> 正直流偏置则会虚高到 0.926）。</p>
+[[figure-anchor:hogwam:snr-probe]]
+<p>图 10 左图把这种阶梯式塌陷画得清清楚楚：暖色滤镜、半档欠曝和降对比度这三种全局线性光色扰动下，3 通道 HOG 栅格的保真度始终贴在 0.993 至 0.998（信噪比 +19.4 至 +26.2 dB），唯独混合像素噪声在最后一步把输入端彻底击穿。把这组测量和论文代表性消融对照并排摆到下表，就明白了为什么作者在讨论部分会得出反转结论：</p>
+<table>
+  <colgroup>
+    <col width="135"/>
+    <col width="110"/>
+    <col width="110"/>
+    <col width="110"/>
+    <col width="150"/>
+    <col width="175"/>
+  </colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray">LIBERO-Plus 扰动类</th>
+      <th background-color="light-gray">FastWAM（RGB 进）</th>
+      <th background-color="light-gray">RGB-to-HOG（梯度进）</th>
+      <th background-color="light-gray">HOG-WAM（RGB 进 + 梯度监督）</th>
+      <th background-color="light-gray">95% 成对自助置信区间（HOG-WAM 减 FastWAM）</th>
+      <th background-color="light-gray">预 VAE 3 通道 HOG 栅格实测相似度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>传感器噪声（1,601 例）</td>
+      <td>74.14%</td>
+      <td>64.02%</td>
+      <td><b>78.89%（+4.75 pp）</b></td>
+      <td>[+0.88, +8.74] pp</td>
+      <td>合成混合噪声骤跌至 0.316（Franka 0.069）</td>
+    </tr>
+    <tr>
+      <td>相机视角（1,599 例）</td>
+      <td>64.60%</td>
+      <td>43.21%</td>
+      <td><b>68.67%（+4.07 pp）</b></td>
+      <td>[-0.14, +8.16] pp</td>
+      <td>视角配对跌至 0.069（低于跨任务 0.200）</td>
+    </tr>
+    <tr>
+      <td>背景纹理（1,076 例）</td>
+      <td>67.94%</td>
+      <td><b>75.65%</b></td>
+      <td>65.24%（-2.70 pp）</td>
+      <td>[-6.75, +1.28] pp</td>
+      <td>纹理配对跌至 0.366（干净锚帧 0.597）</td>
+    </tr>
+    <tr>
+      <td>光照变化（1,142 例）</td>
+      <td>90.89%</td>
+      <td><b>91.77%</b></td>
+      <td>88.35%（-2.54 pp）</td>
+      <td>[-7.65, +1.30] pp</td>
+      <td>暗影配对 0.547（强光样本 2 例为 0.385）</td>
+    </tr>
+    <tr>
+      <td>语言指令（1,537 例）</td>
+      <td><b>73.78%</b></td>
+      <td>60.57%</td>
+      <td>73.65%（-0.13 pp）</td>
+      <td>[-4.98, +4.45] pp</td>
+      <td>无颜色线索导致梯度输入掉分 13.21 pp</td>
+    </tr>
+    <tr>
+      <td>全部 10,030 变体汇总</td>
+      <td>74.49%</td>
+      <td>66.80%</td>
+      <td><b>75.26%（+0.78 pp）</b></td>
+      <td>[-1.14, +2.67] pp</td>
+      <td>跨任务底噪 0.200（同任务对比边际 +0.222）</td>
+    </tr>
+  </tbody>
+</table>
+<p>（注：上表列出五类主要视觉与语义扰动，其余未单独列出的机器人初始状态扰动 1,550 例与物体布局扰动 1,525 例分别为 -0.26 pp 与 +0.07 pp，合计构成全部 10,030 变体。）</p>
+<blockquote>
+  <p><em>"Under sensor noise the ordering reverses: HOG computed from corrupted observations is the weakest input, whereas HOG computed from clean frames is an effective target. The comparison favors separating the information presented to the policy from the target used to shape its representation."</em></p>
+</blockquote>
+<p>看清这张表，就能顺理成章解开其余三个看似反直觉的结果。先看真实 LIBERO-Plus 里的<b>背景纹理（-2.70 pp）</b>：与图 9 第 4 行对照就知道，真实的桌面贴图（如卵石桌面）并不是零梯度平面，而是布满锐利的高频石缝。经过 L2-Hys 局部归一化与全局最大值挤压，整片桌面的能量普遍亮到最大值的 0.5 至 0.6（全图中位数/最大值从 0.487 涨到 0.604，在 2×2 直方图上对跨任务基线的区分边际从 +0.172 缩水到仅 +0.060），在能量图里甚至亮过前景机械臂，迫使 RGB 骨干去拟合大块无关桌面纹路。</p>
+<p>至于真实<b>光照变化（-2.54 pp）</b>，图 9 第 5 行显示真实光照变动常伴随着清晰的斜向投射硬阴影，在梯度能量图上同样刻出一条条高对比度的伪边缘（强光样本里的 3 通道相似度更跌至 0.385）。不过，论文按源任务簇重采样算出的光照差异 95% 置信区间宽阔地跨过零点（[-7.65, +1.30] pp），而且我们的物理探针未经过视频自编码器或闭环策略重训，因此斜影分心还只是从表征特征推出的机制推断。</p>
+<p>接着看另一个看似矛盾的现象：<b>RGB-to-HOG（梯度当输入）</b>反而在背景和光照两项上跑赢了两位 RGB 输入模型（75.65% 与 91.77%）。道理很直白：在这两类测试集里没有替换语言指令、也较少依赖精细色差区分目标，梯度算子粗暴抹掉整体色调偏置后恰好帮策略屏蔽了一部分外观扰动——但它付出的代价是语言指令类暴跌 13.21 个百分点、传感器噪声下彻底塌陷。</p>
+<p>最后，<b>相机视角变化</b>这一行则提供了极干净的否定性判据：图 10 右图测得视角平移时 3 通道 HOG 栅格的同场景相似度仅有 <b>0.069</b>，甚至低于不同任务之间 0.200 的随机基线——这直接排除了“HOG 特征本身具备视角不变性”的猜测。策略之所以能在视角偏移上多出 4.07 个百分点（置信区间 [-0.14, +8.16] pp 略跨零），更合理的解释是要求从受损观测重构清晰未来几何边界，促使 RGB 主干少去依赖特定训练视角下的纹理快捷方式。</p>
+
+<h3>横向坐标与基线悬案：ST-WAM、SG-WAM 对照，以及 51.5% 跃升至 74.49% 的工程真相</h3>
+<p>把目光从 HOG 内部挪开，放回整个 WAM 未来监督空间路线之争，图 10 右图提供了一把直观的横尺。图中将两类物理量排在同一根坐标系上：<b>同场景相似度</b>（<latex>S_{\mathrm{same}}</latex>）测的是同一任务里干净初始帧与其视觉扰动变体之间的余弦相似度，<b>跨任务相似度</b>（<latex>S_{\mathrm{cross}}</latex>）测的则是同一场景族下完全不同任务初始帧之间的相似度。理想的未来监督空间应当把“同一场景遭遇扰动”和“换了另一个任务”尽可能拉开。</p>
+<p>把各路横向邻里放到这把尺子上，路线的分歧一目了然：<b>ST-WAM</b>（72.8%）除了预测视频 VAE 潜变量之外，还引入冻结的 DINOv3 语义未来监督与历史记忆检索模块。我们在早前对 99 对样本的潜空间诊断里已经看到，DINOv3 确实对光照、阴影有着惊人的表面稳定性（暗光下同场景相似度高达 0.950），但它的<b>跨任务相似度也高达 0.862</b>（同一回合首帧与末帧之间甚至高达 0.952）——换句话说，DINOv3 单帧表征几乎被静态桌面布局统治，与任务进度和动作变化相关的信号极其稀薄。</p>
+<p>为了躲开外部冻结视觉塔在未来预测目标上的这层高底噪，<b>SG-WAM</b>（73.0%）在未来潜状态监督上改用策略自身指数移动平均（EMA）维护的 0.9B 内生隐空间，换来视角与背景上的均衡表现——但请注意，它训练期的主视角视觉令牌依然受冻结的外部 VGGT 三维教师监督，去掉的是外部未来预测靶而非全部冻结视觉塔；<b>ForeWAM</b>（61.6%，基于其论文测得的 1,482 个观测子集）则把重心放到未来键值缓存与隐式动作监督以压缩推理延迟。相比之下，HOG-WAM 走到了与 DINOv3 几乎正交的另一端：它的 3 通道栅格把跨任务基线噪声一口气压低到 <b>0.200</b>，彻底清除了 DINOv3 式的场景布局拥挤，却也把对抗真实背景贴图与硬阴影的短板暴露无遗。</p>
+<table>
+  <colgroup>
+    <col width="150"/>
+    <col width="190"/>
+    <col width="155"/>
+    <col width="295"/>
+  </colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray">路线与代表作</th>
+      <th background-color="light-gray">未来监督目标或读出方式</th>
+      <th background-color="light-gray">LIBERO-Plus 总体（及各自论文所引基线）</th>
+      <th background-color="light-gray">结构长板与核心代价</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FastWAM（HOG-WAM 同配复训）</td>
+      <td>纯 Wan2.2 VAE 未来 RGB</td>
+      <td>74.49%（本仓库匹配复训）</td>
+      <td>清洁与动作多副本训练后基准极强，但对像素加噪偏脆（RoboTwin 混合噪声掉 13.2 pp）</td>
+    </tr>
+    <tr>
+      <td>ST-WAM（2026）</td>
+      <td>VAE + DINOv3 未来语义 + 历史记忆检索</td>
+      <td>72.8%（自引 Fast-WAM 基线 51.5%）</td>
+      <td>抗外观偏移强，但 DINOv3 跨任务底噪高达 0.862，进展梯度偏薄</td>
+    </tr>
+    <tr>
+      <td>SG-WAM（2026）</td>
+      <td>0.9B 策略 EMA 内生未来空间（训练主视角仍受冻结 VGGT 教师监督）</td>
+      <td>73.0%（自引 Fast-WAM 基线 50.0%）</td>
+      <td>未来目标不再依赖外部预测塔，抗视角与背景均衡</td>
+    </tr>
+    <tr>
+      <td>ForeWAM（2026）</td>
+      <td>未来键值与隐式动作监督</td>
+      <td>61.6%（1,482 例观测子集；自引 Fast-WAM 基线 51.5%）</td>
+      <td>聚焦推理解耦与推理降延迟</td>
+    </tr>
+    <tr>
+      <td>HOG-WAM（本作）</td>
+      <td>确定性 8×8 L2-Hys 3 通道未来 HOG + 非对称掩码</td>
+      <td><b>75.26%</b>（传感器噪声 +4.75 pp）</td>
+      <td>推理真删 5B 辅助塔、跨任务底噪低至 0.200；但训练算力 1.83–1.87 倍、仍留 5B RGB 预填充，且抗不住杂波与硬阴影</td>
+    </tr>
+  </tbody>
+</table>
+<p>把这张横向对比表前后对齐着看，一个数字反差会立刻跳出来：为什么 ST-WAM、ForeWAM 和 SG-WAM 论文里引用的 Fast-WAM 基线全都徘徊在 <b>50.0% 至 51.5%</b>，而 HOG-WAM 自己复训的 FastWAM 基线却拿了 <b>74.49%</b>，甚至直接反超 ST-WAM（72.8%）和 SG-WAM（73.0%）？</p>
+<p>翻遍 HOG-WAM 仓库的训练与评测脚本，我们在代码里找到了<b>四项实打实的工程差异</b>。虽然由于缺乏逐项消融实验，无法定量拆出这 20 多个百分点的鸿沟究竟由哪一项贡献了多少分，但它们合在一起足以合理解释为什么同一条基线模型换一套脚本就多出二十余分：</p>
+<ul>
+  <li><b>剥离非语言任务的评测文件名后缀污染</b>：LIBERO-Plus 评测集的文件名里编码了桌子材质、视角、初始状态和噪声等级，默认的“文件名转指令”逻辑会把这些元数据后缀直接塞进文本提示里；HOG-WAM 的评测脚本在检测到非语言扰动类别时，会强制把指令替换回干净的原始训练文本，避免无关词扰乱语言条件。</li>
+  <li><b>锁定 OpenGL 图像坐标朝向</b>：这套代码的训练轨迹使用原生 OpenGL 朝向存储画面，评测脚本显式钉死了模拟器的 OpenGL 图像朝向约定，防止像不少基准复现那样因为全局截图约定切换导致画面静默上下颠倒而掉分。</li>
+  <li><b>数据层剔除零动作静止帧</b>：数据读取管线自动过滤夹爪未动且位移范数小于 <latex>10^{-4}</latex> 的停顿帧，压缩无效停顿、提高有效梯度更新密度。</li>
+  <li><b>每条视觉样本并发打包 8 份动作副本</b>：在 224×448 双摄拼接画布上，FastWAM 与 HOG-WAM 共同采用每帧并发 <latex>\tau=8</latex> 组独立采样噪声与时间步的动作块微调 13,200 步（有效批大小 256）。</li>
+</ul>
+<p>正因各家代码库在指令清洗、图像朝向与动作副本数上并不对齐，直接拿着不同论文自报的 LIBERO-Plus 绝对分排座次极易失真，同仓库内配对基线之差才是可靠的读数基准。</p>
+
+<h3>跨基准与真机统计审计：混合噪声七成增量集中于三项，真机大涨主要由绿幕叠积木拉动</h3>
+<p>沿着“配对差异”这把尺子往后走，我们把论文附录里全部 50 个 RoboTwin 仿真任务（6 种测试条件 × 4 个对比模型共 1,200 个单元格）以及全部 400 次 Franka 真机测试做了一次全量统计拆解。</p>
+[[figure-anchor:hogwam:stats-audit]]
+<p>先看图 11 左图对双臂仿真基准 RoboTwin 50 个任务的逐项拆解。在论文主表六种测试条件里，FastWAM 与 HOG-WAM 在清洁（92.08% 对 91.88%）、随机化（91.30% 对 91.36%）、暖滤镜（89.16% 对 89.96%）、欠曝（90.90% 对 91.48%）与降对比度（89.14% 对 90.00%）上几乎打平，仅混合噪声拉开了 4 个百分点（78.86% 对 82.86%）；在四项视觉扰动均值上，HOG-WAM 达到 88.58%，高于通用策略 <latex>\pi_{0.5}</latex>（44.07%）与联合世界动作模型 MOTUS（84.76%）。</p>
+<p>不过要看懂逐任务波动，先得把评测器本身的一层底噪标出来：仓库评测补丁脚本记录，上游 RoboTwin 在专家运动规划器偶发无解时会自动顺延随机种子。跨 13 轮归档日志实测，同一初始种子跑出来的 25 集场景平均只有 <b>91.9%</b> 重叠（通常 23 集相同，极端时只剩 16 集），仅未配对场景种子漂移本身就会带来 <b>±4 个百分点的典型波动（极端可达 ±16 个百分点）</b>。</p>
+<p>拿这条 ±4 个百分点的黄带去卡全部 6 个条件，分布的真实形状就浮出来了：在清洁、随机化、欠曝与降对比度这 4 个条件里，<b>50 个任务中有 74% 至 84% 落在 ±4 个百分点的种子波动带以内，配对差值中位数精准等于 0.0 个百分点</b>（双边 Wilcoxon 检验 <latex>p</latex> 值在 0.245 到 0.819 之间，统计上与平手无异）。</p>
+<p>即便是论文作为核心战果突出的<b>混合噪声（平均 +4.00 pp，5,000 集中净胜 +200 集）</b>，增量也高度集中在极少数任务上：仅仅“双臂递交积木”（12% 升至 67%，+55 个百分点）、“把瓶子放进垃圾桶”（15% 升至 69%，+54 个百分点）与“把小桶倒进大垃圾箱”（42% 升至 70%，+28 个百分点）这三个任务，就占去了全部 200 集净增成功数中的 <b>137 集（68.5%）</b>。放眼全部 50 个任务，混合噪声下的配对差值<b>中位数其实只有 +1.0 个百分点</b>，有 26 个任务停在 ±4 个百分点底噪带里，还有 16 个任务反而倒退（例如把易拉罐放进篮子掉了 12 个百分点）。</p>
+<p>与此同时，“打开微波炉”这一项任务成了全榜最突出的统计异常点：在 6 个测试条件中的 5 个里它都处于全榜垫底位置（清洁 66% 跌到 49%、随机化 69% 跌到 60%、<b>暖滤镜从 65% 暴跌 37 个百分点至 28%</b>、欠曝 75% 跌到 64%、降对比度 47% 跌到 28%，在四项加噪或光色扰动上平均掉分 13.25 个百分点，只在混合噪声下从 22% 升到 36%）。由于手头没有该任务的场景观测帧或任务代码，我们如实记录这组跨条件统计结果，不对单任务成因作外观猜想。</p>
+<p>再看图 11 右图以及下面完整的 Franka 四任务双条件矩阵：右图仅逐任务画出了清洁观测下的 95% Wilson 置信区间，含噪条件只在最底行的四任务汇总中给出。把全量双条件明细摆进表格后，真机表面上最抢眼的成绩——清洁观测下四任务宏平均从 40% 跳到 59%（+19.0 个百分点，双边 Fisher 精确检验 <latex>p=0.0107</latex>）——拆开以后同样呈现出极强的单任务杠杆。</p>
+<table>
+  <colgroup>
+    <col width="190"/>
+    <col width="145"/>
+    <col width="145"/>
+    <col width="145"/>
+    <col width="165"/>
+  </colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray">Franka 真机任务（每项 25 次）</th>
+      <th background-color="light-gray">清洁观测：FastWAM → HOG-WAM</th>
+      <th background-color="light-gray">清洁增益与 Fisher 检验</th>
+      <th background-color="light-gray">混合噪声：FastWAM → HOG-WAM</th>
+      <th background-color="light-gray">含噪增益与 Fisher 检验</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>支架倒置重定位</td>
+      <td>10/25 (40%) → 12/25 (48%)</td>
+      <td>+8 pp（p = 0.776）</td>
+      <td>3/25 (12%) → 5/25 (20%)</td>
+      <td>+8 pp（p = 0.702）</td>
+    </tr>
+    <tr>
+      <td>蔬果放入果篮</td>
+      <td>15/25 (60%) → 17/25 (68%)</td>
+      <td>+8 pp（p = 0.769）</td>
+      <td>8/25 (32%) → 10/25 (40%)</td>
+      <td>+8 pp（p = 0.769）</td>
+    </tr>
+    <tr>
+      <td>红蓝积木堆叠</td>
+      <td>8/25 (32%) → <b>20/25 (80%)</b></td>
+      <td><b>+48 pp（p = 0.0014）</b></td>
+      <td>6/25 (24%) → 9/25 (36%)</td>
+      <td>+12 pp（p = 0.538）</td>
+    </tr>
+    <tr>
+      <td>圆柱精准插孔</td>
+      <td>7/25 (28%) → 10/25 (40%)</td>
+      <td>+12 pp（p = 0.551）</td>
+      <td>0/25 (0%) → 0/25 (0%)</td>
+      <td>0 pp（p = 1.000）</td>
+    </tr>
+    <tr>
+      <td>全部 4 任务汇总（100 次）</td>
+      <td>40/100 (40%) → 59/100 (59%)</td>
+      <td><b>+19.0 pp（p = 0.0107）</b></td>
+      <td>17/100 (17%) → 24/100 (24%)</td>
+      <td>+7.0 pp（p = 0.293）</td>
+    </tr>
+    <tr>
+      <td>去掉积木堆叠（其余 3 任务 75 次）</td>
+      <td>32/75 (42.7%) → 39/75 (52.0%)</td>
+      <td>+9.3 pp（p = 0.3265）</td>
+      <td>11/75 (14.7%) → 15/75 (20.0%)</td>
+      <td>+5.3 pp（p = 0.518）</td>
+    </tr>
+  </tbody>
+</table>
+<p>从这张表可以看出，整个清洁环境 40% 到 59% 的 +19 次净胜里，有 <b>63.2%（+12 次）来自“红蓝积木堆叠”这一个任务（8/25 跃升至 20/25）</b>，恰好对应图 9 第 1 行那张几乎无杂波的纯色绿幕与高对比积木场景；而其余三个任务在 25 次测试里的 95% Wilson 置信区间高度重叠（单个 <latex>p</latex> 值均在 0.55 至 0.78 之间）。一旦把积木堆叠抽掉，剩下 75 次清洁测试的合并差异就回落到不具备统计显著性的 +9.3 pp（<latex>p=0.327</latex>），混合噪声下四任务合并同样未过显著性门槛（+7.0 pp，<latex>p=0.293</latex>），而需要精细对准的圆柱插孔在混合噪声下双方均只录得 0/25。</p>
+<p>至于为什么真机上的平均涨幅看起来比仿真大得多，两项工况差异提供了一条合理的归因路径（虽未经过单变量受控消融隔离）：RoboTwin 使用 27,225 条含域随机化的轨迹把 FastWAM 已经推到了 91% 至 92% 的高分饱和区，辅助几何损失的改进空间本来极窄；而 Franka 真机只有 900 条训练演示（演示规模相差 30 倍）、基线落在 40% 区间，且整套物理评测仅跑了单个训练检查点、各 25 次未配对试次——在低数据与低基线区间，额外的辅助几何监督天然拥有更大的正则化空间，同时也把单次训练种子的随机起伏折叠进了数字里。</p>
+<callout emoji="✅" background-color="light-green">
+  <p><b>对 HOG-WAM 的完整判断：</b>HOG-WAM 依然在部署端保留了 50 亿参数的 RGB 主干，对强背景杂波与硬阴影也并未形成免疫；它真正确立的进展，在于用一套零参数外部算子证明了<b>“输入保真度”与“训练监督目标”可以非对称解耦</b>——在干净未来梯度监督的倒逼下，保留 50 亿 RGB 主干学会过滤高频像素噪点，同时守住语言指令所需的色彩与物体身份。</p>
+</callout>
+<p>围绕这组发现，两项尚未被论文或代码审计回答的机制问题已经非常清晰：其一是启用仓库已实现但未报告的纯噪声第 0 帧条件开关重训对照，检验堵上当前帧梯度旁路后背景与清洁分能否继续抬高；其二是在真实权重上扫描 50 亿视觉塔第 0 至 30 层的截断动作误差——此前在 SimWAM 上的类似探针曾发现动作头读出的表征在中层第 15 层便已收敛，后半座塔只服务被丢弃的未来画面，因此对 HOG-WAM 跑一次同样的层间截断扫描，就能检验未来梯度监督是否把动作决策所需的几何信息推进了更浅的层里（这两项检验均需全量重训算力或完整策略权重，尚待后续实测验证）。</p>
+
+<hr/>
+
+<h2>具身世界模型与智能体策略的近期相关工作</h2>
+<p>同一方向下另有四项近期工作分别从物理穿模检测、前沿模型策略接口、人类视频上下文对齐与可验证信念停止决策切入，为上述监督目标与部署边界的讨论提供横向对照。</p>
+<table>
+  <colgroup>
+    <col width="200"/>
+    <col width="230"/>
+    <col width="230"/>
+    <col width="90"/>
+  </colgroup>
+  <thead>
+    <tr>
+      <th background-color="light-gray">论文</th>
+      <th background-color="light-gray">核心贡献</th>
+      <th background-color="light-gray">为什么重要</th>
+      <th background-color="light-gray">链接</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Non-penetrating World Models</b> (Dai 等, 2026)</td>
+      <td>提出无穿透世界模型评测基准与轻量安全读出头，发现冻结扩散 Transformer 隐状态本身已编码候选动作是否会穿透物理障碍，将六款视频世界模型的平均物理违例率从 74% 降至 16%（公开代码、基准与权重）。</td>
+      <td>与“从冻结骨干隐状态读出物理约束”路线直接呼应，提供交互视频世界模型物理穿模的新基准与轻量拦截思路。</td>
+      <td><a href="https://huggingface.co/papers/2611.27963">HF</a> / <a href="https://arxiv.org/pdf/2611.27963">PDF</a></td>
+    </tr>
+    <tr>
+      <td><b>Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness</b> (Wu 等, 2026)</td>
+      <td>系统解剖前沿多模态大模型直接充当机器人策略时的调度框架（提示、规划、动作执行、工具使用），在 RoboLab-120 上取得 83.3% 成功率（超出最强报告基线 26.2 个百分点）并完成 15/20 次真机零样本操作，受控干预显示模型更依赖精准空间目标估计而非显式低层轨迹生成。</td>
+      <td>把前沿模型具身闭环的增益拆到表征与工具接口上，说明无需手写复杂技能原语也能释放原生视觉空间推理能力。</td>
+      <td><a href="https://huggingface.co/papers/2611.31201">HF</a> / <a href="https://arxiv.org/pdf/2611.31201">PDF</a></td>
+    </tr>
+    <tr>
+      <td><b>Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts</b> (Xiang 等, 2026)</td>
+      <td>针对人类视频上下文学习缺乏动作时间对齐与任务身份捷径问题，用视频到视频生成扩充对齐数据并结合任务内对比损失训练上下文世界动作模型，在七项未见 RoboTwin 任务上达到 69.5% 成功率（超出 Zero-WAM 22.6 个百分点）。</td>
+      <td>直面世界动作模型在上下文学习中死记初始场景捷径的问题，与前文对训练监督目标捷径的审视同向。</td>
+      <td><a href="https://huggingface.co/papers/2611.28732">HF</a> / <a href="https://arxiv.org/pdf/2611.28732">PDF</a></td>
+    </tr>
+    <tr>
+      <td><b>Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe</b> (Sin 等, 2026)</td>
+      <td>利用模拟器每步可算的精确后验分布构造可验证信念强化学习奖励，在证据不足时鼓励继续收集观测、证据充足时再提交答案，无需额外裁判模型或读取智能体自述信念，在九组评测上平均比基础模型高 17.1%。</td>
+      <td>直接回应“智能体停止权与结果奖励盲区”问题，用精确后验替代容易被钻空子的过程裁判模型。</td>
+      <td><a href="https://huggingface.co/papers/2611.32884">HF</a> / <a href="https://arxiv.org/pdf/2611.32884">PDF</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr/>
+
+<h1>跨主题观察</h1>
+<p>把线性注意力稳定性与具身世界动作模型这两组实验放在一起对照，一处共通的评测盲区格外醒目：<b>在干净、低杂波或短视界条件下的常规总分，往往把系统真正失效的机制边界掩盖在平均表现背后。</b>在序列建模一侧，撤掉衰减调节因子的变体在洁净词池的联想召回探针上反而取得全场最高的长程准确率（0.757），因为解除限制等于放开了慢通道的满幅写入；可一旦回到包含真实语料噪声的长程检索基准，这股无约束的写入堆积就迅速把长程能力冲垮（RULER 均分从 25.43 跌至 13.53）。在具身策略一侧，干净未来梯度监督在合成像素噪声下把成功率推高 4.75 个百分点，在纯色绿幕的真机积木堆叠上更是拿到 +48 个百分点的显著跃升；但换到卵石纹理桌面或斜向硬阴影场景时，同一套局部对比度归一化反而把桌面纹路与阴影边缘一起抬成高幅值特征，使得脱离任务与背景拆分的汇总增益很难直接外推到杂乱桌面。</p>
+<p>两条线索也在具身长视界控制的骨干选型上直接交汇。一端是以 HOG-WAM 为代表的无状态视觉重编码路线：每次重规划都在当前单帧上重新跑完 30 层 50 亿参数的 RGB 扩散塔（在 98 至 120 个视觉令牌下视觉预填充计算量达 1.054 至 1.248 万亿次浮点运算），以此换取跨步误差不累积；另一端则是已把 GatedDeltaNet 写进主干的具身模型（例如 <latex>\tau_0</latex>-VLA 的 24 层骨干中有 18 层采用该结构），它们在连续滚动执行中面对高度时间自相关的视觉—动作流时，恰好落入非正规擦除最容易触发跨步对齐放大的区间，而改用对称化与衰减调节后又不得不在慢通道低擦除写入裕度（<latex>d=0.999</latex> 时仅余 4.47%）与残差通路额外矩阵乘及显存开销之间权衡。两组证据共同说明，无论是用固定状态矩阵取代全注意力，还是用无参数几何目标替代部分像素监督，决定实际可用性的约束都落在总均分之外——前者取决于慢通道写-擦耦合与半精度数值范围，后者取决于场景纹理分布、随机种子基线与训练算力代价的集中度。</p>
