@@ -148,7 +148,7 @@ case "$agent" in
         # network enabled (needed for web search, HF, Lark, etc.). --add-dir grants
         # the Colab CLI's session-state dir write access additively, so any
         # writable_roots configured in ~/.codex/config.toml keep working and the
-        # local→Colab→Inspire compute ladder stays reachable from this launcher.
+        # local→Colab compute ladder stays reachable from this launcher.
         exec codex exec \
             --sandbox workspace-write \
             --ask-for-approval never \

@@ -1,7 +1,7 @@
 # Ignore all files by default
 *
 
-# Reading-agent contract and platform context
+# Reading-agent contract
 !AGENTS.md
 
 # Agent skills and scripts
