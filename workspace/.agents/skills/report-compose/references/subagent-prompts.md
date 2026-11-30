@@ -8,8 +8,8 @@
 
 ## 模板一：线程写手（两阶段：先反驳提纲，再正式成文）
 
-- **模型选择**：显式选择文字能力与结构判断俱佳的模型；环境不支持时回退并记录。
-- **输入边界**：只给**本线程**的写作简报、衔接契约、源材料路径，以及写手必读规范（`references/format.md`、`references/anti-ai-zh.md`、`references/writing-craft.md`、`lark-doc` 的 DocxXML 参考）。**不要**给整份全文提纲或其他线程的草稿。
+- **模型选择**：对照预检记录的 `drafts/models.md`（源自系统上下文如 `<system-reminder>` 或工具定义），在**阶段 A 创建写手时就显式传入**写作与结构判断俱佳的模型别名（阶段 B 续派同一写手通常会沿用原模型，不能等阶段 B 再切）。严禁因工具 `model` 字段无 `enum` 就草率回退默认；仅当系统上下文与工具接口均确实未公布任何可选别名时才允许回退，并在 `checklist.md` 写明核对依据与实际使用的模型。
+- **输入边界**：只给**本线程**的写作简报、衔接契约、源材料路径，以及写手必读规范（`references/format.md`、`references/anti-ai-zh.md`、`references/writing-craft.md`、`references/calibration.md`、`lark-doc` 的 DocxXML 参考）。**不要**给整份全文提纲或其他线程的草稿。
 
 ### 阶段 A：提纲与衔接契约审查（动笔前必走）
 
@@ -24,6 +24,7 @@
   - workspace/.agents/skills/report-compose/references/writing-craft.md
   - workspace/.agents/skills/report-compose/references/anti-ai-zh.md
   - workspace/.agents/skills/report-compose/references/format.md
+  - workspace/.agents/skills/report-compose/references/calibration.md（按日期倒序重点读近期失败校准例；若旧条目含已撤除的历史配额，以当前规范为准）
 
 请先通读上述文件，然后直接反驳或确认以下五点（不超过 18 行）：
 1. 叙事起点是否真的做到了“图景先于符号”？有没有把训练配置、术语定义或结论剧透塞在读者看懂问题之前？
@@ -56,7 +57,7 @@
 ## 模板二：全文装配写手（干净上下文撰写外框与衔接）
 
 - **适用时机**：全部深度线程片段（`drafts/sections/*.docxxml`）定稿后，装配成完整候选稿 `runs/<run-id>/report.docxxml` 时。
-- **模型选择**：显式选择文字能力与结构判断俱佳的模型；环境不支持时回退并记录。
+- **模型选择**：对照预检记录的 `drafts/models.md`（源自系统上下文如 `<system-reminder>` 或工具定义），显式传入写作与结构判断俱佳的模型别名。严禁因工具 `model` 字段无 `enum` 就草率回退默认；仅当系统上下文与工具接口均确实未公布任何可选别名时才允许回退，并在 `checklist.md` 写明核对依据与实际使用的模型。
 - **输入边界**：只给全文提纲、全部已定稿的线程片段、短名单素材、配图清单（`assets/figures.json`）与写手规范。**不要**喂入压缩的实验日志或未整理的调查笔记，让装配者在干净上下文里保持与线程正文一致的语态水准。
 
 ```text
@@ -72,6 +73,7 @@
   - workspace/.agents/skills/report-compose/references/writing-craft.md
   - workspace/.agents/skills/report-compose/references/anti-ai-zh.md
   - workspace/.agents/skills/report-compose/references/format.md
+  - workspace/.agents/skills/report-compose/references/calibration.md（按日期倒序重点读近期失败校准例；若旧条目含已撤除的历史配额，以当前规范为准）
 
 装配必须严格遵守以下五条约束：
 1. **只写外框与衔接，绝不篡改线程事实**：你负责撰写 `<title>`、开篇综述、亮点 `<callout>`（若确实存在明显出众的工作）、各主题 `<h1>` 与 1–3 句小综述、短名单表（若有轻量留意作品）以及可选的 `<h1>跨主题观察</h1>`。你可以微调线程段首尾的一两句过渡让衔接顺畅，但**严禁**改动任何线程正文里的数字、公式、统计口径、引用来源或实证边界，也**严禁**编造线程正文里没有的新事实。
@@ -119,8 +121,8 @@
 
 ## 模板四：第二关冷读者顺序首读（纯逻辑、可读性与温度测量）
 
-- **模型选择**：显式选择文字能力与结构判断俱佳的模型，且**优先不同于主代理与写手**；环境不支持时回退并记录。
-- **严格输入隔离**：**只给** `report.docxxml` 与 `assets/figures.json` 两个文件路径。**严禁**传入提纲、简报、线程包、论文缓存、审校记录，也**不传入 `writing-craft.md`**（保留真实同行首读直觉，不拿着正面范本对号入座）。
+- **模型选择**：对照 `drafts/models.md` 显式传入写作与结构判断俱佳的模型别名，且**优先不同于主代理与写手**（不因工具 `model` 字段无 `enum` 就回退默认）；仅当预检核对系统上下文与工具接口均无可选别名时才允许回退，并在 `checklist.md` 写明核对依据与实际模型。
+- **严格输入隔离**：**只给** `report.docxxml` 与 `assets/figures.json` 两个文件路径。**严禁**传入提纲、简报、线程包、论文缓存、审校记录，也**不传入 `writing-craft.md` 与 `calibration.md`**（保留真实同行首读直觉，不拿着正面范本或历史校准例对号入座）。
 - **主代理路由规则（不写进下面的 prompt）**：若冷读者返回「发现文内事实矛盾」，视作第一关漏检，先退回第一关补核后再重做冷读；若返回「需结构性重写」，完成结构修订后必须新开一名冷读者重新顺序首读；若返回「仅局部措辞可修」，修订后可直接进入机器门禁。
 
 ```text

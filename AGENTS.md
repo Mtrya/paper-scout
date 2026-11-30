@@ -75,9 +75,7 @@ Each file has a distinct job. Do not let them bleed into each other.
 
 **`workspace/.agents/skills/report-compose/SKILL.md`** — DocxXML research report composition as a streamlined pipeline: motivation and cause-and-effect first, "colleague walking through the paper at a whiteboard" voice preserving key verbatim questions/figures with rich Feishu visual scaffolding (bold/underline propositions, blockquotes, callouts, natural `<h3>` subheadings, display math, and explanatory diagrams alongside result plots), scope-matched writer briefs, explicit model routing for writing and cold reading, two human review gates (storyline/fact-check and sequential no-lookahead cold reading) plus a machine hard-stop gate, Feishu doc creation, media insertion, user notification, and run-packet report preservation. Formatting rules, gate definitions, modern AI-tone pitfalls, multi-author paragraph-level writing craft exemplars with analysis (`writing-craft.md`, writer-only), subagent delegation prompt templates (`subagent-prompts.md`), and the manual delivery flow live in `references/`; `scripts/push_report.py` automates chunked push, anchor-based image placement, and verification. Uses `lark-doc` and `lark-im` for command details.
 
-**`workspace/.agents/skills/remote-compute/SKILL.md`** — backend selection for compute-bound research actions in `full`-stream deep dives: local first, then Colab for short single-GPU work, then the Inspire platform for multi-GPU or long jobs, with unchanged evidence-promotion rules and an explicit blocker when no backend is available. Defers command details to the harness-level `inspire` skill and project context to `workspace/INSPIRE.md`.
-
-**`workspace/INSPIRE.md`** — project-level Inspire platform context (default workspace, image, path conventions, live workloads). Gitignored and local-only — it may accumulate sensitive operational details, so each deployment maintains its own; do not commit it.
+**`workspace/.agents/skills/remote-compute/SKILL.md`** — backend selection for compute-bound research actions in `full`-stream deep dives: local first, then Colab for single-GPU work, with unchanged evidence-promotion rules and an explicit blocker when neither backend is available.
 
 **`scout.sh`** — the launcher. Computes the date, selects the prompt and launches the reading agent from `workspace/`. The only file that knows the harness invocation.
 
@@ -103,7 +101,6 @@ The reading agent's home is `workspace/`. These invariants must hold across prom
 ```text
 workspace/
 ├── AGENTS.md          # reading-agent contract
-├── INSPIRE.md         # project-level Inspire platform context (gitignored, local-only)
 ├── .agents/skills/    # the skills (the method)
 ├── memories/
 │   ├── MEMORY.md         # near-stable research orientation
