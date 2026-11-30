@@ -34,7 +34,7 @@ user-invocable: false
 
 运行 id 以日期开头、尽量可读,例如 `2026-06-07-cosmos3-grail-qwenvla`。论文集没有现成名字时,不要硬造花哨的 slug。
 
-文本缓存文件以标题 slug 开头、论文或文章 id 结尾:
+文本缓存文件以标题 slug 开头、论文或文章 id 结尾,归入固定的规范研究方向目录(优先复用已有目录,不要自造单复数或近义变体如 `world-model/`、`wam/`、`llm-agents/`、`linear-attention/`;规范目录为 `world-models/`、`vla/`、`robotics/`、`control/`、`perception/`、`agents/`、`architectures/`、`systems/`,细则见 `papers/README.md`):
 
 - `papers/vla/robosemanticbench-2606.02277.md`
 - `papers/world-models/cosmos3-2606.02800.md`
