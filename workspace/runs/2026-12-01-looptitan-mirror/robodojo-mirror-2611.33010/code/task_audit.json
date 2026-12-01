@@ -1,0 +1,1350 @@
+{
+  "method": {
+    "source": "task_tables.json (hand transcription of Tables 10-14)",
+    "per_task_mean_drop": "mean over single_mirror, dual_mirror, mirror_tabletop of (no-mirror SR - condition SR)",
+    "contribution_pts": "per-task mean drop divided by the number of tasks (8), i.e. the task's share of the macro-averaged SR drop",
+    "collapsed_cell": "no-mirror SR >= 50.0% and every mirror condition SR <= 20.0%",
+    "baseline_adjusted": "mean per-task drop restricted to tasks with no-mirror SR >= 50.0%",
+    "note": "Astra is reported separately: 5 episodes per cell and an agentic budget make its cells non-comparable at episode granularity"
+  },
+  "reconciliation": {
+    "tolerance_pp": 0.15,
+    "all_ok": true,
+    "checks": [
+      {
+        "policy": "wall_oss",
+        "field": "macro_sr/no_mirror",
+        "printed": 67.5,
+        "recomputed": 67.5,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "wall_oss",
+        "field": "macro_sr/single_mirror",
+        "printed": 21.7,
+        "recomputed": 21.66,
+        "delta": -0.0,
+        "ok": true
+      },
+      {
+        "policy": "wall_oss",
+        "field": "macro_sr/dual_mirror",
+        "printed": 15.0,
+        "recomputed": 15.0,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "wall_oss",
+        "field": "macro_sr/mirror_tabletop",
+        "printed": 25.0,
+        "recomputed": 25.0,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "wall_oss",
+        "field": "mean_drop_pp",
+        "printed": 46.9,
+        "recomputed": 46.95,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "vpp2",
+        "field": "macro_sr/no_mirror",
+        "printed": 72.5,
+        "recomputed": 72.5,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "vpp2",
+        "field": "macro_sr/single_mirror",
+        "printed": 33.3,
+        "recomputed": 33.34,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "vpp2",
+        "field": "macro_sr/dual_mirror",
+        "printed": 35.0,
+        "recomputed": 35.0,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "vpp2",
+        "field": "macro_sr/mirror_tabletop",
+        "printed": 27.5,
+        "recomputed": 27.5,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "vpp2",
+        "field": "mean_drop_pp",
+        "printed": 40.6,
+        "recomputed": 40.55,
+        "delta": -0.0,
+        "ok": true
+      },
+      {
+        "policy": "rex",
+        "field": "macro_sr/no_mirror",
+        "printed": 66.7,
+        "recomputed": 66.67,
+        "delta": -0.0,
+        "ok": true
+      },
+      {
+        "policy": "rex",
+        "field": "macro_sr/single_mirror",
+        "printed": 15.8,
+        "recomputed": 15.82,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "rex",
+        "field": "macro_sr/dual_mirror",
+        "printed": 10.0,
+        "recomputed": 10.01,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "rex",
+        "field": "macro_sr/mirror_tabletop",
+        "printed": 4.2,
+        "recomputed": 4.17,
+        "delta": -0.0,
+        "ok": true
+      },
+      {
+        "policy": "rex",
+        "field": "mean_drop_pp",
+        "printed": 56.7,
+        "recomputed": 56.67,
+        "delta": -0.0,
+        "ok": true
+      },
+      {
+        "policy": "awomo",
+        "field": "macro_sr/no_mirror",
+        "printed": 60.8,
+        "recomputed": 60.85,
+        "delta": 0.1,
+        "ok": true
+      },
+      {
+        "policy": "awomo",
+        "field": "macro_sr/single_mirror",
+        "printed": 15.8,
+        "recomputed": 15.84,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "awomo",
+        "field": "macro_sr/dual_mirror",
+        "printed": 6.7,
+        "recomputed": 6.67,
+        "delta": -0.0,
+        "ok": true
+      },
+      {
+        "policy": "awomo",
+        "field": "macro_sr/mirror_tabletop",
+        "printed": 10.0,
+        "recomputed": 9.99,
+        "delta": -0.0,
+        "ok": true
+      },
+      {
+        "policy": "awomo",
+        "field": "mean_drop_pp",
+        "printed": 50.0,
+        "recomputed": 50.02,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "astra",
+        "field": "macro_sr/no_mirror",
+        "printed": 65.0,
+        "recomputed": 65.0,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "astra",
+        "field": "macro_sr/single_mirror",
+        "printed": 62.5,
+        "recomputed": 62.5,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "astra",
+        "field": "macro_sr/dual_mirror",
+        "printed": 52.5,
+        "recomputed": 52.5,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "astra",
+        "field": "macro_sr/mirror_tabletop",
+        "printed": 47.5,
+        "recomputed": 47.5,
+        "delta": 0.0,
+        "ok": true
+      },
+      {
+        "policy": "astra",
+        "field": "mean_drop_pp",
+        "printed": 10.8,
+        "recomputed": 10.83,
+        "delta": 0.0,
+        "ok": true
+      }
+    ]
+  },
+  "policies": {
+    "wall_oss": {
+      "label": "WALL-OSS-1.0-Lite",
+      "table": "Table 10",
+      "episodes_per_cell": 15,
+      "open_weight": true,
+      "per_task": {
+        "cover_blocks": {
+          "label": "Cover blocks",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 100.0,
+            "dual_mirror": 100.0,
+            "mirror_tabletop": 100.0
+          },
+          "mean_drop_pp": 100.0,
+          "contribution_pts": 12.5,
+          "collapsed_cell": true,
+          "baseline_ge_floor": true
+        },
+        "fold_clothes": {
+          "label": "Fold clothes",
+          "baseline_sr": 86.7,
+          "sr": {
+            "no_mirror": 86.7,
+            "single_mirror": 66.7,
+            "dual_mirror": 60.0,
+            "mirror_tabletop": 73.3
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 20.0,
+            "dual_mirror": 26.700000000000003,
+            "mirror_tabletop": 13.400000000000006
+          },
+          "mean_drop_pp": 20.033333333333335,
+          "contribution_pts": 2.504166666666667,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "general_pickup": {
+          "label": "General pickup",
+          "baseline_sr": 73.3,
+          "sr": {
+            "no_mirror": 73.3,
+            "single_mirror": 33.3,
+            "dual_mirror": 20.0,
+            "mirror_tabletop": 60.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 40.0,
+            "dual_mirror": 53.3,
+            "mirror_tabletop": 13.299999999999997
+          },
+          "mean_drop_pp": 35.53333333333333,
+          "contribution_pts": 4.441666666666666,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "press_by_number": {
+          "label": "Press by number",
+          "baseline_sr": 6.7,
+          "sr": {
+            "no_mirror": 6.7,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 6.7,
+            "dual_mirror": 6.7,
+            "mirror_tabletop": 6.7
+          },
+          "mean_drop_pp": 6.7,
+          "contribution_pts": 0.8375,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "insert_tubes": {
+          "label": "Tube insertion",
+          "baseline_sr": 20.0,
+          "sr": {
+            "no_mirror": 20.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 20.0,
+            "dual_mirror": 20.0,
+            "mirror_tabletop": 20.0
+          },
+          "mean_drop_pp": 20.0,
+          "contribution_pts": 2.5,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "swap_T": {
+          "label": "Swap T",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 100.0,
+            "dual_mirror": 100.0,
+            "mirror_tabletop": 100.0
+          },
+          "mean_drop_pp": 100.0,
+          "contribution_pts": 12.5,
+          "collapsed_cell": true,
+          "baseline_ge_floor": true
+        },
+        "stack_blocks": {
+          "label": "Block stacking",
+          "baseline_sr": 60.0,
+          "sr": {
+            "no_mirror": 60.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 6.7
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 60.0,
+            "dual_mirror": 60.0,
+            "mirror_tabletop": 53.3
+          },
+          "mean_drop_pp": 57.76666666666667,
+          "contribution_pts": 7.220833333333334,
+          "collapsed_cell": true,
+          "baseline_ge_floor": true
+        },
+        "stack_bowls": {
+          "label": "Bowl stacking",
+          "baseline_sr": 93.3,
+          "sr": {
+            "no_mirror": 93.3,
+            "single_mirror": 73.3,
+            "dual_mirror": 40.0,
+            "mirror_tabletop": 60.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 20.0,
+            "dual_mirror": 53.3,
+            "mirror_tabletop": 33.3
+          },
+          "mean_drop_pp": 35.53333333333333,
+          "contribution_pts": 4.441666666666666,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        }
+      },
+      "aggregate": {
+        "recomputed_macro_sr": {
+          "no_mirror": 67.5,
+          "single_mirror": 21.6625,
+          "dual_mirror": 15.0,
+          "mirror_tabletop": 25.0
+        },
+        "recomputed_macro_score": {
+          "no_mirror": 70.575,
+          "single_mirror": 23.237499999999997,
+          "dual_mirror": 17.1625,
+          "mirror_tabletop": 27.2125
+        },
+        "mean_drop_pp": 46.94583333333333,
+        "total_contribution_pts": 46.94583333333333,
+        "n_cells": 8,
+        "n_collapsed_cells": 3,
+        "collapsed_cells": [
+          "cover_blocks",
+          "swap_T",
+          "stack_blocks"
+        ],
+        "collapsed_contribution_pts": 32.22083333333333,
+        "collapsed_share_of_total": 0.6863406408094435,
+        "collapsed_share_of_cells": 0.375,
+        "top2": [
+          {
+            "task": "cover_blocks",
+            "label": "Cover blocks",
+            "contribution_pts": 12.5,
+            "share_of_total": 0.26626431170675424
+          },
+          {
+            "task": "swap_T",
+            "label": "Swap T",
+            "contribution_pts": 12.5,
+            "share_of_total": 0.26626431170675424
+          }
+        ],
+        "top2_contribution_pts": 25.0,
+        "top2_share_of_total": 0.5325286234135085,
+        "baseline_adjusted": {
+          "rule": "only tasks with no-mirror SR >= 50.0%",
+          "tasks": [
+            "cover_blocks",
+            "fold_clothes",
+            "general_pickup",
+            "swap_T",
+            "stack_blocks",
+            "stack_bowls"
+          ],
+          "n_tasks": 6,
+          "mean_drop_pp": 58.144444444444446
+        }
+      },
+      "ranked_by_contribution": [
+        "cover_blocks",
+        "swap_T",
+        "stack_blocks",
+        "general_pickup",
+        "stack_bowls",
+        "fold_clothes",
+        "insert_tubes",
+        "press_by_number"
+      ]
+    },
+    "vpp2": {
+      "label": "VPP2",
+      "table": "Table 11",
+      "episodes_per_cell": 15,
+      "open_weight": true,
+      "per_task": {
+        "cover_blocks": {
+          "label": "Cover blocks",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 20.0,
+            "mirror_tabletop": 60.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 100.0,
+            "dual_mirror": 80.0,
+            "mirror_tabletop": 40.0
+          },
+          "mean_drop_pp": 73.33333333333333,
+          "contribution_pts": 9.166666666666666,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "fold_clothes": {
+          "label": "Fold clothes",
+          "baseline_sr": 80.0,
+          "sr": {
+            "no_mirror": 80.0,
+            "single_mirror": 66.7,
+            "dual_mirror": 100.0,
+            "mirror_tabletop": 73.3
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 13.299999999999997,
+            "dual_mirror": -20.0,
+            "mirror_tabletop": 6.700000000000003
+          },
+          "mean_drop_pp": 0.0,
+          "contribution_pts": 0.0,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "general_pickup": {
+          "label": "General pickup",
+          "baseline_sr": 6.7,
+          "sr": {
+            "no_mirror": 6.7,
+            "single_mirror": 20.0,
+            "dual_mirror": 13.3,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": -13.3,
+            "dual_mirror": -6.6000000000000005,
+            "mirror_tabletop": 6.7
+          },
+          "mean_drop_pp": -4.4,
+          "contribution_pts": -0.55,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "press_by_number": {
+          "label": "Press by number",
+          "baseline_sr": 93.3,
+          "sr": {
+            "no_mirror": 93.3,
+            "single_mirror": 60.0,
+            "dual_mirror": 73.3,
+            "mirror_tabletop": 46.7
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 33.3,
+            "dual_mirror": 20.0,
+            "mirror_tabletop": 46.599999999999994
+          },
+          "mean_drop_pp": 33.3,
+          "contribution_pts": 4.1625,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "insert_tubes": {
+          "label": "Tube insertion",
+          "baseline_sr": 93.3,
+          "sr": {
+            "no_mirror": 93.3,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 13.3
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 93.3,
+            "dual_mirror": 93.3,
+            "mirror_tabletop": 80.0
+          },
+          "mean_drop_pp": 88.86666666666667,
+          "contribution_pts": 11.108333333333334,
+          "collapsed_cell": true,
+          "baseline_ge_floor": true
+        },
+        "swap_T": {
+          "label": "Swap T",
+          "baseline_sr": 6.7,
+          "sr": {
+            "no_mirror": 6.7,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 6.7,
+            "dual_mirror": 6.7,
+            "mirror_tabletop": 6.7
+          },
+          "mean_drop_pp": 6.7,
+          "contribution_pts": 0.8375,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "stack_blocks": {
+          "label": "Block stacking",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 40.0,
+            "dual_mirror": 6.7,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 60.0,
+            "dual_mirror": 93.3,
+            "mirror_tabletop": 100.0
+          },
+          "mean_drop_pp": 84.43333333333334,
+          "contribution_pts": 10.554166666666667,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "stack_bowls": {
+          "label": "Bowl stacking",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 80.0,
+            "dual_mirror": 66.7,
+            "mirror_tabletop": 26.7
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 20.0,
+            "dual_mirror": 33.3,
+            "mirror_tabletop": 73.3
+          },
+          "mean_drop_pp": 42.199999999999996,
+          "contribution_pts": 5.2749999999999995,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        }
+      },
+      "aggregate": {
+        "recomputed_macro_sr": {
+          "no_mirror": 72.5,
+          "single_mirror": 33.3375,
+          "dual_mirror": 35.0,
+          "mirror_tabletop": 27.5
+        },
+        "recomputed_macro_score": {
+          "no_mirror": 73.175,
+          "single_mirror": 36.7875,
+          "dual_mirror": 40.875,
+          "mirror_tabletop": 34.35
+        },
+        "mean_drop_pp": 40.55416666666667,
+        "total_contribution_pts": 40.55416666666667,
+        "n_cells": 8,
+        "n_collapsed_cells": 1,
+        "collapsed_cells": [
+          "insert_tubes"
+        ],
+        "collapsed_contribution_pts": 11.108333333333334,
+        "collapsed_share_of_total": 0.27391349018802014,
+        "collapsed_share_of_cells": 0.125,
+        "top2": [
+          {
+            "task": "insert_tubes",
+            "label": "Tube insertion",
+            "contribution_pts": 11.108333333333334,
+            "share_of_total": 0.27391349018802014
+          },
+          {
+            "task": "stack_blocks",
+            "label": "Block stacking",
+            "contribution_pts": 10.554166666666667,
+            "share_of_total": 0.26024863865200865
+          }
+        ],
+        "top2_contribution_pts": 21.6625,
+        "top2_share_of_total": 0.5341621288400288,
+        "baseline_adjusted": {
+          "rule": "only tasks with no-mirror SR >= 50.0%",
+          "tasks": [
+            "cover_blocks",
+            "fold_clothes",
+            "press_by_number",
+            "insert_tubes",
+            "stack_blocks",
+            "stack_bowls"
+          ],
+          "n_tasks": 6,
+          "mean_drop_pp": 53.68888888888889
+        }
+      },
+      "ranked_by_contribution": [
+        "insert_tubes",
+        "stack_blocks",
+        "cover_blocks",
+        "stack_bowls",
+        "press_by_number",
+        "swap_T",
+        "fold_clothes",
+        "general_pickup"
+      ]
+    },
+    "rex": {
+      "label": "Rex-M1 Preview",
+      "table": "Table 12",
+      "episodes_per_cell": 15,
+      "open_weight": true,
+      "per_task": {
+        "cover_blocks": {
+          "label": "Cover blocks",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 100.0,
+            "dual_mirror": 100.0,
+            "mirror_tabletop": 100.0
+          },
+          "mean_drop_pp": 100.0,
+          "contribution_pts": 12.5,
+          "collapsed_cell": true,
+          "baseline_ge_floor": true
+        },
+        "fold_clothes": {
+          "label": "Fold clothes",
+          "baseline_sr": 93.3,
+          "sr": {
+            "no_mirror": 93.3,
+            "single_mirror": 40.0,
+            "dual_mirror": 46.7,
+            "mirror_tabletop": 6.7
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 53.3,
+            "dual_mirror": 46.599999999999994,
+            "mirror_tabletop": 86.6
+          },
+          "mean_drop_pp": 62.166666666666664,
+          "contribution_pts": 7.770833333333333,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "general_pickup": {
+          "label": "General pickup",
+          "baseline_sr": 46.7,
+          "sr": {
+            "no_mirror": 46.7,
+            "single_mirror": 53.3,
+            "dual_mirror": 26.7,
+            "mirror_tabletop": 6.7
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": -6.599999999999994,
+            "dual_mirror": 20.000000000000004,
+            "mirror_tabletop": 40.0
+          },
+          "mean_drop_pp": 17.8,
+          "contribution_pts": 2.225,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "press_by_number": {
+          "label": "Press by number",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 100.0,
+            "dual_mirror": 100.0,
+            "mirror_tabletop": 100.0
+          },
+          "mean_drop_pp": 100.0,
+          "contribution_pts": 12.5,
+          "collapsed_cell": true,
+          "baseline_ge_floor": true
+        },
+        "insert_tubes": {
+          "label": "Tube insertion",
+          "baseline_sr": 66.7,
+          "sr": {
+            "no_mirror": 66.7,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 66.7,
+            "dual_mirror": 66.7,
+            "mirror_tabletop": 66.7
+          },
+          "mean_drop_pp": 66.7,
+          "contribution_pts": 8.3375,
+          "collapsed_cell": true,
+          "baseline_ge_floor": true
+        },
+        "swap_T": {
+          "label": "Swap T",
+          "baseline_sr": 20.0,
+          "sr": {
+            "no_mirror": 20.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 20.0,
+            "dual_mirror": 20.0,
+            "mirror_tabletop": 20.0
+          },
+          "mean_drop_pp": 20.0,
+          "contribution_pts": 2.5,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "stack_blocks": {
+          "label": "Block stacking",
+          "baseline_sr": 26.7,
+          "sr": {
+            "no_mirror": 26.7,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 26.7,
+            "dual_mirror": 26.7,
+            "mirror_tabletop": 26.7
+          },
+          "mean_drop_pp": 26.7,
+          "contribution_pts": 3.3375,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "stack_bowls": {
+          "label": "Bowl stacking",
+          "baseline_sr": 80.0,
+          "sr": {
+            "no_mirror": 80.0,
+            "single_mirror": 33.3,
+            "dual_mirror": 6.7,
+            "mirror_tabletop": 20.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 46.7,
+            "dual_mirror": 73.3,
+            "mirror_tabletop": 60.0
+          },
+          "mean_drop_pp": 60.0,
+          "contribution_pts": 7.5,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        }
+      },
+      "aggregate": {
+        "recomputed_macro_sr": {
+          "no_mirror": 66.675,
+          "single_mirror": 15.825,
+          "dual_mirror": 10.012500000000001,
+          "mirror_tabletop": 4.175
+        },
+        "recomputed_macro_score": {
+          "no_mirror": 68.8,
+          "single_mirror": 17.987499999999997,
+          "dual_mirror": 13.2125,
+          "mirror_tabletop": 6.7125
+        },
+        "mean_drop_pp": 56.670833333333334,
+        "total_contribution_pts": 56.670833333333334,
+        "n_cells": 8,
+        "n_collapsed_cells": 3,
+        "collapsed_cells": [
+          "cover_blocks",
+          "press_by_number",
+          "insert_tubes"
+        ],
+        "collapsed_contribution_pts": 33.3375,
+        "collapsed_share_of_total": 0.5882655687081831,
+        "collapsed_share_of_cells": 0.375,
+        "top2": [
+          {
+            "task": "cover_blocks",
+            "label": "Cover blocks",
+            "contribution_pts": 12.5,
+            "share_of_total": 0.22057201676347327
+          },
+          {
+            "task": "press_by_number",
+            "label": "Press by number",
+            "contribution_pts": 12.5,
+            "share_of_total": 0.22057201676347327
+          }
+        ],
+        "top2_contribution_pts": 25.0,
+        "top2_share_of_total": 0.44114403352694653,
+        "baseline_adjusted": {
+          "rule": "only tasks with no-mirror SR >= 50.0%",
+          "tasks": [
+            "cover_blocks",
+            "fold_clothes",
+            "press_by_number",
+            "insert_tubes",
+            "stack_bowls"
+          ],
+          "n_tasks": 5,
+          "mean_drop_pp": 77.77333333333334
+        }
+      },
+      "ranked_by_contribution": [
+        "cover_blocks",
+        "press_by_number",
+        "insert_tubes",
+        "fold_clothes",
+        "stack_bowls",
+        "stack_blocks",
+        "swap_T",
+        "general_pickup"
+      ]
+    },
+    "awomo": {
+      "label": "Awomo-0.5",
+      "table": "Table 13",
+      "episodes_per_cell": 15,
+      "open_weight": true,
+      "per_task": {
+        "cover_blocks": {
+          "label": "Cover blocks",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 13.3
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 100.0,
+            "dual_mirror": 100.0,
+            "mirror_tabletop": 86.7
+          },
+          "mean_drop_pp": 95.56666666666666,
+          "contribution_pts": 11.945833333333333,
+          "collapsed_cell": true,
+          "baseline_ge_floor": true
+        },
+        "fold_clothes": {
+          "label": "Fold clothes",
+          "baseline_sr": 86.7,
+          "sr": {
+            "no_mirror": 86.7,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 86.7,
+            "dual_mirror": 86.7,
+            "mirror_tabletop": 86.7
+          },
+          "mean_drop_pp": 86.7,
+          "contribution_pts": 10.8375,
+          "collapsed_cell": true,
+          "baseline_ge_floor": true
+        },
+        "general_pickup": {
+          "label": "General pickup",
+          "baseline_sr": 66.7,
+          "sr": {
+            "no_mirror": 66.7,
+            "single_mirror": 40.0,
+            "dual_mirror": 26.7,
+            "mirror_tabletop": 20.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 26.700000000000003,
+            "dual_mirror": 40.0,
+            "mirror_tabletop": 46.7
+          },
+          "mean_drop_pp": 37.800000000000004,
+          "contribution_pts": 4.7250000000000005,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "press_by_number": {
+          "label": "Press by number",
+          "baseline_sr": 26.7,
+          "sr": {
+            "no_mirror": 26.7,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 26.7,
+            "dual_mirror": 26.7,
+            "mirror_tabletop": 26.7
+          },
+          "mean_drop_pp": 26.7,
+          "contribution_pts": 3.3375,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "insert_tubes": {
+          "label": "Tube insertion",
+          "baseline_sr": 73.3,
+          "sr": {
+            "no_mirror": 73.3,
+            "single_mirror": 46.7,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 33.3
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 26.599999999999994,
+            "dual_mirror": 73.3,
+            "mirror_tabletop": 40.0
+          },
+          "mean_drop_pp": 46.633333333333326,
+          "contribution_pts": 5.829166666666666,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "swap_T": {
+          "label": "Swap T",
+          "baseline_sr": 0.0,
+          "sr": {
+            "no_mirror": 0.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "mean_drop_pp": 0.0,
+          "contribution_pts": 0.0,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "stack_blocks": {
+          "label": "Block stacking",
+          "baseline_sr": 66.7,
+          "sr": {
+            "no_mirror": 66.7,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 66.7,
+            "dual_mirror": 66.7,
+            "mirror_tabletop": 66.7
+          },
+          "mean_drop_pp": 66.7,
+          "contribution_pts": 8.3375,
+          "collapsed_cell": true,
+          "baseline_ge_floor": true
+        },
+        "stack_bowls": {
+          "label": "Bowl stacking",
+          "baseline_sr": 66.7,
+          "sr": {
+            "no_mirror": 66.7,
+            "single_mirror": 40.0,
+            "dual_mirror": 26.7,
+            "mirror_tabletop": 13.3
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 26.700000000000003,
+            "dual_mirror": 40.0,
+            "mirror_tabletop": 53.400000000000006
+          },
+          "mean_drop_pp": 40.03333333333334,
+          "contribution_pts": 5.004166666666667,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        }
+      },
+      "aggregate": {
+        "recomputed_macro_sr": {
+          "no_mirror": 60.85,
+          "single_mirror": 15.8375,
+          "dual_mirror": 6.675,
+          "mirror_tabletop": 9.9875
+        },
+        "recomputed_macro_score": {
+          "no_mirror": 62.6875,
+          "single_mirror": 17.7875,
+          "dual_mirror": 7.975,
+          "mirror_tabletop": 12.9625
+        },
+        "mean_drop_pp": 50.016666666666666,
+        "total_contribution_pts": 50.016666666666666,
+        "n_cells": 8,
+        "n_collapsed_cells": 3,
+        "collapsed_cells": [
+          "cover_blocks",
+          "fold_clothes",
+          "stack_blocks"
+        ],
+        "collapsed_contribution_pts": 31.120833333333334,
+        "collapsed_share_of_total": 0.6222092635788071,
+        "collapsed_share_of_cells": 0.375,
+        "top2": [
+          {
+            "task": "cover_blocks",
+            "label": "Cover blocks",
+            "contribution_pts": 11.945833333333333,
+            "share_of_total": 0.23883705431522825
+          },
+          {
+            "task": "fold_clothes",
+            "label": "Fold clothes",
+            "contribution_pts": 10.8375,
+            "share_of_total": 0.21667777407530825
+          }
+        ],
+        "top2_contribution_pts": 22.78333333333333,
+        "top2_share_of_total": 0.4555148283905365,
+        "baseline_adjusted": {
+          "rule": "only tasks with no-mirror SR >= 50.0%",
+          "tasks": [
+            "cover_blocks",
+            "fold_clothes",
+            "general_pickup",
+            "insert_tubes",
+            "stack_blocks",
+            "stack_bowls"
+          ],
+          "n_tasks": 6,
+          "mean_drop_pp": 62.23888888888889
+        }
+      },
+      "ranked_by_contribution": [
+        "cover_blocks",
+        "fold_clothes",
+        "stack_blocks",
+        "insert_tubes",
+        "stack_bowls",
+        "general_pickup",
+        "press_by_number",
+        "swap_T"
+      ]
+    },
+    "astra": {
+      "label": "GPT-6-Astra",
+      "table": "Table 14",
+      "episodes_per_cell": 5,
+      "open_weight": false,
+      "per_task": {
+        "cover_blocks": {
+          "label": "Cover blocks",
+          "baseline_sr": 40.0,
+          "sr": {
+            "no_mirror": 40.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 40.0,
+            "mirror_tabletop": 20.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 40.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 20.0
+          },
+          "mean_drop_pp": 20.0,
+          "contribution_pts": 2.5,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "fold_clothes": {
+          "label": "Fold clothes",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 100.0,
+            "dual_mirror": 40.0,
+            "mirror_tabletop": 60.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 0.0,
+            "dual_mirror": 60.0,
+            "mirror_tabletop": 40.0
+          },
+          "mean_drop_pp": 33.333333333333336,
+          "contribution_pts": 4.166666666666667,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "general_pickup": {
+          "label": "General pickup",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 100.0,
+            "dual_mirror": 100.0,
+            "mirror_tabletop": 60.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 40.0
+          },
+          "mean_drop_pp": 13.333333333333334,
+          "contribution_pts": 1.6666666666666667,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "press_by_number": {
+          "label": "Press by number",
+          "baseline_sr": 80.0,
+          "sr": {
+            "no_mirror": 80.0,
+            "single_mirror": 100.0,
+            "dual_mirror": 80.0,
+            "mirror_tabletop": 60.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": -20.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 20.0
+          },
+          "mean_drop_pp": 0.0,
+          "contribution_pts": 0.0,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "insert_tubes": {
+          "label": "Tube insertion",
+          "baseline_sr": 0.0,
+          "sr": {
+            "no_mirror": 0.0,
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": 0.0
+          },
+          "mean_drop_pp": 0.0,
+          "contribution_pts": 0.0,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "swap_T": {
+          "label": "Swap T",
+          "baseline_sr": 20.0,
+          "sr": {
+            "no_mirror": 20.0,
+            "single_mirror": 20.0,
+            "dual_mirror": 20.0,
+            "mirror_tabletop": 40.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 0.0,
+            "dual_mirror": 0.0,
+            "mirror_tabletop": -20.0
+          },
+          "mean_drop_pp": -6.666666666666667,
+          "contribution_pts": -0.8333333333333334,
+          "collapsed_cell": false,
+          "baseline_ge_floor": false
+        },
+        "stack_blocks": {
+          "label": "Block stacking",
+          "baseline_sr": 100.0,
+          "sr": {
+            "no_mirror": 100.0,
+            "single_mirror": 100.0,
+            "dual_mirror": 80.0,
+            "mirror_tabletop": 80.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 0.0,
+            "dual_mirror": 20.0,
+            "mirror_tabletop": 20.0
+          },
+          "mean_drop_pp": 13.333333333333334,
+          "contribution_pts": 1.6666666666666667,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        },
+        "stack_bowls": {
+          "label": "Bowl stacking",
+          "baseline_sr": 80.0,
+          "sr": {
+            "no_mirror": 80.0,
+            "single_mirror": 80.0,
+            "dual_mirror": 60.0,
+            "mirror_tabletop": 60.0
+          },
+          "drop_by_condition_pp": {
+            "single_mirror": 0.0,
+            "dual_mirror": 20.0,
+            "mirror_tabletop": 20.0
+          },
+          "mean_drop_pp": 13.333333333333334,
+          "contribution_pts": 1.6666666666666667,
+          "collapsed_cell": false,
+          "baseline_ge_floor": true
+        }
+      },
+      "aggregate": {
+        "recomputed_macro_sr": {
+          "no_mirror": 65.0,
+          "single_mirror": 62.5,
+          "dual_mirror": 52.5,
+          "mirror_tabletop": 47.5
+        },
+        "recomputed_macro_score": {
+          "no_mirror": 66.25,
+          "single_mirror": 63.25,
+          "dual_mirror": 57.0,
+          "mirror_tabletop": 51.25
+        },
+        "mean_drop_pp": 10.833333333333334,
+        "total_contribution_pts": 10.833333333333334,
+        "n_cells": 8,
+        "n_collapsed_cells": 0,
+        "collapsed_cells": [],
+        "collapsed_contribution_pts": 0,
+        "collapsed_share_of_total": 0.0,
+        "collapsed_share_of_cells": 0.0,
+        "top2": [
+          {
+            "task": "fold_clothes",
+            "label": "Fold clothes",
+            "contribution_pts": 4.166666666666667,
+            "share_of_total": 0.38461538461538464
+          },
+          {
+            "task": "cover_blocks",
+            "label": "Cover blocks",
+            "contribution_pts": 2.5,
+            "share_of_total": 0.23076923076923075
+          }
+        ],
+        "top2_contribution_pts": 6.666666666666667,
+        "top2_share_of_total": 0.6153846153846154,
+        "baseline_adjusted": {
+          "rule": "only tasks with no-mirror SR >= 50.0%",
+          "tasks": [
+            "fold_clothes",
+            "general_pickup",
+            "press_by_number",
+            "stack_blocks",
+            "stack_bowls"
+          ],
+          "n_tasks": 5,
+          "mean_drop_pp": 14.666666666666668
+        }
+      },
+      "ranked_by_contribution": [
+        "fold_clothes",
+        "cover_blocks",
+        "general_pickup",
+        "stack_blocks",
+        "stack_bowls",
+        "press_by_number",
+        "insert_tubes",
+        "swap_T"
+      ]
+    }
+  },
+  "pooled_open_weight": {
+    "policies": [
+      "wall_oss",
+      "vpp2",
+      "rex",
+      "awomo"
+    ],
+    "n_cells": 32,
+    "n_collapsed_cells": 10,
+    "collapsed_contribution_pts": 107.7875,
+    "total_contribution_pts": 194.1875,
+    "collapsed_share_of_total": 0.555069198583843,
+    "collapsed_share_of_cells": 0.3125,
+    "table1_mean_drop_pp": 194.1875
+  }
+}

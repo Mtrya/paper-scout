@@ -1,0 +1,280 @@
+{
+  "method": {
+    "clopper_pearson": "95% two-sided intervals from Beta quantiles: lower = Beta(k, n-k+1).ppf(0.025), upper = Beta(k+1, n-k).ppf(0.975)",
+    "exact_binomial": "two-sided exact binomial test against p = 0.5 (scipy.stats.binomtest)",
+    "mcnemar": "exact McNemar = two-sided binomial test on the discordant counts (mirror-only vs panel-only)",
+    "homogeneity": "Monte Carlo permutation test on the 2x4 table of no-contact/contact counts within F, chi-square statistic, fixed margins",
+    "counts_source": "Table 17 (F, F00, N, N mirror-only/panel-only, C, C successes) and Table 2 ALL row; SR from task_tables.json",
+    "denominators": "|F| counts pairs with baseline and panel success and mirror failure; |F00| = |F| ∩ (no contact in either condition)"
+  },
+  "settings": [
+    {
+      "policy": "wall_oss",
+      "config": "single_mirror",
+      "label": "WALL-OSS · single",
+      "pairs": 120,
+      "F": 8,
+      "F00": 7,
+      "N": 41,
+      "N_mirror_only": 11,
+      "N_panel_only": 1,
+      "C": 36,
+      "C_mirror_success": 0,
+      "C_panel_success": 0,
+      "ALL_mirror_only": 9,
+      "ALL_panel_only": 4,
+      "no_contact_k": 7,
+      "no_contact_n": 8,
+      "no_contact_point": 0.875,
+      "no_contact_ci95": [
+        0.47349032912479344,
+        0.9968402764687481
+      ],
+      "no_contact_binom_p_vs_half": 0.0703125,
+      "F_share_of_pairs": 0.06666666666666667,
+      "F00_share_of_F": 0.875,
+      "mirror_success": 26,
+      "mirror_failures": 94,
+      "baseline_sr": 67.5,
+      "mirror_sr": 21.666666666666668,
+      "drop_pp": 45.83333333333333,
+      "F_share_of_mirror_failures": 0.0851063829787234,
+      "F00_share_of_mirror_failures": 0.07446808510638298,
+      "F_share_of_drop": 0.14545454545454548,
+      "mcnemar_all": {
+        "mirror_only": 9,
+        "panel_only": 4,
+        "p_value": 0.266845703125
+      },
+      "mcnemar_N": {
+        "mirror_only": 11,
+        "panel_only": 1,
+        "p_value": 0.00634765625
+      }
+    },
+    {
+      "policy": "wall_oss",
+      "config": "dual_mirror",
+      "label": "WALL-OSS · dual",
+      "pairs": 120,
+      "F": 22,
+      "F00": 11,
+      "N": 35,
+      "N_mirror_only": 7,
+      "N_panel_only": 2,
+      "C": 17,
+      "C_mirror_success": 3,
+      "C_panel_success": 8,
+      "ALL_mirror_only": 25,
+      "ALL_panel_only": 2,
+      "no_contact_k": 11,
+      "no_contact_n": 22,
+      "no_contact_point": 0.5,
+      "no_contact_ci95": [
+        0.2822105209380929,
+        0.717789479061907
+      ],
+      "no_contact_binom_p_vs_half": 1.0,
+      "F_share_of_pairs": 0.18333333333333332,
+      "F00_share_of_F": 0.5,
+      "mirror_success": 18,
+      "mirror_failures": 102,
+      "baseline_sr": 67.5,
+      "mirror_sr": 15.0,
+      "drop_pp": 52.5,
+      "F_share_of_mirror_failures": 0.21568627450980393,
+      "F00_share_of_mirror_failures": 0.10784313725490197,
+      "F_share_of_drop": 0.3492063492063492,
+      "mcnemar_all": {
+        "mirror_only": 25,
+        "panel_only": 2,
+        "p_value": 5.647540092468262e-06
+      },
+      "mcnemar_N": {
+        "mirror_only": 7,
+        "panel_only": 2,
+        "p_value": 0.1796875
+      }
+    },
+    {
+      "policy": "awomo",
+      "config": "single_mirror",
+      "label": "Awomo-0.5 · single",
+      "pairs": 120,
+      "F": 13,
+      "F00": 9,
+      "N": 47,
+      "N_mirror_only": 9,
+      "N_panel_only": 5,
+      "C": 20,
+      "C_mirror_success": 0,
+      "C_panel_success": 2,
+      "ALL_mirror_only": 16,
+      "ALL_panel_only": 7,
+      "no_contact_k": 9,
+      "no_contact_n": 13,
+      "no_contact_point": 0.6923076923076923,
+      "no_contact_ci95": [
+        0.3857383382492956,
+        0.9090796054279033
+      ],
+      "no_contact_binom_p_vs_half": 0.266845703125,
+      "F_share_of_pairs": 0.10833333333333334,
+      "F00_share_of_F": 0.6923076923076923,
+      "mirror_success": 19,
+      "mirror_failures": 101,
+      "baseline_sr": 60.833333333333336,
+      "mirror_sr": 15.833333333333334,
+      "drop_pp": 45.0,
+      "F_share_of_mirror_failures": 0.12871287128712872,
+      "F00_share_of_mirror_failures": 0.0891089108910891,
+      "F_share_of_drop": 0.24074074074074076,
+      "mcnemar_all": {
+        "mirror_only": 16,
+        "panel_only": 7,
+        "p_value": 0.0931396484375
+      },
+      "mcnemar_N": {
+        "mirror_only": 9,
+        "panel_only": 5,
+        "p_value": 0.4239501953125
+      }
+    },
+    {
+      "policy": "awomo",
+      "config": "dual_mirror",
+      "label": "Awomo-0.5 · dual",
+      "pairs": 120,
+      "F": 34,
+      "F00": 20,
+      "N": 40,
+      "N_mirror_only": 20,
+      "N_panel_only": 2,
+      "C": 17,
+      "C_mirror_success": 0,
+      "C_panel_success": 7,
+      "ALL_mirror_only": 42,
+      "ALL_panel_only": 3,
+      "no_contact_k": 20,
+      "no_contact_n": 34,
+      "no_contact_point": 0.5882352941176471,
+      "no_contact_ci95": [
+        0.4069694329708481,
+        0.7535292647022493
+      ],
+      "no_contact_binom_p_vs_half": 0.39152830513194203,
+      "F_share_of_pairs": 0.2833333333333333,
+      "F00_share_of_F": 0.5882352941176471,
+      "mirror_success": 8,
+      "mirror_failures": 112,
+      "baseline_sr": 60.833333333333336,
+      "mirror_sr": 6.666666666666667,
+      "drop_pp": 54.16666666666667,
+      "F_share_of_mirror_failures": 0.30357142857142855,
+      "F00_share_of_mirror_failures": 0.17857142857142858,
+      "F_share_of_drop": 0.523076923076923,
+      "mcnemar_all": {
+        "mirror_only": 42,
+        "panel_only": 3,
+        "p_value": 8.654978955746628e-10
+      },
+      "mcnemar_N": {
+        "mirror_only": 20,
+        "panel_only": 2,
+        "p_value": 0.00012111663818359375
+      }
+    }
+  ],
+  "pooled": {
+    "F": 77,
+    "F00": 47,
+    "pairs": 480,
+    "no_contact_point": 0.6103896103896104,
+    "no_contact_ci95": [
+      0.4924803586758647,
+      0.719537738820701
+    ],
+    "no_contact_binom_p_vs_half": 0.06754925145902677,
+    "note": "Pooling four settings is this audit's own aggregate; the paper reports per-setting values only."
+  },
+  "mcnemar": {
+    "ALL": {
+      "mirror_only": 92,
+      "panel_only": 16,
+      "discordant": 108,
+      "p_value": 3.777381890593871e-14,
+      "source": "sum of the four Table 2 ALL cells (9/4, 25/2, 16/7, 42/3)"
+    },
+    "N": {
+      "mirror_only": 47,
+      "panel_only": 10,
+      "discordant": 57,
+      "p_value": 7.513043097095994e-07,
+      "source": "sum of the four Table 17 N cells (7/2, 11/1, 9/5, 20/2)"
+    }
+  },
+  "funnel": {
+    "stages": [
+      {
+        "label": "匹配对（8 任务 × 5 布局 × 3 seed，× 4 设置）",
+        "pairs": 480
+      },
+      {
+        "label": "no-mirror 与 panel 同时成功（论文未报）",
+        "pairs": null,
+        "note": "only bounded below by |F| = 77"
+      },
+      {
+        "label": "其中 mirror 失败（F）",
+        "pairs": 77
+      },
+      {
+        "label": "且两种条件均无接触（F00）",
+        "pairs": 47
+      }
+    ],
+    "F_share_of_pairs": 0.16041666666666668,
+    "F00_share_of_F": 0.6103896103896104,
+    "per_setting": [
+      {
+        "label": "WALL-OSS · single",
+        "pairs": 120,
+        "F": 8,
+        "F00": 7,
+        "F_share_of_pairs": 0.06666666666666667,
+        "F00_share_of_F": 0.875
+      },
+      {
+        "label": "WALL-OSS · dual",
+        "pairs": 120,
+        "F": 22,
+        "F00": 11,
+        "F_share_of_pairs": 0.18333333333333332,
+        "F00_share_of_F": 0.5
+      },
+      {
+        "label": "Awomo-0.5 · single",
+        "pairs": 120,
+        "F": 13,
+        "F00": 9,
+        "F_share_of_pairs": 0.10833333333333334,
+        "F00_share_of_F": 0.6923076923076923
+      },
+      {
+        "label": "Awomo-0.5 · dual",
+        "pairs": 120,
+        "F": 34,
+        "F00": 20,
+        "F_share_of_pairs": 0.2833333333333333,
+        "F00_share_of_F": 0.5882352941176471
+      }
+    ],
+    "per_setting_note": "each setting has 120 matched pairs; the both-success stage is unreported for every setting"
+  },
+  "homogeneity": {
+    "chi2": 3.9197141458874873,
+    "p_value": 0.17107657846843063,
+    "repetitions": 50000,
+    "seed": 20261201
+  }
+}

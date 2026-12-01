@@ -1,0 +1,34 @@
+{
+  "looptitan:recipe": {
+    "file": "assets/looptitan-recipe.png",
+    "caption": "论文主图把 looped recipe 拆成五步：先把标准 MoE 变成更深更窄、专家更细的 MoE-18，再换专家布局，再给中层加 1/2 残差缩放，最后才把中层折成两次访问。看模型示意：非重访控制与 looped 的计算深度相同，但中层用独立参数、每层 44 个专家；looped 用 6 层参数访问两次、每层 88 个专家。右侧柱状图是 test BPB（每字节比特数）的变化，AdamW 下重访是 +0.7 mBPB（略亏），Muon 下 +0.6，都在噪声带内。"
+  },
+  "looptitan:budget": {
+    "file": "assets/looptitan-budget.png",
+    "caption": "本轮用官方成本模型复算的三资源偏差，序列长度对齐论文的 4096。最该看 m3 vs m4 这一组：非重访控制反而多 1.10% 存储参数（偏向控制组），训练 FLOPs 少 0.10%，KV 完全相同；所有点都在 ±5% 容差内。m0 vs m3 与 m0 vs m4 的 +2.44/+2.33% FLOPs 和 +3.12% KV，说明 looped recipe 相对标准 MoE 也略多吃算力与缓存，写“匹配预算”时要把这层说清。"
+  },
+  "looptitan:prop1": {
+    "file": "assets/looptitan-prop1.png",
+    "caption": "命题 1 的数值边界。左图：同样的 AdamW ε 下，无裁剪的稳态偏差随 ε 线性增长（约 9ε），论文实际的 ε=1e-8 给约 9e-8；部分裁剪把偏差推到约 5e-2；逐矩阵“总是裁剪”反而位级一致，因为两边裁完的梯度是同一个向量。右图：Muon 对标量缩放不变，只有动量濒死、归一化分母跌破 1e-7 时，ε_M 下界才接管。"
+  },
+  "looptitan:stepsize": {
+    "file": "assets/looptitan-stepsize.png",
+    "caption": "Muon 与 AdamW 的逐矩阵步长。蓝柱是 Muon 每单位学习率的谱范数，同一最大维下几乎平齐（1.06 倍），换成不同最大维时整体按 √max(p,q) 平移；红柱是 AdamW，跨梯度类型可差 4.6 到 9.4 倍。这解释了 residual scaling 为什么只在 AdamW 下有收益，也标出它的边界：Muon 的“拉平”来自这套架构里所有矩阵最大维相同，不是普适性质。"
+  },
+  "mirror:overview": {
+    "file": "assets/mirror-overview.png",
+    "caption": "论文的四条件与失败类别。看第二行：单镜是一堵横贯桌面的竖镜，双镜是两面互垂、在桌面上方交成 Λ 形的镜子，台面镜只是把桌面材质换成反射面。下方两根条形是 WALL-OSS 与 Awomo-0.5 的成功率，单镜与双镜都接近腰斩；右侧列出作者用来解释掉分的三类行为：撞镜、朝反射物伸手、把真实目标的位置估错。"
+  },
+  "mirror:task": {
+    "file": "assets/mirror-task-contribution.png",
+    "caption": "把每个策略的总降幅拆到 8 个任务。红色是“基线至少 50%、三种镜面条件全部不超过 20%”的塌方格；四个开权重策略合计 10/32 个格子，却贡献 107.8/194.2，即 55.5% 的总降幅。看每个策略的前两条：Cover Blocks、Swap T、Press by Number、Tube Insertion 这类任务整段归零，而 Fold Clothes、Bowl Stacking 只是中等退化。标题里的 baseline-adjusted 是只看基线至少 50% 的任务后的降幅，比总降幅更大。"
+  },
+  "mirror:funnel": {
+    "file": "assets/mirror-funnel.png",
+    "caption": "“50–88% 无接触”的分母。左：480 对匹配 episode 先筛到“基线与面板都成功”的一级（论文未报，只知道至少 77），再筛到 77 个仅镜子失败的配对，其中 47 个在两种条件下都没有接触记录。中：四个设置与合并的 Clopper–Pearson 区间，合并为 61% [49, 72]，最差的一格 11/22 的区间仍把 50% 包在正中。右：这 77 个配对只占全部 mirror 失败的 8.5% 到 30.4%，对单条件降幅的上限贡献为 14.5% 到 52.3%。"
+  },
+  "mirror:geometry": {
+    "file": "assets/mirror-geometry.png",
+    "caption": "发布代码里的 dual 几何与本轮复算的虚像落点。左：两面镜子不是贴着桌边平行摆，而是沿两条对角线斜插、在桌面上方交于 seam，最近顶点到镜面的法向距离恰好 5 cm；远端顶点可以离镜面半米以上。右上：竖镜的虚像在镜后 d 处，与实体横向相差 2d；右下：台面镜的虚像关于桌面对称，中心下沉 h/2。两种几何对应两种失败签名：朝镜后伸手抓空，或把桌面上的镜像足印当成目标、压向桌面。"
+  }
+}
