@@ -87,7 +87,7 @@ git check-ignore -v <path>
 - `drafts/` 回到只剩 `README.md`
 - 其他被忽略的暂存,仅在持久证据已晋升之后清理
 
-## 体积预算
+## 体积上限
 
 运行包只装精选证据,不装原料。校验器在 prepublish 与 final 两种模式下强制:
 
@@ -124,7 +124,7 @@ python3 .agents/skills/workspace-manage/scripts/verify_run.py runs/<run-id> --mo
 - 存在的 `code/` 或 `patches/` 目录内至少有一个非空文件。
 - `report.docxxml` 与 `report_group.docxxml` 的正文不含伪 LaTeX(`<latex>`、`<pre>`、`<whiteboard>`、`<code>`、链接与锚点之外的 `\命令`、`^`、单字符下标——含希腊字母下标——即 FAIL);`assets/figures.json` 的图注同理(图注不渲染 `<latex>`,允许 Unicode 下标)。
 - style lint(硬伤底线):模型口吻、Markdown 泄漏、三段式版面标签("是什么/为什么/怎么样")、以及论文内部坐标(式号、附录号、`snake_case` 标识符)进正文 FAIL;图注同理(式号/附录号 FAIL,`snake_case` 与非通用全大写缩写 WARNING)。不再对否定比例、段落字数、禁用词、破折号或加粗密度做机械 lint。
-- 体积预算:单文件 ≤ 2MB、运行包总量 ≤ 20MB、无权重/checkpoint 扩展名。
+- 体积上限:单文件 ≤ 2MB、运行包总量 ≤ 20MB、无权重/checkpoint 扩展名。
 - final 模式下 `code/` 和 `drafts/` 只剩各自的 README 标记。
 - final 模式要求 `runs/INDEX.md` 提到该运行 id。
 

@@ -163,7 +163,7 @@ mineru-api --port 8000 --tier basic --no-advanced --no-flash   # 用后台任务
 
 `--copy-images` 把抽取的图片按 `doc:...` locator 逐张导出到 `drafts/images/<slug>-<paper-id>/`,便于深挖与写作时引用;进入报告的图片再按 `paper-deep-dive` 的证据规则晋升到运行包。
 
-只需要 PDF 审计产物时:
+只需要 PDF 解析产物时:
 
 ```bash
 .agents/skills/paper-source/scripts/fetch-arxiv-pdf.sh <paper-id> <slug>
