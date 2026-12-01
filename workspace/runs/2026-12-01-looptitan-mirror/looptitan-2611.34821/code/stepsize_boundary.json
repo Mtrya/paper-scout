@@ -1,0 +1,279 @@
+{
+  "setup": {
+    "steps": 300,
+    "m_star": 0.6818,
+    "M_star": 1.2024,
+    "rho_rule": "0.2*sqrt(max(p,q))",
+    "metric": "spectral norm ||U_T||_2 of the last update per unit lr"
+  },
+  "cells": [
+    {
+      "group": "phase-A trio (unequal max dims 88..256)",
+      "shape": "expert-like 256x88",
+      "grad_type": "gauss",
+      "p": 256,
+      "q": 88,
+      "rho": 3.2,
+      "muon_band": [
+        2.18176,
+        3.84768
+      ],
+      "adamw_norm2": 5.680488542000708,
+      "muon_norm2": 3.629366582514491
+    },
+    {
+      "group": "phase-A trio (unequal max dims 88..256)",
+      "shape": "expert-like 256x88",
+      "grad_type": "aniso",
+      "p": 256,
+      "q": 88,
+      "rho": 3.2,
+      "muon_band": [
+        2.18176,
+        3.84768
+      ],
+      "adamw_norm2": 5.721445779373533,
+      "muon_norm2": 3.6299422122789835
+    },
+    {
+      "group": "phase-A trio (unequal max dims 88..256)",
+      "shape": "expert-like 256x88",
+      "grad_type": "rank1",
+      "p": 256,
+      "q": 88,
+      "rho": 3.2,
+      "muon_band": [
+        2.18176,
+        3.84768
+      ],
+      "adamw_norm2": 15.563071607051786,
+      "muon_norm2": 3.845947337098851
+    },
+    {
+      "group": "phase-A trio (unequal max dims 88..256)",
+      "shape": "attn-like 256x256",
+      "grad_type": "gauss",
+      "p": 256,
+      "q": 256,
+      "rho": 3.2,
+      "muon_band": [
+        2.18176,
+        3.84768
+      ],
+      "adamw_norm2": 7.313241636968758,
+      "muon_norm2": 3.8475584747503917
+    },
+    {
+      "group": "phase-A trio (unequal max dims 88..256)",
+      "shape": "attn-like 256x256",
+      "grad_type": "aniso",
+      "p": 256,
+      "q": 256,
+      "rho": 3.2,
+      "muon_band": [
+        2.18176,
+        3.84768
+      ],
+      "adamw_norm2": 7.128279172336619,
+      "muon_norm2": 3.8475791926843845
+    },
+    {
+      "group": "phase-A trio (unequal max dims 88..256)",
+      "shape": "attn-like 256x256",
+      "grad_type": "rank1",
+      "p": 256,
+      "q": 256,
+      "rho": 3.2,
+      "muon_band": [
+        2.18176,
+        3.84768
+      ],
+      "adamw_norm2": 26.09657035739163,
+      "muon_norm2": 3.8445290824859453
+    },
+    {
+      "group": "phase-A trio (unequal max dims 88..256)",
+      "shape": "tall 88x256",
+      "grad_type": "gauss",
+      "p": 88,
+      "q": 256,
+      "rho": 3.2,
+      "muon_band": [
+        2.18176,
+        3.84768
+      ],
+      "adamw_norm2": 5.699174043926538,
+      "muon_norm2": 3.629142787964919
+    },
+    {
+      "group": "phase-A trio (unequal max dims 88..256)",
+      "shape": "tall 88x256",
+      "grad_type": "aniso",
+      "p": 88,
+      "q": 256,
+      "rho": 3.2,
+      "muon_band": [
+        2.18176,
+        3.84768
+      ],
+      "adamw_norm2": 5.817522283890058,
+      "muon_norm2": 3.8098282921130364
+    },
+    {
+      "group": "phase-A trio (unequal max dims 88..256)",
+      "shape": "tall 88x256",
+      "grad_type": "rank1",
+      "p": 88,
+      "q": 256,
+      "rho": 3.2,
+      "muon_band": [
+        2.18176,
+        3.84768
+      ],
+      "adamw_norm2": 15.629059572231661,
+      "muon_norm2": 3.847526695451368
+    },
+    {
+      "group": "LoopTitan MoE-12 output projections (max dim 1280)",
+      "shape": "attention 1280x1280",
+      "grad_type": "gauss",
+      "p": 1280,
+      "q": 1280,
+      "rho": 7.155417527999328,
+      "muon_band": [
+        4.878563670589942,
+        8.60367403566639
+      ],
+      "adamw_norm2": 16.15009892781907,
+      "muon_norm2": 8.60334325109044
+    },
+    {
+      "group": "LoopTitan MoE-12 output projections (max dim 1280)",
+      "shape": "attention 1280x1280",
+      "grad_type": "aniso",
+      "p": 1280,
+      "q": 1280,
+      "rho": 7.155417527999328,
+      "muon_band": [
+        4.878563670589942,
+        8.60367403566639
+      ],
+      "adamw_norm2": 16.067778610028018,
+      "muon_norm2": 8.60342869525519
+    },
+    {
+      "group": "LoopTitan MoE-12 output projections (max dim 1280)",
+      "shape": "attention 1280x1280",
+      "grad_type": "rank1",
+      "p": 1280,
+      "q": 1280,
+      "rho": 7.155417527999328,
+      "muon_band": [
+        4.878563670589942,
+        8.60367403566639
+      ],
+      "adamw_norm2": 119.58999713955463,
+      "muon_norm2": 8.60343259064917
+    },
+    {
+      "group": "LoopTitan MoE-12 output projections (max dim 1280)",
+      "shape": "expert W2 1280x432",
+      "grad_type": "gauss",
+      "p": 1280,
+      "q": 432,
+      "rho": 7.155417527999328,
+      "muon_band": [
+        4.878563670589942,
+        8.60367403566639
+      ],
+      "adamw_norm2": 12.68883507708942,
+      "muon_norm2": 8.116732196250622
+    },
+    {
+      "group": "LoopTitan MoE-12 output projections (max dim 1280)",
+      "shape": "expert W2 1280x432",
+      "grad_type": "aniso",
+      "p": 1280,
+      "q": 432,
+      "rho": 7.155417527999328,
+      "muon_band": [
+        4.878563670589942,
+        8.60367403566639
+      ],
+      "adamw_norm2": 12.804407700938624,
+      "muon_norm2": 8.603425736949166
+    },
+    {
+      "group": "LoopTitan MoE-12 output projections (max dim 1280)",
+      "shape": "expert W2 1280x432",
+      "grad_type": "rank1",
+      "p": 1280,
+      "q": 432,
+      "rho": 7.155417527999328,
+      "muon_band": [
+        4.878563670589942,
+        8.60367403566639
+      ],
+      "adamw_norm2": 71.24974849091998,
+      "muon_norm2": 8.597000711312175
+    },
+    {
+      "group": "LoopTitan MoE-12 output projections (max dim 1280)",
+      "shape": "expert W1 432x1280",
+      "grad_type": "gauss",
+      "p": 432,
+      "q": 1280,
+      "rho": 7.155417527999328,
+      "muon_band": [
+        4.878563670589942,
+        8.60367403566639
+      ],
+      "adamw_norm2": 12.811189848091626,
+      "muon_norm2": 8.116792007311961
+    },
+    {
+      "group": "LoopTitan MoE-12 output projections (max dim 1280)",
+      "shape": "expert W1 432x1280",
+      "grad_type": "aniso",
+      "p": 432,
+      "q": 1280,
+      "rho": 7.155417527999328,
+      "muon_band": [
+        4.878563670589942,
+        8.60367403566639
+      ],
+      "adamw_norm2": 12.803183444845734,
+      "muon_norm2": 8.603441963886326
+    },
+    {
+      "group": "LoopTitan MoE-12 output projections (max dim 1280)",
+      "shape": "expert W1 432x1280",
+      "grad_type": "rank1",
+      "p": 432,
+      "q": 1280,
+      "rho": 7.155417527999328,
+      "muon_band": [
+        4.878563670589942,
+        8.60367403566639
+      ],
+      "adamw_norm2": 71.86796629753809,
+      "muon_norm2": 8.599597332375643
+    }
+  ],
+  "summary": {
+    "muon_max_over_min_all_cells": 2.370654026735277,
+    "adamw_max_over_min_all_cells": 21.05276619349261,
+    "phase-A trio (unequal max dims 88..256)": {
+      "muon_max_over_min": 1.060189531655754,
+      "adamw_max_over_min": 4.594071471923123,
+      "muon_band_low": 2.18176,
+      "muon_band_high": 3.84768
+    },
+    "LoopTitan MoE-12 output projections (max dim 1280)": {
+      "muon_max_over_min": 1.059963758304177,
+      "adamw_max_over_min": 9.424820829729494,
+      "muon_band_low": 4.878563670589942,
+      "muon_band_high": 8.60367403566639
+    }
+  }
+}

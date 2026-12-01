@@ -1,0 +1,1001 @@
+{
+  "tool": "LoopTitan scripts/compare_recipes.py compare <reference> <candidate> --seq-len S",
+  "repo": "github.com/NaturalScale/LoopTitan, cloned 2026-12-01",
+  "tolerance": 0.05,
+  "sign_convention": "relative_difference = (candidate - reference) / reference; positive means the second-listed recipe is heavier",
+  "note": "seq_len 4096 reproduces the paper's Tab.1 budget columns; the tool's default seq_len 2048 is kept as a sensitivity variant",
+  "pairs": [
+    {
+      "pair": "m3-adamw vs m4-adamw",
+      "label": "looped vs non-revisit control (AdamW)",
+      "seq_len_4096": {
+        "candidate_name": "phase1-m4-adamw",
+        "reference_name": "phase1-m3-adamw",
+        "matched": {
+          "unique_non_embedding_parameters": {
+            "basis": "analytical_estimate",
+            "candidate": 1329281184,
+            "reference": 1314771744,
+            "relative_difference": 0.01103571024112304,
+            "relative_tolerance": 0.05
+          },
+          "training_flops_per_token": {
+            "basis": "analytical_estimate",
+            "candidate": 3213955008,
+            "reference": 3217300416,
+            "relative_difference": -0.0010398183468857637,
+            "relative_tolerance": 0.05
+          },
+          "logical_kv_bytes": {
+            "basis": "analytical_estimate",
+            "candidate": 25952256,
+            "reference": 25952256,
+            "relative_difference": 0.0,
+            "relative_tolerance": 0.05
+          }
+        },
+        "candidate_model": {
+          "dim": 1056,
+          "num_cells": 12,
+          "num_visits": 1,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": 44,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "reference_model": {
+          "dim": 1056,
+          "num_cells": 6,
+          "num_visits": 2,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": null,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "params_by_component": {
+          "candidate": {
+            "always_on_ffn": 0,
+            "attention": 43490304,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 38016,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          },
+          "reference": {
+            "always_on_ffn": 0,
+            "attention": 28993536,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 25344,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          }
+        },
+        "recipe_differences": {
+          "inference.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          },
+          "model.core.num_experts": {
+            "candidate": 44,
+            "reference": 88
+          },
+          "model.num_cells": {
+            "candidate": 12,
+            "reference": 6
+          },
+          "model.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          },
+          "training.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          }
+        }
+      },
+      "seq_len_2048_tool_default": {
+        "candidate_name": "phase1-m4-adamw",
+        "reference_name": "phase1-m3-adamw",
+        "matched": {
+          "unique_non_embedding_parameters": {
+            "basis": "analytical_estimate",
+            "candidate": 1329281184,
+            "reference": 1314771744,
+            "relative_difference": 0.01103571024112304,
+            "relative_tolerance": 0.05
+          },
+          "training_flops_per_token": {
+            "basis": "analytical_estimate",
+            "candidate": 2746814400,
+            "reference": 2750159808,
+            "relative_difference": -0.0012164413101625837,
+            "relative_tolerance": 0.05
+          },
+          "logical_kv_bytes": {
+            "basis": "analytical_estimate",
+            "candidate": 12976128,
+            "reference": 12976128,
+            "relative_difference": 0.0,
+            "relative_tolerance": 0.05
+          }
+        },
+        "candidate_model": {
+          "dim": 1056,
+          "num_cells": 12,
+          "num_visits": 1,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": 44,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "reference_model": {
+          "dim": 1056,
+          "num_cells": 6,
+          "num_visits": 2,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": null,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "params_by_component": {
+          "candidate": {
+            "always_on_ffn": 0,
+            "attention": 43490304,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 38016,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          },
+          "reference": {
+            "always_on_ffn": 0,
+            "attention": 28993536,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 25344,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          }
+        },
+        "recipe_differences": {
+          "inference.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          },
+          "model.core.num_experts": {
+            "candidate": 44,
+            "reference": 88
+          },
+          "model.num_cells": {
+            "candidate": 12,
+            "reference": 6
+          },
+          "model.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          },
+          "training.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          }
+        }
+      }
+    },
+    {
+      "pair": "m0-adamw vs m3-adamw",
+      "label": "standard MoE-12 vs looped (AdamW)",
+      "seq_len_4096": {
+        "candidate_name": "phase1-m3-adamw",
+        "reference_name": "phase1-m0-adamw",
+        "matched": {
+          "unique_non_embedding_parameters": {
+            "basis": "analytical_estimate",
+            "candidate": 1314771744,
+            "reference": 1318288640,
+            "relative_difference": -0.002667773879929664,
+            "relative_tolerance": 0.05
+          },
+          "training_flops_per_token": {
+            "basis": "analytical_estimate",
+            "candidate": 3217300416,
+            "reference": 3140728320,
+            "relative_difference": 0.02438036283252924,
+            "relative_tolerance": 0.05
+          },
+          "logical_kv_bytes": {
+            "basis": "analytical_estimate",
+            "candidate": 25952256,
+            "reference": 25165824,
+            "relative_difference": 0.03125,
+            "relative_tolerance": 0.05
+          }
+        },
+        "candidate_model": {
+          "dim": 1056,
+          "num_cells": 6,
+          "num_visits": 2,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": null,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "reference_model": {
+          "dim": 1280,
+          "num_cells": 12,
+          "num_visits": 1,
+          "num_experts": 64,
+          "top_k": 8,
+          "hidden_dim": 432,
+          "core": null
+        },
+        "params_by_component": {
+          "candidate": {
+            "always_on_ffn": 0,
+            "attention": 28993536,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 25344,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          },
+          "reference": {
+            "always_on_ffn": 0,
+            "attention": 43253760,
+            "dense_ffn": 0,
+            "final_norm": 1280,
+            "input_adapter": 0,
+            "input_embedding": 194136320,
+            "lm_head": 194136320,
+            "norms": 30720,
+            "routed_experts": 1274019840,
+            "router": 983040
+          }
+        },
+        "recipe_differences": {
+          "inference.num_visits": {
+            "candidate": 2,
+            "reference": 1
+          },
+          "model.core.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.core.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.core.residual_scale": {
+            "candidate": 0.5,
+            "reference": 1.0
+          },
+          "model.dim": {
+            "candidate": 1056,
+            "reference": 1280
+          },
+          "model.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.num_cells": {
+            "candidate": 6,
+            "reference": 12
+          },
+          "model.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.num_heads": {
+            "candidate": 12,
+            "reference": 10
+          },
+          "model.num_visits": {
+            "candidate": 2,
+            "reference": 1
+          },
+          "model.prefix.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.prefix.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.prefix_cells": {
+            "candidate": 3,
+            "reference": 0
+          },
+          "model.suffix.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.suffix.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.suffix_cells": {
+            "candidate": 3,
+            "reference": 0
+          },
+          "training.num_visits": {
+            "candidate": 2,
+            "reference": 1
+          }
+        }
+      },
+      "seq_len_2048_tool_default": {
+        "candidate_name": "phase1-m3-adamw",
+        "reference_name": "phase1-m0-adamw",
+        "matched": {
+          "unique_non_embedding_parameters": {
+            "basis": "analytical_estimate",
+            "candidate": 1314771744,
+            "reference": 1318288640,
+            "relative_difference": -0.002667773879929664,
+            "relative_tolerance": 0.05
+          },
+          "training_flops_per_token": {
+            "basis": "analytical_estimate",
+            "candidate": 2750159808,
+            "reference": 2763240960,
+            "relative_difference": -0.004733988888178612,
+            "relative_tolerance": 0.05
+          },
+          "logical_kv_bytes": {
+            "basis": "analytical_estimate",
+            "candidate": 12976128,
+            "reference": 12582912,
+            "relative_difference": 0.03125,
+            "relative_tolerance": 0.05
+          }
+        },
+        "candidate_model": {
+          "dim": 1056,
+          "num_cells": 6,
+          "num_visits": 2,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": null,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "reference_model": {
+          "dim": 1280,
+          "num_cells": 12,
+          "num_visits": 1,
+          "num_experts": 64,
+          "top_k": 8,
+          "hidden_dim": 432,
+          "core": null
+        },
+        "params_by_component": {
+          "candidate": {
+            "always_on_ffn": 0,
+            "attention": 28993536,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 25344,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          },
+          "reference": {
+            "always_on_ffn": 0,
+            "attention": 43253760,
+            "dense_ffn": 0,
+            "final_norm": 1280,
+            "input_adapter": 0,
+            "input_embedding": 194136320,
+            "lm_head": 194136320,
+            "norms": 30720,
+            "routed_experts": 1274019840,
+            "router": 983040
+          }
+        },
+        "recipe_differences": {
+          "inference.num_visits": {
+            "candidate": 2,
+            "reference": 1
+          },
+          "model.core.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.core.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.core.residual_scale": {
+            "candidate": 0.5,
+            "reference": 1.0
+          },
+          "model.dim": {
+            "candidate": 1056,
+            "reference": 1280
+          },
+          "model.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.num_cells": {
+            "candidate": 6,
+            "reference": 12
+          },
+          "model.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.num_heads": {
+            "candidate": 12,
+            "reference": 10
+          },
+          "model.num_visits": {
+            "candidate": 2,
+            "reference": 1
+          },
+          "model.prefix.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.prefix.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.prefix_cells": {
+            "candidate": 3,
+            "reference": 0
+          },
+          "model.suffix.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.suffix.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.suffix_cells": {
+            "candidate": 3,
+            "reference": 0
+          },
+          "training.num_visits": {
+            "candidate": 2,
+            "reference": 1
+          }
+        }
+      }
+    },
+    {
+      "pair": "m0-adamw vs m4-adamw",
+      "label": "standard MoE-12 vs control (AdamW)",
+      "seq_len_4096": {
+        "candidate_name": "phase1-m4-adamw",
+        "reference_name": "phase1-m0-adamw",
+        "matched": {
+          "unique_non_embedding_parameters": {
+            "basis": "analytical_estimate",
+            "candidate": 1329281184,
+            "reference": 1318288640,
+            "relative_difference": 0.008338495581665635,
+            "relative_tolerance": 0.05
+          },
+          "training_flops_per_token": {
+            "basis": "analytical_estimate",
+            "candidate": 3213955008,
+            "reference": 3140728320,
+            "relative_difference": 0.02331519333706648,
+            "relative_tolerance": 0.05
+          },
+          "logical_kv_bytes": {
+            "basis": "analytical_estimate",
+            "candidate": 25952256,
+            "reference": 25165824,
+            "relative_difference": 0.03125,
+            "relative_tolerance": 0.05
+          }
+        },
+        "candidate_model": {
+          "dim": 1056,
+          "num_cells": 12,
+          "num_visits": 1,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": 44,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "reference_model": {
+          "dim": 1280,
+          "num_cells": 12,
+          "num_visits": 1,
+          "num_experts": 64,
+          "top_k": 8,
+          "hidden_dim": 432,
+          "core": null
+        },
+        "params_by_component": {
+          "candidate": {
+            "always_on_ffn": 0,
+            "attention": 43490304,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 38016,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          },
+          "reference": {
+            "always_on_ffn": 0,
+            "attention": 43253760,
+            "dense_ffn": 0,
+            "final_norm": 1280,
+            "input_adapter": 0,
+            "input_embedding": 194136320,
+            "lm_head": 194136320,
+            "norms": 30720,
+            "routed_experts": 1274019840,
+            "router": 983040
+          }
+        },
+        "recipe_differences": {
+          "model.core.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.core.num_experts": {
+            "candidate": 44,
+            "reference": 64
+          },
+          "model.core.residual_scale": {
+            "candidate": 0.5,
+            "reference": 1.0
+          },
+          "model.dim": {
+            "candidate": 1056,
+            "reference": 1280
+          },
+          "model.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.num_heads": {
+            "candidate": 12,
+            "reference": 10
+          },
+          "model.prefix.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.prefix.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.prefix_cells": {
+            "candidate": 3,
+            "reference": 0
+          },
+          "model.suffix.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.suffix.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.suffix_cells": {
+            "candidate": 3,
+            "reference": 0
+          }
+        }
+      },
+      "seq_len_2048_tool_default": {
+        "candidate_name": "phase1-m4-adamw",
+        "reference_name": "phase1-m0-adamw",
+        "matched": {
+          "unique_non_embedding_parameters": {
+            "basis": "analytical_estimate",
+            "candidate": 1329281184,
+            "reference": 1318288640,
+            "relative_difference": 0.008338495581665635,
+            "relative_tolerance": 0.05
+          },
+          "training_flops_per_token": {
+            "basis": "analytical_estimate",
+            "candidate": 2746814400,
+            "reference": 2763240960,
+            "relative_difference": -0.005944671578695764,
+            "relative_tolerance": 0.05
+          },
+          "logical_kv_bytes": {
+            "basis": "analytical_estimate",
+            "candidate": 12976128,
+            "reference": 12582912,
+            "relative_difference": 0.03125,
+            "relative_tolerance": 0.05
+          }
+        },
+        "candidate_model": {
+          "dim": 1056,
+          "num_cells": 12,
+          "num_visits": 1,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": 44,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "reference_model": {
+          "dim": 1280,
+          "num_cells": 12,
+          "num_visits": 1,
+          "num_experts": 64,
+          "top_k": 8,
+          "hidden_dim": 432,
+          "core": null
+        },
+        "params_by_component": {
+          "candidate": {
+            "always_on_ffn": 0,
+            "attention": 43490304,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 38016,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          },
+          "reference": {
+            "always_on_ffn": 0,
+            "attention": 43253760,
+            "dense_ffn": 0,
+            "final_norm": 1280,
+            "input_adapter": 0,
+            "input_embedding": 194136320,
+            "lm_head": 194136320,
+            "norms": 30720,
+            "routed_experts": 1274019840,
+            "router": 983040
+          }
+        },
+        "recipe_differences": {
+          "model.core.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.core.num_experts": {
+            "candidate": 44,
+            "reference": 64
+          },
+          "model.core.residual_scale": {
+            "candidate": 0.5,
+            "reference": 1.0
+          },
+          "model.dim": {
+            "candidate": 1056,
+            "reference": 1280
+          },
+          "model.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.num_heads": {
+            "candidate": 12,
+            "reference": 10
+          },
+          "model.prefix.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.prefix.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.prefix_cells": {
+            "candidate": 3,
+            "reference": 0
+          },
+          "model.suffix.hidden_dim": {
+            "candidate": 384,
+            "reference": 432
+          },
+          "model.suffix.num_experts": {
+            "candidate": 88,
+            "reference": 64
+          },
+          "model.suffix_cells": {
+            "candidate": 3,
+            "reference": 0
+          }
+        }
+      }
+    },
+    {
+      "pair": "m3-muon vs m4-muon",
+      "label": "looped vs non-revisit control (Muon)",
+      "seq_len_4096": {
+        "candidate_name": "phase1-m4-muon",
+        "reference_name": "phase1-m3-muon",
+        "matched": {
+          "unique_non_embedding_parameters": {
+            "basis": "analytical_estimate",
+            "candidate": 1329281184,
+            "reference": 1314771744,
+            "relative_difference": 0.01103571024112304,
+            "relative_tolerance": 0.05
+          },
+          "training_flops_per_token": {
+            "basis": "analytical_estimate",
+            "candidate": 3213955008,
+            "reference": 3217300416,
+            "relative_difference": -0.0010398183468857637,
+            "relative_tolerance": 0.05
+          },
+          "logical_kv_bytes": {
+            "basis": "analytical_estimate",
+            "candidate": 25952256,
+            "reference": 25952256,
+            "relative_difference": 0.0,
+            "relative_tolerance": 0.05
+          }
+        },
+        "candidate_model": {
+          "dim": 1056,
+          "num_cells": 12,
+          "num_visits": 1,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": 44,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "reference_model": {
+          "dim": 1056,
+          "num_cells": 6,
+          "num_visits": 2,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": null,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "params_by_component": {
+          "candidate": {
+            "always_on_ffn": 0,
+            "attention": 43490304,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 38016,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          },
+          "reference": {
+            "always_on_ffn": 0,
+            "attention": 28993536,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 25344,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          }
+        },
+        "recipe_differences": {
+          "inference.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          },
+          "model.core.num_experts": {
+            "candidate": 44,
+            "reference": 88
+          },
+          "model.num_cells": {
+            "candidate": 12,
+            "reference": 6
+          },
+          "model.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          },
+          "training.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          }
+        }
+      },
+      "seq_len_2048_tool_default": {
+        "candidate_name": "phase1-m4-muon",
+        "reference_name": "phase1-m3-muon",
+        "matched": {
+          "unique_non_embedding_parameters": {
+            "basis": "analytical_estimate",
+            "candidate": 1329281184,
+            "reference": 1314771744,
+            "relative_difference": 0.01103571024112304,
+            "relative_tolerance": 0.05
+          },
+          "training_flops_per_token": {
+            "basis": "analytical_estimate",
+            "candidate": 2746814400,
+            "reference": 2750159808,
+            "relative_difference": -0.0012164413101625837,
+            "relative_tolerance": 0.05
+          },
+          "logical_kv_bytes": {
+            "basis": "analytical_estimate",
+            "candidate": 12976128,
+            "reference": 12976128,
+            "relative_difference": 0.0,
+            "relative_tolerance": 0.05
+          }
+        },
+        "candidate_model": {
+          "dim": 1056,
+          "num_cells": 12,
+          "num_visits": 1,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": 44,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "reference_model": {
+          "dim": 1056,
+          "num_cells": 6,
+          "num_visits": 2,
+          "num_experts": 88,
+          "top_k": 8,
+          "hidden_dim": 384,
+          "core": {
+            "always_on_hidden_dim": null,
+            "hidden_dim": null,
+            "num_experts": null,
+            "residual_scale": 0.5,
+            "top_k": null
+          }
+        },
+        "params_by_component": {
+          "candidate": {
+            "always_on_ffn": 0,
+            "attention": 43490304,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 38016,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          },
+          "reference": {
+            "always_on_ffn": 0,
+            "attention": 28993536,
+            "dense_ffn": 0,
+            "final_norm": 1056,
+            "input_adapter": 0,
+            "input_embedding": 160162464,
+            "lm_head": 160162464,
+            "norms": 25344,
+            "routed_experts": 1284636672,
+            "router": 1115136
+          }
+        },
+        "recipe_differences": {
+          "inference.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          },
+          "model.core.num_experts": {
+            "candidate": 44,
+            "reference": 88
+          },
+          "model.num_cells": {
+            "candidate": 12,
+            "reference": 6
+          },
+          "model.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          },
+          "training.num_visits": {
+            "candidate": 1,
+            "reference": 2
+          }
+        }
+      }
+    }
+  ]
+}

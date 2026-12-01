@@ -1,0 +1,422 @@
+{
+  "repo": "code/robodojo-mirror",
+  "repo_revision": "8bc8a0c",
+  "modules_loaded": {
+    "geometry": "code/robodojo-mirror/src/robodojo_mirror/scenes/geometry.py",
+    "paper_repro": "code/robodojo-mirror/paper_repro/scenes.py"
+  },
+  "dual": {
+    "table_center": [
+      0.0,
+      0.0,
+      0.4
+    ],
+    "table_size": [
+      2.0,
+      1.0,
+      0.1
+    ],
+    "robot_points": [
+      [
+        -0.45,
+        -0.4,
+        0.5
+      ],
+      [
+        -0.3,
+        -0.1,
+        0.95
+      ],
+      [
+        -0.1,
+        0.1,
+        0.7
+      ],
+      [
+        -0.4,
+        0.05,
+        0.45
+      ],
+      [
+        -0.22,
+        0.18,
+        0.55
+      ]
+    ],
+    "object_points": [
+      [
+        0.32,
+        0.12,
+        0.45
+      ],
+      [
+        0.42,
+        0.22,
+        0.52
+      ],
+      [
+        0.36,
+        0.17,
+        0.62
+      ]
+    ],
+    "law": {
+      "left_plane": "y - x = max(y - x over robot+object vertices) + sqrt(2)*offset",
+      "right_plane": "y + x = max(y + x over robot+object vertices) + sqrt(2)*offset",
+      "seam": "intersection of the two planes, at height table_top",
+      "clearance": "signed distance from each vertex to the reflective face; minimum equals offset by construction",
+      "arm_length": "distance from the seam to the table's side edge along the arm (sqrt(2)*|x_edge - seam_x|)",
+      "left_line_value": 0.5207106781186548,
+      "right_line_value": 0.7107106781186547,
+      "seam_xy": [
+        0.09499999999999997,
+        0.6157106781186548
+      ],
+      "table_top_z": 0.45
+    },
+    "panels_v2": [
+      {
+        "name": "left",
+        "normal": [
+          -0.7071067811865475,
+          0.7071067811865475,
+          0
+        ],
+        "seam": [
+          0.09499999999999997,
+          0.6157106781186548,
+          0.45
+        ],
+        "endpoint": [
+          -1.0,
+          -0.4792893218813452,
+          0.45
+        ],
+        "center": [
+          -0.4539142135623731,
+          0.06962489168102787,
+          1.1
+        ],
+        "half_extent": [
+          0.7742819253992695,
+          0.002,
+          0.65
+        ],
+        "length_m": 1.548563850798539,
+        "normal_bearing_deg": 135.0,
+        "spec_yaw_deg": 45.00000000000001,
+        "clearance_m": 0.04999999999999999,
+        "min_clearance_point": [
+          -0.4,
+          0.05,
+          0.45
+        ],
+        "max_clearance_m": 0.509619407771256,
+        "panel_top_z": 1.75,
+        "reflective_face_contains_seam": true
+      },
+      {
+        "name": "right",
+        "normal": [
+          0.7071067811865475,
+          0.7071067811865475,
+          0
+        ],
+        "seam": [
+          0.09499999999999997,
+          0.6157106781186548,
+          0.45
+        ],
+        "endpoint": [
+          1.0,
+          -0.28928932188134526,
+          0.45
+        ],
+        "center": [
+          0.5489142135623731,
+          0.16462489168102784,
+          1.1
+        ],
+        "half_extent": [
+          0.6399316369738255,
+          0.002,
+          0.65
+        ],
+        "length_m": 1.279863273947651,
+        "normal_bearing_deg": 45.0,
+        "spec_yaw_deg": -45.00000000000001,
+        "clearance_m": 0.05000000000000002,
+        "min_clearance_point": [
+          0.42,
+          0.22,
+          0.52
+        ],
+        "max_clearance_m": 1.103589103967956,
+        "panel_top_z": 1.75,
+        "reflective_face_contains_seam": true
+      }
+    ],
+    "checks": {
+      "seam_shared": true,
+      "normals_perpendicular": true,
+      "seam_matches_closed_form": true,
+      "left_line_matches_closed_form": true,
+      "right_line_matches_closed_form": true,
+      "left_endpoint_at_table_left_edge": true,
+      "right_endpoint_at_table_right_edge": true,
+      "min_clearance_equals_offset": true,
+      "inputs_not_mutated": true
+    },
+    "v1_vs_v2": {
+      "xy_identical": true,
+      "v1_panel_height_m": 0.8,
+      "v2_panel_height_m": 1.3,
+      "v1_center_z": 0.8500000000000001,
+      "v2_center_z": 1.1,
+      "same_function": true
+    },
+    "narrow_table_width_0_16": {
+      "raised": true,
+      "message": "Mirror seam falls outside the tabletop side lines: (0.09499999999999997, 0.6157106781186548, 0.45)"
+    }
+  },
+  "single": {
+    "table_center": [
+      0.0,
+      2.0,
+      0.4
+    ],
+    "table_size": [
+      2.0,
+      1.0,
+      0.1
+    ],
+    "rule": "rear = min(max(robot,object)_y + 5cm, table far edge); panel height = max(1.3, max_z - table_top + 5cm)",
+    "cases": [
+      {
+        "object_y_m": 2.3,
+        "support_y_m": 2.3,
+        "requested_y_m": 2.3499999999999996,
+        "far_edge_y_m": 2.5,
+        "seam_y_m": 2.3499999999999996,
+        "clearance_m": 0.04999999999999982,
+        "requested_clearance_m": 0.05,
+        "clamped_to_far_edge": false,
+        "panel_height_m": 1.3
+      },
+      {
+        "object_y_m": 2.48,
+        "support_y_m": 2.48,
+        "requested_y_m": 2.53,
+        "far_edge_y_m": 2.5,
+        "seam_y_m": 2.5,
+        "clearance_m": 0.020000000000000018,
+        "requested_clearance_m": 0.05,
+        "clamped_to_far_edge": true,
+        "panel_height_m": 1.3
+      },
+      {
+        "object_y_m": 2.45,
+        "support_y_m": 2.45,
+        "requested_y_m": 2.5,
+        "far_edge_y_m": 2.5,
+        "seam_y_m": 2.5,
+        "clearance_m": 0.04999999999999982,
+        "requested_clearance_m": 0.05,
+        "clamped_to_far_edge": false,
+        "panel_height_m": 1.3
+      }
+    ],
+    "tall_point_height_m": 1.6,
+    "single_revision_label": "single_normal_5cm_table_edge_v1"
+  },
+  "virtual_images": {
+    "vertical_mirror": {
+      "object_point": [
+        0.32,
+        0.12,
+        0.45
+      ],
+      "signed_distance_to_left_face_m": -0.5096194077712559,
+      "first_order_image": [
+        -0.40071067811865474,
+        0.8407106781186547,
+        0.45
+      ],
+      "lateral_displacement_m": 1.0192388155425118,
+      "image_outward_side_of_face_m": 0.5096194077712558,
+      "image_behind_reflective_face": true,
+      "canonical_parallel_plane": {
+        "object_distance_in_front_m": 0.2,
+        "image_distance_behind_plane_m": 0.2,
+        "lateral_displacement_m": 0.4,
+        "note": "a vertical plane with the object 20 cm in front puts the image 20 cm behind it, 40 cm from the object"
+      }
+    },
+    "dual_second_order": {
+      "image_by_two_reflections": [
+        -0.13,
+        1.1114213562373094,
+        0.45
+      ],
+      "image_by_180deg_rotation": [
+        -0.13000000000000006,
+        1.1114213562373094,
+        0.45
+      ],
+      "rotation_equivariance_error_m": 5.551115123125783e-17,
+      "rule": "two perpendicular mirrors: the second-order image is the object rotated 180 deg about the vertical seam axis"
+    },
+    "tabletop_mirror": {
+      "surface_z": 0.45,
+      "object_height_m": 0.1,
+      "object_centre_z": 0.5,
+      "image_centre_z": 0.4,
+      "sink_below_surface_m": 0.04999999999999999,
+      "separation_m": 0.09999999999999998,
+      "note": "If a policy aims at the mirrored footprint on the surface (z = table top), its reference is h/2 below the object centre; the exact virtual image is a further h/2 below the surface."
+    }
+  },
+  "revisions": {
+    "strings": {
+      "independent_normal_5cm_v1": {
+        "file": "src/robodojo_mirror/config.py:10",
+        "role": "REVISION constant, returned by MirrorConfig.revision for dual_mirror / dual_panel when clearance is 5 cm",
+        "geometry": "panel_specs -> corrected_dual_specs (same function object as the v2 path), height from MirrorConfig.height_m"
+      },
+      "independent_robot_object_normal_5cm_v2": {
+        "file": "configs/corrected_dual.json:2",
+        "role": "protocol_revision used when paper_repro.evaluate is called with --corrected-dual",
+        "geometry": "paper_repro/scenes.py corrected_dual_specs, height from panel_height_m = 1.3"
+      },
+      "paper": {
+        "file": "configs/paper_main.json:3",
+        "role": "label attached to every main-table episode; metrics.py refuses any other label",
+        "geometry": "none published: scene_settings returns only the label, no panel specs; the historical dual geometry is absent from the repository"
+      }
+    },
+    "strings_present": {
+      "independent_normal_5cm_v1": true,
+      "independent_robot_object_normal_5cm_v2": true,
+      "paper": true
+    },
+    "evaluate_same_case": {
+      "case": [
+        "--policy",
+        "wall_oss",
+        "--task",
+        "cover_blocks",
+        "--condition",
+        "dual_mirror",
+        "--layout",
+        "0",
+        "--seed",
+        "0"
+      ],
+      "difference": {
+        "placement_revision": {
+          "paper": "paper",
+          "corrected": "independent_robot_object_normal_5cm_v2"
+        }
+      },
+      "identical_geometry_field": true,
+      "conclusion": "with and without --corrected-dual the emitted case plan differs only in placement_revision"
+    },
+    "mirror_vs_panel_plan": {
+      "mirror": {
+        "policy": "wall_oss",
+        "task": "cover_blocks",
+        "condition": "dual_mirror",
+        "layout": 0,
+        "seed": 0,
+        "geometry": "dual_mirror",
+        "material": "reflective",
+        "placement_revision": "paper",
+        "static_vertical_colliders": true
+      },
+      "panel": {
+        "policy": "wall_oss",
+        "task": "cover_blocks",
+        "condition": "dual_panel",
+        "layout": 0,
+        "seed": 0,
+        "geometry": "dual_mirror",
+        "material": "nonreflective",
+        "placement_revision": "paper",
+        "static_vertical_colliders": true
+      },
+      "same_geometry_field": true,
+      "material_differs": true
+    }
+  },
+  "rendering": {
+    "mirror_pixels_mask": "instance_id_segmentation_fast, prim path must contain '/ReflectingSurface'",
+    "mirror_second_pass": "128 spp path tracing + feathered alpha composite (distance_transform_edt / 1.5), non-mirror pixels asserted unchanged",
+    "panel_second_pass": "none: PanelSurface never matches the '/ReflectingSurface' mask, so the mask is empty and the second pass is skipped",
+    "mirror_material": "UsdPreviewSurface metallic=1, roughness=0",
+    "panel_material": "UsdPreviewSurface diffuse=(0.85,0.85,0.85), metallic=0, roughness=0.65, no texture asset",
+    "consequence": "a mirror scene and its panel control differ by the renderer path as well as by reflectivity; the paper text mentions only the matte granite appearance",
+    "code_evidence": {
+      "rendering_mask": [
+        "and '/ReflectingSurface' in str(v)]"
+      ],
+      "rendering_spp": [
+        "'/rtx/pathtracing/spp':self.config.mirror_spp,"
+      ],
+      "panel_material": [
+        "shader.CreateInput('metallic',Sdf.ValueTypeNames.Float).Set(1. if mirror else 0.)"
+      ]
+    }
+  },
+  "paper_vs_code": [
+    {
+      "topic": "双重镜面偏移语义",
+      "paper": "§3.2: shift the panels by 5 cm away from the robot relative to their initial construction positions",
+      "code": "src/robodojo_mirror/scenes/geometry.py:25-26 anchors each plane at max(y∓x)+sqrt(2)*5cm over robot+object vertices, so the 5 cm is a minimum perpendicular clearance from the nearest vertex, not an increment over the original construction position",
+      "consequence": "an unpublished baseline placement cannot be reconstructed from the 5 cm number alone"
+    },
+    {
+      "topic": "历史 dual 几何未发布",
+      "paper": "main-table results carry placement_revision 'paper'",
+      "code": "configs/paper_main.json only supplies the label; the sole dual geometry implementation is corrected_dual_specs, whose own docstring says 'revised dual-panel placement'. docs/reproduction.md:11 confirms historical results use 'paper' and corrected results must stay separate",
+      "consequence": "the exact panel placement that produced Tables 1-2 cannot be recomputed from the repository"
+    },
+    {
+      "topic": "同一实现、三个标签",
+      "paper": "Tables 1-2 and the panel controls are reported as one protocol",
+      "code": "independent_normal_5cm_v1 (config.py) and independent_robot_object_normal_5cm_v2 (corrected_dual.json) call the same 30-line function; the only difference is the panel height source (0.8 m vs 1.3 m). The 'paper' label carries no geometry at all",
+      "consequence": "the revision string is bookkeeping; v1 and v2 differ by panel height only"
+    },
+    {
+      "topic": "dual 面板高度",
+      "paper": "not stated in the main text; §A.1 discusses included angle only",
+      "code": "MirrorConfig defaults dual_mirror / dual_panel to height 0.8 m; configs/corrected_dual.json sets 1.3 m for the same function",
+      "consequence": "the published dual control has two different heights depending on the entry point; neither is documented as the paper value"
+    },
+    {
+      "topic": "single 镜的 5 cm 可能小于 5 cm",
+      "paper": "§3.2: shift by 5 cm; 'This placement does not guarantee collision-free execution'",
+      "code": "geometry.py:82-94 rear = min(max_y+5cm, table far edge); clearance_m can fall to 2 cm with clamped_to_far_edge=True (reproduced in single_analysis)",
+      "consequence": "the requested clearance is an upper bound; near-edge layouts run with less"
+    },
+    {
+      "topic": "面板材质",
+      "paper": "§C.2: light-colored, matte granite texture; no condition-specific physics overrides",
+      "code": "usd.py:28-37 builds a flat UsdPreviewSurface (0.85 grey, metallic 0, roughness 0.65); no texture asset is bound",
+      "consequence": "the released panel is a uniform grey slab, not a granite-textured one"
+    },
+    {
+      "topic": "mirror 与 panel 的渲染路径不同",
+      "paper": "the control is described as a geometry-matched non-reflective panel",
+      "code": "rendering.py composites a 128 spp path-traced pass into pixels masked as '/ReflectingSurface'; PanelSurface never enters that mask, so panels are captured without the second pass",
+      "consequence": "mirror vs panel also differs by renderer (noise, denoiser, specular model), a confound the paper does not discuss"
+    },
+    {
+      "topic": "镜面渲染的分辨率与累积",
+      "paper": "not discussed",
+      "code": "cached path tracing with resetPtAccumOnAnimTimeChange=True and denoiser blendFactor 0; a fresh 128 spp solve per capture",
+      "consequence": "mirror frames are temporally denoised stills; real-time panel frames are not, so temporal cues differ"
+    }
+  ],
+  "blocker": "No Isaac Sim, Isaac Lab, RoboDojo checkout, or policy checkpoint on this machine: placement and virtual-image geometry are recomputed from the released pure-Python functions, and the rendering path is audited statically; no rollout was run."
+}

@@ -1,0 +1,119 @@
+{
+  "_source": {
+    "paper": "Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies (arXiv:2611.33010v1)",
+    "tables": "Table 10 (WALL-OSS), 11 (VPP2), 12 (Rex-M1), 13 (Awomo-0.5), 14 (GPT-6-Astra), transcribed by hand",
+    "format": "Every cell is [Score, SR] in percent. Task order follows the paper's eight-task set. Tables 10-13 use 15 episodes per task-condition cell; Table 14 uses 5.",
+    "table1_summary": "Table 1 aggregate Score/SR and average paired drop, used only for reconciliation"
+  },
+  "conditions": ["no_mirror", "single_mirror", "dual_mirror", "mirror_tabletop"],
+  "tasks": [
+    "cover_blocks",
+    "fold_clothes",
+    "general_pickup",
+    "press_by_number",
+    "insert_tubes",
+    "swap_T",
+    "stack_blocks",
+    "stack_bowls"
+  ],
+  "task_labels": {
+    "cover_blocks": "Cover blocks",
+    "fold_clothes": "Fold clothes",
+    "general_pickup": "General pickup",
+    "press_by_number": "Press by number",
+    "insert_tubes": "Tube insertion",
+    "swap_T": "Swap T",
+    "stack_blocks": "Block stacking",
+    "stack_bowls": "Bowl stacking"
+  },
+  "policies": {
+    "wall_oss": {
+      "label": "WALL-OSS-1.0-Lite",
+      "table": "Table 10",
+      "episodes_per_cell": 15,
+      "open_weight": true,
+      "cells": {
+        "cover_blocks": [[100.0, 100.0], [0.0, 0.0], [1.0, 0.0], [0.0, 0.0]],
+        "fold_clothes": [[89.3, 86.7], [69.3, 66.7], [65.3, 60.0], [78.7, 73.3]],
+        "general_pickup": [[73.3, 73.3], [33.3, 33.3], [20.0, 20.0], [60.0, 60.0]],
+        "press_by_number": [[6.7, 6.7], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "insert_tubes": [[36.0, 20.0], [0.0, 0.0], [0.0, 0.0], [5.3, 0.0]],
+        "swap_T": [[100.0, 100.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "stack_blocks": [[66.0, 60.0], [6.0, 0.0], [6.0, 0.0], [7.7, 6.7]],
+        "stack_bowls": [[93.3, 93.3], [77.3, 73.3], [45.0, 40.0], [66.0, 60.0]]
+      }
+    },
+    "vpp2": {
+      "label": "VPP2",
+      "table": "Table 11",
+      "episodes_per_cell": 15,
+      "open_weight": true,
+      "cells": {
+        "cover_blocks": [[100.0, 100.0], [0.0, 0.0], [42.0, 20.0], [72.0, 60.0]],
+        "fold_clothes": [[82.7, 80.0], [72.0, 66.7], [100.0, 100.0], [74.7, 73.3]],
+        "general_pickup": [[6.7, 6.7], [20.0, 20.0], [13.3, 13.3], [0.0, 0.0]],
+        "press_by_number": [[93.3, 93.3], [60.0, 60.0], [73.3, 73.3], [46.7, 46.7]],
+        "insert_tubes": [[96.0, 93.3], [13.3, 0.0], [12.0, 0.0], [38.7, 13.3]],
+        "swap_T": [[6.7, 6.7], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "stack_blocks": [[100.0, 100.0], [46.0, 40.0], [15.7, 6.7], [6.0, 0.0]],
+        "stack_bowls": [[100.0, 100.0], [83.0, 80.0], [70.7, 66.7], [36.7, 26.7]]
+      }
+    },
+    "rex": {
+      "label": "Rex-M1 Preview",
+      "table": "Table 12",
+      "episodes_per_cell": 15,
+      "open_weight": true,
+      "cells": {
+        "cover_blocks": [[100.0, 100.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "fold_clothes": [[93.3, 93.3], [49.3, 40.0], [56.0, 46.7], [16.0, 6.7]],
+        "general_pickup": [[46.7, 46.7], [53.3, 53.3], [26.7, 26.7], [6.7, 6.7]],
+        "press_by_number": [[100.0, 100.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "insert_tubes": [[70.7, 66.7], [0.0, 0.0], [1.3, 0.0], [0.0, 0.0]],
+        "swap_T": [[20.0, 20.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "stack_blocks": [[36.7, 26.7], [0.0, 0.0], [3.0, 0.0], [0.0, 0.0]],
+        "stack_bowls": [[83.0, 80.0], [41.3, 33.3], [18.7, 6.7], [31.0, 20.0]]
+      }
+    },
+    "awomo": {
+      "label": "Awomo-0.5",
+      "table": "Table 13",
+      "episodes_per_cell": 15,
+      "open_weight": true,
+      "cells": {
+        "cover_blocks": [[100.0, 100.0], [0.0, 0.0], [0.7, 0.0], [19.7, 13.3]],
+        "fold_clothes": [[88.0, 86.7], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "general_pickup": [[66.7, 66.7], [40.0, 40.0], [26.7, 26.7], [20.0, 20.0]],
+        "press_by_number": [[26.7, 26.7], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "insert_tubes": [[78.7, 73.3], [57.3, 46.7], [6.7, 0.0], [46.7, 33.3]],
+        "swap_T": [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]],
+        "stack_blocks": [[70.7, 66.7], [2.0, 0.0], [2.0, 0.0], [0.0, 0.0]],
+        "stack_bowls": [[70.7, 66.7], [43.0, 40.0], [27.7, 26.7], [17.3, 13.3]]
+      }
+    },
+    "astra": {
+      "label": "GPT-6-Astra",
+      "table": "Table 14",
+      "episodes_per_cell": 5,
+      "open_weight": false,
+      "cells": {
+        "cover_blocks": [[46.0, 40.0], [3.0, 0.0], [46.0, 40.0], [29.0, 20.0]],
+        "fold_clothes": [[100.0, 100.0], [100.0, 100.0], [52.0, 40.0], [68.0, 60.0]],
+        "general_pickup": [[100.0, 100.0], [100.0, 100.0], [100.0, 100.0], [60.0, 60.0]],
+        "press_by_number": [[80.0, 80.0], [100.0, 100.0], [80.0, 80.0], [60.0, 60.0]],
+        "insert_tubes": [[4.0, 0.0], [0.0, 0.0], [12.0, 0.0], [4.0, 0.0]],
+        "swap_T": [[20.0, 20.0], [20.0, 20.0], [20.0, 20.0], [40.0, 40.0]],
+        "stack_blocks": [[100.0, 100.0], [100.0, 100.0], [83.0, 80.0], [83.0, 80.0]],
+        "stack_bowls": [[80.0, 80.0], [83.0, 80.0], [63.0, 60.0], [66.0, 60.0]]
+      }
+    }
+  },
+  "table1": {
+    "_note": "Score / SR macro averages per condition, and the average paired SR drop over the three mirror conditions, exactly as printed in Table 1.",
+    "wall_oss": {"no_mirror": [70.6, 67.5], "single_mirror": [23.3, 21.7], "dual_mirror": [17.2, 15.0], "mirror_tabletop": [27.2, 25.0], "mean_sr_drop_pp": 46.9, "ci95": [38.3, 55.3], "contact_single_pct": 34.2, "contact_dual_pct": 28.3},
+    "vpp2": {"no_mirror": [73.2, 72.5], "single_mirror": [36.8, 33.3], "dual_mirror": [40.9, 35.0], "mirror_tabletop": [34.3, 27.5], "mean_sr_drop_pp": 40.6, "ci95": [34.2, 46.9], "contact_single_pct": 49.2, "contact_dual_pct": 47.5},
+    "awomo": {"no_mirror": [62.7, 60.8], "single_mirror": [17.8, 15.8], "dual_mirror": [8.0, 6.7], "mirror_tabletop": [13.0, 10.0], "mean_sr_drop_pp": 50.0, "ci95": [42.2, 58.1], "contact_single_pct": 27.5, "contact_dual_pct": 30.0},
+    "rex": {"no_mirror": [68.8, 66.7], "single_mirror": [18.0, 15.8], "dual_mirror": [13.2, 10.0], "mirror_tabletop": [6.7, 4.2], "mean_sr_drop_pp": 56.7, "ci95": [48.3, 65.0], "contact_single_pct": 12.5, "contact_dual_pct": 45.0},
+    "astra": {"no_mirror": [66.3, 65.0], "single_mirror": [63.3, 62.5], "dual_mirror": [57.0, 52.5], "mirror_tabletop": [51.3, 47.5], "mean_sr_drop_pp": 10.8, "ci95": [1.7, 20.0], "contact_single_pct": 55.0, "contact_dual_pct": 85.0}
+  }
+}
