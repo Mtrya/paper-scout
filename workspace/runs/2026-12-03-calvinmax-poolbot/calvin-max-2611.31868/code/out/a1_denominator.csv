@@ -1,0 +1,7 @@
+convention,channel,estimate_pp,ci_lo,ci_hi,n,p_one_sided_gt0
+realized,perceptual,5.35,4.29,6.45,6532,0
+realized,physical,-0.62,-2.21,0.93,3473,0.7736
+realized,interaction,5.98,4.11,7.86,10005,0
+zero_fill,perceptual,3.86,3.07,4.66,8870,0
+zero_fill,physical,-0.23,-1.05,0.56,6390,0.7222
+zero_fill,interaction,4.09,3.0,5.17,15260,0

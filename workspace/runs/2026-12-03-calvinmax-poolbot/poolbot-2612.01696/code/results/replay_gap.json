@@ -1,0 +1,164 @@
+{
+ "ideal": {
+  "dev": {
+   "tag": "ideal/dev",
+   "racks": 512,
+   "cleared": 237,
+   "clear_rate": {
+    "16": 0.435546875,
+    "24": 0.462890625,
+    "40": 0.462890625
+   },
+   "scratches": 239,
+   "scratch_rate": 0.04577667113579774,
+   "ended_by_scratch": 224,
+   "stuck": 34,
+   "shots": 5221,
+   "pots": 3102,
+   "realized_success": 0.9422952933591231,
+   "mean_shots": 10.197265625,
+   "mean_potted": 6.17578125,
+   "code4_share": 0.04092621695680206,
+   "code3_share": 0.007230718085106383,
+   "leave_violations": 566,
+   "scratch_near8": 82,
+   "scratch_8_20": 94,
+   "scratch_far20": 63,
+   "scratch_rate_near8": 0.05514458641560188,
+   "scratch_rate_far8": 0.042046063202999466,
+   "near8_share": 0.2848113388239801
+  },
+  "heldout": {
+   "tag": "ideal/heldout",
+   "racks": 512,
+   "cleared": 261,
+   "clear_rate": {
+    "16": 0.4765625,
+    "24": 0.509765625,
+    "40": 0.509765625
+   },
+   "scratches": 214,
+   "scratch_rate": 0.03876811594202899,
+   "ended_by_scratch": 201,
+   "stuck": 26,
+   "shots": 5520,
+   "pots": 3191,
+   "realized_success": 0.9486054528361015,
+   "mean_shots": 10.78125,
+   "mean_potted": 6.3515625,
+   "code4_share": 0.0377844915387026,
+   "code3_share": 0.005315242087120025,
+   "leave_violations": 570,
+   "scratch_near8": 67,
+   "scratch_8_20": 91,
+   "scratch_far20": 56,
+   "scratch_rate_near8": 0.0447561790247161,
+   "scratch_rate_far8": 0.036539895600298286,
+   "near8_share": 0.27119565217391306
+  }
+ },
+ "paper": {
+  "dev": {
+   "tag": "paper/dev",
+   "racks": 512,
+   "cleared": 203,
+   "clear_rate": {
+    "16": 0.287109375,
+    "24": 0.38671875,
+    "40": 0.396484375
+   },
+   "scratches": 293,
+   "scratch_rate": 0.053428154631655726,
+   "ended_by_scratch": 279,
+   "stuck": 30,
+   "shots": 5484,
+   "pots": 3525,
+   "realized_success": 0.7608510638297873,
+   "mean_shots": 10.7109375,
+   "mean_potted": 5.705078125,
+   "code4_share": 0.0399113475177305,
+   "code3_share": 0.0057535460992907805,
+   "leave_violations": 676,
+   "scratch_near8": 97,
+   "scratch_8_20": 118,
+   "scratch_far20": 78,
+   "scratch_rate_near8": 0.05787589498806683,
+   "scratch_rate_far8": 0.051470588235294115,
+   "near8_share": 0.3056163384390955
+  },
+  "heldout": {
+   "tag": "paper/heldout",
+   "racks": 512,
+   "cleared": 209,
+   "clear_rate": {
+    "16": 0.3046875,
+    "24": 0.39453125,
+    "40": 0.408203125
+   },
+   "scratches": 301,
+   "scratch_rate": 0.054737224949990906,
+   "ended_by_scratch": 286,
+   "stuck": 17,
+   "shots": 5499,
+   "pots": 3503,
+   "realized_success": 0.7553525549528975,
+   "mean_shots": 10.740234375,
+   "mean_potted": 5.712890625,
+   "code4_share": 0.037760044961461604,
+   "code3_share": 0.006779902940336854,
+   "leave_violations": 663,
+   "scratch_near8": 101,
+   "scratch_8_20": 130,
+   "scratch_far20": 70,
+   "scratch_rate_near8": 0.061138014527845036,
+   "scratch_rate_far8": 0.05198856251624642,
+   "near8_share": 0.3004182578650664
+  }
+ },
+ "strata": {
+  "<8 cm": {
+   "shots": 1652,
+   "pots": 692,
+   "scratches": 101,
+   "scratch_rate": 0.061138014527845036,
+   "success": 0.2845036319612591,
+   "away": 0.8075060532687651,
+   "away_near_cone": 1296,
+   "mean_e_min": 8.672126059372959
+  },
+  "8-20 cm": {
+   "shots": 2436,
+   "pots": 1805,
+   "scratches": 130,
+   "scratch_rate": 0.053366174055829226,
+   "success": 0.5710180623973727,
+   "away": 0.715927750410509,
+   "away_near_cone": 1701,
+   "mean_e_min": 5.75190837498683
+  },
+  ">20 cm": {
+   "shots": 1411,
+   "pots": 1006,
+   "scratches": 70,
+   "scratch_rate": 0.04961020552799433,
+   "success": 0.556343019135365,
+   "away": 0.5584691708008505,
+   "away_near_cone": 755,
+   "mean_e_min": 3.3995012649638467
+  },
+  "all": {
+   "shots": 5499,
+   "pots": 3503,
+   "label": "paper errors, held-out"
+  }
+ },
+ "whatif": {
+  "near_shots": 1652,
+  "near_share": 0.3004182578650664,
+  "scratch_near_cpu": 0.061138014527845036,
+  "scratch_far_cpu": 0.05198856251624642,
+  "scratch_per_rack_cpu": 0.587890625,
+  "scratch_per_rack_if_near_31pct": 1.3908593749999998,
+  "paper_scratch_per_game": 0.193359375
+ }
+}

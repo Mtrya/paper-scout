@@ -1,0 +1,21 @@
+kind,dropped,interaction_pp,ci_lo,ci_hi
+policy,FLOWER,6.34,4.36,8.33
+policy,X-VLA,6.0,3.98,8.02
+policy,pi0.5,6.49,4.48,8.57
+policy,UniVLA,5.77,3.91,7.64
+policy,OpenVLA-OFT,6.13,4.23,8.0
+policy,MoDE,5.96,4.05,7.84
+policy,3D Diffuser Actor,5.22,3.37,7.03
+policy,GR-1,6.02,4.08,7.97
+policy,Seer-Large,5.93,3.94,7.95
+policy,RoboFlamingo,5.91,4.01,7.89
+change,arm_push,6.21,4.32,8.15
+change,camera_shift,6.44,4.54,8.4
+change,distractor_burst,5.59,3.7,7.42
+change,grasp_loss,5.93,4.04,7.79
+change,illumination_switch,6.24,4.28,8.22
+change,obstacle_insertion,6.15,4.06,8.2
+change,receptacle_relocation,5.5,3.52,7.54
+change,sensor_noise_onset,5.0,3.08,6.76
+change,target_relocation,6.17,4.02,8.27
+change,visual_theme_switch,6.64,4.74,8.48

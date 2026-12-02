@@ -1,0 +1,12 @@
+== A3 next-instruction cost: conditional (paper) vs unconditional ==
+FLOWER           n= 915/ 973 | conditional -6.7 [-8.6, -4.7] | unconditional -11.6 [-13.9, -9.4] | ratio 1.74
+X-VLA            n= 760/ 865 | conditional -8.8 [-11.4, -6.2] | unconditional -18.4 [-21.5, -15.3] | ratio 2.09
+pi0.5            n= 743/ 822 | conditional -6.3 [-9.0, -3.5] | unconditional -13.9 [-17.0, -10.7] | ratio 2.19
+UniVLA           n= 648/ 793 | conditional -16.8 [-20.3, -13.4] | unconditional -28.6 [-32.5, -24.8] | ratio 1.70
+OpenVLA-OFT      n= 481/ 641 | conditional -12.7 [-17.8, -7.6] | unconditional -30.0 [-35.2, -24.6] | ratio 2.36
+MoDE             n= 753/ 851 | conditional -7.0 [-9.8, -4.5] | unconditional -15.7 [-18.9, -12.7] | ratio 2.24
+3D Diffuser Actor n= 336/ 468 | conditional -6.8 [-13.2, +0.0] | unconditional -22.6 [-28.6, -16.3] | ratio 3.31
+GR-1             n= 565/ 703 | conditional -10.8 [-14.1, -7.4] | unconditional -24.3 [-28.2, -20.5] | ratio 2.25
+Seer-Large       n= 816/ 899 | conditional -5.0 [-7.2, -2.8] | unconditional -12.8 [-15.4, -10.2] | ratio 2.55
+RoboFlamingo     n= 501/ 609 | conditional -7.2 [-11.4, -2.8] | unconditional -17.9 [-22.6, -13.2] | ratio 2.49
+range over policies: conditional [-16.8, -5.0]  unconditional [-30.0, -11.6]
