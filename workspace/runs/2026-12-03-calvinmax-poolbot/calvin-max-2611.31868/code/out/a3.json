@@ -1,0 +1,202 @@
+{
+ "per_policy": [
+  {
+   "policy": "FLOWER",
+   "id": "flower",
+   "n_conditional": 915,
+   "n_unconditional": 973,
+   "conditional_pp": -6.7,
+   "conditional_ci": [
+    -8.6,
+    -4.7
+   ],
+   "unconditional_pp": -11.6,
+   "unconditional_ci": [
+    -13.9,
+    -9.4
+   ],
+   "mid_sr_k": 88.1,
+   "base_sr_k1_cond": 94.8,
+   "mid_sr_k1_cond": 88.1
+  },
+  {
+   "policy": "X-VLA",
+   "id": "xvla",
+   "n_conditional": 760,
+   "n_unconditional": 865,
+   "conditional_pp": -8.8,
+   "conditional_ci": [
+    -11.4,
+    -6.2
+   ],
+   "unconditional_pp": -18.4,
+   "unconditional_ci": [
+    -21.5,
+    -15.3
+   ],
+   "mid_sr_k": 83.2,
+   "base_sr_k1_cond": 92.0,
+   "mid_sr_k1_cond": 83.2
+  },
+  {
+   "policy": "pi0.5",
+   "id": "pi05",
+   "n_conditional": 743,
+   "n_unconditional": 822,
+   "conditional_pp": -6.3,
+   "conditional_ci": [
+    -9.0,
+    -3.5
+   ],
+   "unconditional_pp": -13.9,
+   "unconditional_ci": [
+    -17.0,
+    -10.7
+   ],
+   "mid_sr_k": 85.3,
+   "base_sr_k1_cond": 91.7,
+   "mid_sr_k1_cond": 85.3
+  },
+  {
+   "policy": "UniVLA",
+   "id": "univla",
+   "n_conditional": 648,
+   "n_unconditional": 793,
+   "conditional_pp": -16.8,
+   "conditional_ci": [
+    -20.3,
+    -13.4
+   ],
+   "unconditional_pp": -28.6,
+   "unconditional_ci": [
+    -32.5,
+    -24.8
+   ],
+   "mid_sr_k": 72.2,
+   "base_sr_k1_cond": 89.0,
+   "mid_sr_k1_cond": 72.2
+  },
+  {
+   "policy": "OpenVLA-OFT",
+   "id": "oft",
+   "n_conditional": 481,
+   "n_unconditional": 641,
+   "conditional_pp": -12.7,
+   "conditional_ci": [
+    -17.8,
+    -7.6
+   ],
+   "unconditional_pp": -30.0,
+   "unconditional_ci": [
+    -35.2,
+    -24.6
+   ],
+   "mid_sr_k": 64.9,
+   "base_sr_k1_cond": 77.5,
+   "mid_sr_k1_cond": 64.9
+  },
+  {
+   "policy": "MoDE",
+   "id": "mode",
+   "n_conditional": 753,
+   "n_unconditional": 851,
+   "conditional_pp": -7.0,
+   "conditional_ci": [
+    -9.8,
+    -4.5
+   ],
+   "unconditional_pp": -15.7,
+   "unconditional_ci": [
+    -18.9,
+    -12.7
+   ],
+   "mid_sr_k": 83.0,
+   "base_sr_k1_cond": 90.0,
+   "mid_sr_k1_cond": 83.0
+  },
+  {
+   "policy": "3D Diffuser Actor",
+   "id": "dda",
+   "n_conditional": 336,
+   "n_unconditional": 468,
+   "conditional_pp": -6.8,
+   "conditional_ci": [
+    -13.2,
+    0.0
+   ],
+   "unconditional_pp": -22.6,
+   "unconditional_ci": [
+    -28.6,
+    -16.3
+   ],
+   "mid_sr_k": 54.2,
+   "base_sr_k1_cond": 61.0,
+   "mid_sr_k1_cond": 54.2
+  },
+  {
+   "policy": "GR-1",
+   "id": "gr1",
+   "n_conditional": 565,
+   "n_unconditional": 703,
+   "conditional_pp": -10.8,
+   "conditional_ci": [
+    -14.1,
+    -7.4
+   ],
+   "unconditional_pp": -24.3,
+   "unconditional_ci": [
+    -28.2,
+    -20.5
+   ],
+   "mid_sr_k": 74.5,
+   "base_sr_k1_cond": 85.3,
+   "mid_sr_k1_cond": 74.5
+  },
+  {
+   "policy": "Seer-Large",
+   "id": "seer",
+   "n_conditional": 816,
+   "n_unconditional": 899,
+   "conditional_pp": -5.0,
+   "conditional_ci": [
+    -7.2,
+    -2.8
+   ],
+   "unconditional_pp": -12.8,
+   "unconditional_ci": [
+    -15.4,
+    -10.2
+   ],
+   "mid_sr_k": 88.6,
+   "base_sr_k1_cond": 93.6,
+   "mid_sr_k1_cond": 88.6
+  },
+  {
+   "policy": "RoboFlamingo",
+   "id": "rf",
+   "n_conditional": 501,
+   "n_unconditional": 609,
+   "conditional_pp": -7.2,
+   "conditional_ci": [
+    -11.4,
+    -2.8
+   ],
+   "unconditional_pp": -17.9,
+   "unconditional_ci": [
+    -22.6,
+    -13.2
+   ],
+   "mid_sr_k": 69.1,
+   "base_sr_k1_cond": 76.2,
+   "mid_sr_k1_cond": 69.1
+  }
+ ],
+ "range_conditional": [
+  -16.8,
+  -5.0
+ ],
+ "range_unconditional": [
+  -30.0,
+  -11.6
+ ]
+}

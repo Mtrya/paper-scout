@@ -1,0 +1,11 @@
+policy,id,assigned,realized,event_unrealizable,trigger_unreached,unrealizable_share_perceptual_pct,unrealizable_share_physical_pct,physical_reachable
+FLOWER,flower,1526,1220,118,188,0.25,21.28,545
+X-VLA,xvla,1526,1138,131,257,0.67,24.0,525
+pi0.5,pi05,1526,1059,100,367,0.15,20.89,474
+UniVLA,univla,1526,1029,100,397,0.73,21.59,440
+OpenVLA-OFT,oft,1526,845,101,580,0.89,24.87,386
+MoDE,mode,1526,1117,126,283,0.69,23.4,517
+3D Diffuser Actor,dda,1526,680,84,762,1.29,26.09,299
+GR-1,gr1,1526,900,106,520,0.67,24.82,411
+Seer-Large,seer,1526,1180,108,238,1.29,19.14,512
+RoboFlamingo,rf,1526,837,74,615,0.55,19.4,366

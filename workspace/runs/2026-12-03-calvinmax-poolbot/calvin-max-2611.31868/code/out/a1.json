@@ -1,0 +1,182 @@
+{
+ "channel_timing": {
+  "realized": {
+   "perceptual": {
+    "pp": 5.353490394845112,
+    "ci": [
+     4.287172885932494,
+     6.449699597455829
+    ],
+    "p": 0.0,
+    "n": 6532
+   },
+   "physical": {
+    "pp": -0.6229811794288762,
+    "ci": [
+     -2.208405263012158,
+     0.9301944480807653
+    ],
+    "p": 0.7736,
+    "n": 3473
+   },
+   "interaction": {
+    "pp": 5.976471574273988,
+    "ci": [
+     4.107684613527518,
+     7.8605245753709685
+    ],
+    "p": 0.0,
+    "n": 10005
+   }
+  },
+  "zero_fill": {
+   "perceptual": {
+    "pp": 3.8556933483652758,
+    "ci": [
+     3.0671142975698364,
+     4.6559722024451276
+    ],
+    "p": 0.0,
+    "n": 8870
+   },
+   "physical": {
+    "pp": -0.2347417840375587,
+    "ci": [
+     -1.053613285890011,
+     0.5581145366389161
+    ],
+    "p": 0.7222,
+    "n": 6390
+   },
+   "interaction": {
+    "pp": 4.090435132402835,
+    "ci": [
+     2.9989976782000722,
+     5.171888219666719
+    ],
+    "p": 0.0,
+    "n": 15260
+   }
+  }
+ },
+ "interaction_attenuation_pct": 31.6,
+ "case_fate": [
+  {
+   "policy": "FLOWER",
+   "id": "flower",
+   "assigned": 1526,
+   "realized": 1220,
+   "event_unrealizable": 118,
+   "trigger_unreached": 188,
+   "unrealizable_share_perceptual_pct": 0.25,
+   "unrealizable_share_physical_pct": 21.28,
+   "physical_reachable": 545
+  },
+  {
+   "policy": "X-VLA",
+   "id": "xvla",
+   "assigned": 1526,
+   "realized": 1138,
+   "event_unrealizable": 131,
+   "trigger_unreached": 257,
+   "unrealizable_share_perceptual_pct": 0.67,
+   "unrealizable_share_physical_pct": 24.0,
+   "physical_reachable": 525
+  },
+  {
+   "policy": "pi0.5",
+   "id": "pi05",
+   "assigned": 1526,
+   "realized": 1059,
+   "event_unrealizable": 100,
+   "trigger_unreached": 367,
+   "unrealizable_share_perceptual_pct": 0.15,
+   "unrealizable_share_physical_pct": 20.89,
+   "physical_reachable": 474
+  },
+  {
+   "policy": "UniVLA",
+   "id": "univla",
+   "assigned": 1526,
+   "realized": 1029,
+   "event_unrealizable": 100,
+   "trigger_unreached": 397,
+   "unrealizable_share_perceptual_pct": 0.73,
+   "unrealizable_share_physical_pct": 21.59,
+   "physical_reachable": 440
+  },
+  {
+   "policy": "OpenVLA-OFT",
+   "id": "oft",
+   "assigned": 1526,
+   "realized": 845,
+   "event_unrealizable": 101,
+   "trigger_unreached": 580,
+   "unrealizable_share_perceptual_pct": 0.89,
+   "unrealizable_share_physical_pct": 24.87,
+   "physical_reachable": 386
+  },
+  {
+   "policy": "MoDE",
+   "id": "mode",
+   "assigned": 1526,
+   "realized": 1117,
+   "event_unrealizable": 126,
+   "trigger_unreached": 283,
+   "unrealizable_share_perceptual_pct": 0.69,
+   "unrealizable_share_physical_pct": 23.4,
+   "physical_reachable": 517
+  },
+  {
+   "policy": "3D Diffuser Actor",
+   "id": "dda",
+   "assigned": 1526,
+   "realized": 680,
+   "event_unrealizable": 84,
+   "trigger_unreached": 762,
+   "unrealizable_share_perceptual_pct": 1.29,
+   "unrealizable_share_physical_pct": 26.09,
+   "physical_reachable": 299
+  },
+  {
+   "policy": "GR-1",
+   "id": "gr1",
+   "assigned": 1526,
+   "realized": 900,
+   "event_unrealizable": 106,
+   "trigger_unreached": 520,
+   "unrealizable_share_perceptual_pct": 0.67,
+   "unrealizable_share_physical_pct": 24.82,
+   "physical_reachable": 411
+  },
+  {
+   "policy": "Seer-Large",
+   "id": "seer",
+   "assigned": 1526,
+   "realized": 1180,
+   "event_unrealizable": 108,
+   "trigger_unreached": 238,
+   "unrealizable_share_perceptual_pct": 1.29,
+   "unrealizable_share_physical_pct": 19.14,
+   "physical_reachable": 512
+  },
+  {
+   "policy": "RoboFlamingo",
+   "id": "rf",
+   "assigned": 1526,
+   "realized": 837,
+   "event_unrealizable": 74,
+   "trigger_unreached": 615,
+   "unrealizable_share_perceptual_pct": 0.55,
+   "unrealizable_share_physical_pct": 19.4,
+   "physical_reachable": 366
+  }
+ ],
+ "status_arm_leaks": 0,
+ "onset_gap_steps": {
+  "min": 7,
+  "median": 31,
+  "n": 10005,
+  "gap_le_1": 0
+ }
+}

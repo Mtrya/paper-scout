@@ -1,0 +1,13 @@
+diff --git a/scripts/compare_policies.py b/scripts/compare_policies.py
+index 3b4a442..6b3dc92 100644
+--- a/scripts/compare_policies.py
++++ b/scripts/compare_policies.py
+@@ -42,6 +42,8 @@ def timing_pairs(cases):
+         d = parse_id(cid)
+         if d["track"] not in ("core", "new") or d["change_type"] not in CHANNEL:
+             continue
++        if c.get("status"):  # unreached/unrealizable: Base is copied into both arms, so no contrast
++            continue
+         if "pre" in c and "mid" in c and not c.get("infra"):
+             out.append((d["chain"], CHANNEL[d["change_type"]], c["pre"]["event_success"], c["mid"]["event_success"]))
+     return out
