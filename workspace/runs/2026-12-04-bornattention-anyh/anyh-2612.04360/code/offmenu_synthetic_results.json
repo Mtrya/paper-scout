@@ -1,0 +1,29 @@
+{
+ "title": "AnyH \u8bad\u7ec3\u6743\u91cd: synthetic_anyh.pt",
+ "pca_evr_top4": [
+  0.9953992366790771,
+  0.00459812767803669,
+  2.6363309189036954e-06,
+  1.0715309528563921e-08
+ ],
+ "path_curvature_d2_per_step": 0.016605250537395477,
+ "mean_step_length": 0.028145339339971542,
+ "latent_displacement_mean_over_h": 0.4852192997932434,
+ "latent_displacement_h32_over_znorm": 1.253270149230957,
+ "prefix_dist_mean": 0.005168180992846848,
+ "prefix_dist_max": 0.0232393741607666,
+ "action_scale_mean_abs": 0.6635304689407349,
+ "prefix_dist_relative": 0.007788912845400109,
+ "prefix_dist_same_h_max": 0.0016318521229550242,
+ "float_h_step_gaps_2_to_4": [
+  7.327957428060472e-05,
+  6.940832099644467e-05,
+  6.562372436746955e-05,
+  6.204286910360679e-05,
+  5.885357313673012e-05,
+  5.57715175091289e-05,
+  5.323916775523685e-05,
+  5.106351090944372e-05
+ ],
+ "float_h_midpoint_deviation": 2.4952216790552484e-06
+}

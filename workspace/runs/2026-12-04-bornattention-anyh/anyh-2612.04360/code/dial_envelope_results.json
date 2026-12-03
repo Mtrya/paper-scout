@@ -1,0 +1,993 @@
+{
+ "A_constant_L": [
+  {
+   "L": 0,
+   "fixed2": 0.0,
+   "fixed4": 0.0,
+   "fixed8": 0.0,
+   "fixed16": 0.0,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 1,
+   "fixed2": 0.0,
+   "fixed4": 0.0,
+   "fixed8": 0.0,
+   "fixed16": 0.0,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 2,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.0,
+   "fixed8": 0.0,
+   "fixed16": 0.0,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 3,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.6656666666666666,
+   "fixed8": 0.0,
+   "fixed16": 0.0,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 4,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.0,
+   "fixed16": 0.0,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 5,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.39866666666666667,
+   "fixed16": 0.0,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 6,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.6646666666666666,
+   "fixed16": 0.0,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 7,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.8546666666666667,
+   "fixed16": 0.0,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 8,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.0,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 9,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.2206666666666667,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 10,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.3973333333333333,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 11,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.542,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 12,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.6626666666666666,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 13,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.7646666666666667,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 14,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.852,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 15,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.9283333333333333,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 16,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.9946666666666667,
+   "fixed32": 0.0,
+   "dial": 0.0
+  },
+  {
+   "L": 17,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.9946666666666667,
+   "fixed32": 0.11600000000000002,
+   "dial": 0.11600000000000002
+  },
+  {
+   "L": 18,
+   "fixed2": 0.9993333333333332,
+   "fixed4": 0.9986666666666666,
+   "fixed8": 0.9973333333333333,
+   "fixed16": 0.9946666666666667,
+   "fixed32": 0.21933333333333332,
+   "dial": 0.21933333333333332
+  }
+ ],
+ "B_jitter": [
+  {
+   "Lbar": 4,
+   "sigma": 0.0,
+   "dial": 0.0,
+   "fixed_floor": 0.0,
+   "fixed_floor_plus4": 0.0
+  },
+  {
+   "Lbar": 4,
+   "sigma": 0.5,
+   "dial": 0.04,
+   "fixed_floor": 0.044566666666666664,
+   "fixed_floor_plus4": 0.026000000000000002
+  },
+  {
+   "Lbar": 4,
+   "sigma": 1.0,
+   "dial": 0.07758333333333332,
+   "fixed_floor": 0.10178333333333334,
+   "fixed_floor_plus4": 0.05763333333333335
+  },
+  {
+   "Lbar": 4,
+   "sigma": 1.5,
+   "dial": 0.10425,
+   "fixed_floor": 0.1756,
+   "fixed_floor_plus4": 0.08851666666666666
+  },
+  {
+   "Lbar": 4,
+   "sigma": 2.0,
+   "dial": 0.12251666666666665,
+   "fixed_floor": 0.24184999999999995,
+   "fixed_floor_plus4": 0.1229833333333333
+  },
+  {
+   "Lbar": 4,
+   "sigma": 3.0,
+   "dial": 0.15075,
+   "fixed_floor": 0.37495,
+   "fixed_floor_plus4": 0.20875
+  },
+  {
+   "Lbar": 4,
+   "sigma": 4.0,
+   "dial": 0.16881666666666667,
+   "fixed_floor": 0.4686333333333333,
+   "fixed_floor_plus4": 0.2984333333333334
+  },
+  {
+   "Lbar": 4,
+   "sigma": 6.0,
+   "dial": 0.20156666666666667,
+   "fixed_floor": 0.5677666666666668,
+   "fixed_floor_plus4": 0.4323
+  },
+  {
+   "Lbar": 8,
+   "sigma": 0.0,
+   "dial": 0.0,
+   "fixed_floor": 0.0,
+   "fixed_floor_plus4": 0.0
+  },
+  {
+   "Lbar": 8,
+   "sigma": 0.5,
+   "dial": 0.024666666666666663,
+   "fixed_floor": 0.027749999999999997,
+   "fixed_floor_plus4": 0.01965
+  },
+  {
+   "Lbar": 8,
+   "sigma": 1.0,
+   "dial": 0.049216666666666666,
+   "fixed_floor": 0.06296666666666667,
+   "fixed_floor_plus4": 0.04081666666666667
+  },
+  {
+   "Lbar": 8,
+   "sigma": 1.5,
+   "dial": 0.06721666666666667,
+   "fixed_floor": 0.10169999999999998,
+   "fixed_floor_plus4": 0.05946666666666667
+  },
+  {
+   "Lbar": 8,
+   "sigma": 2.0,
+   "dial": 0.08618333333333333,
+   "fixed_floor": 0.1490166666666667,
+   "fixed_floor_plus4": 0.08333333333333334
+  },
+  {
+   "Lbar": 8,
+   "sigma": 3.0,
+   "dial": 0.11198333333333332,
+   "fixed_floor": 0.24146666666666664,
+   "fixed_floor_plus4": 0.13885
+  },
+  {
+   "Lbar": 8,
+   "sigma": 4.0,
+   "dial": 0.13604999999999998,
+   "fixed_floor": 0.32808333333333334,
+   "fixed_floor_plus4": 0.20811666666666667
+  },
+  {
+   "Lbar": 8,
+   "sigma": 6.0,
+   "dial": 0.19683333333333333,
+   "fixed_floor": 0.4497833333333333,
+   "fixed_floor_plus4": 0.3389833333333333
+  }
+ ],
+ "C_lag_bias": [
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 0,
+   "bias": 0,
+   "stall_rate": 0.0001
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 0,
+   "bias": 1,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 0,
+   "bias": 2,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 0,
+   "bias": 4,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 1,
+   "bias": 0,
+   "stall_rate": 0.0001
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 1,
+   "bias": 1,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 1,
+   "bias": 2,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 1,
+   "bias": 4,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 2,
+   "bias": 0,
+   "stall_rate": 6.666666666666667e-05
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 2,
+   "bias": 1,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 2,
+   "bias": 2,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 2,
+   "bias": 4,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 3,
+   "bias": 0,
+   "stall_rate": 0.0001
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 3,
+   "bias": 1,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 3,
+   "bias": 2,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 3,
+   "bias": 4,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 5,
+   "bias": 0,
+   "stall_rate": 0.0002666666666666667
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 5,
+   "bias": 1,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 5,
+   "bias": 2,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_lag_bias",
+   "lag": 5,
+   "bias": 4,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_max4",
+   "lag": 0,
+   "bias": 0,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_max10",
+   "lag": 0,
+   "bias": 0,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "const8",
+   "controller": "dial_max20",
+   "lag": 0,
+   "bias": 0,
+   "stall_rate": 0.0
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 0,
+   "bias": 0,
+   "stall_rate": 0.17446666666666666
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 0,
+   "bias": 1,
+   "stall_rate": 0.15003333333333332
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 0,
+   "bias": 2,
+   "stall_rate": 0.11396666666666669
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 0,
+   "bias": 4,
+   "stall_rate": 0.07453333333333334
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 1,
+   "bias": 0,
+   "stall_rate": 0.3707333333333333
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 1,
+   "bias": 1,
+   "stall_rate": 0.34876666666666667
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 1,
+   "bias": 2,
+   "stall_rate": 0.31266666666666665
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 1,
+   "bias": 4,
+   "stall_rate": 0.20803333333333335
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 2,
+   "bias": 0,
+   "stall_rate": 0.37146666666666667
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 2,
+   "bias": 1,
+   "stall_rate": 0.34453333333333336
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 2,
+   "bias": 2,
+   "stall_rate": 0.31266666666666665
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 2,
+   "bias": 4,
+   "stall_rate": 0.20613333333333334
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 3,
+   "bias": 0,
+   "stall_rate": 0.3710666666666666
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 3,
+   "bias": 1,
+   "stall_rate": 0.3477
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 3,
+   "bias": 2,
+   "stall_rate": 0.3119333333333333
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 3,
+   "bias": 4,
+   "stall_rate": 0.21000000000000002
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 5,
+   "bias": 0,
+   "stall_rate": 0.37156666666666666
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 5,
+   "bias": 1,
+   "stall_rate": 0.3459
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 5,
+   "bias": 2,
+   "stall_rate": 0.3121333333333333
+  },
+  {
+   "profile": "square",
+   "controller": "dial_lag_bias",
+   "lag": 5,
+   "bias": 4,
+   "stall_rate": 0.2104
+  },
+  {
+   "profile": "square",
+   "controller": "dial_max4",
+   "lag": 0,
+   "bias": 0,
+   "stall_rate": 0.19733333333333333
+  },
+  {
+   "profile": "square",
+   "controller": "dial_max10",
+   "lag": 0,
+   "bias": 0,
+   "stall_rate": 0.04933333333333333
+  },
+  {
+   "profile": "square",
+   "controller": "dial_max20",
+   "lag": 0,
+   "bias": 0,
+   "stall_rate": 0.04933333333333333
+  }
+ ],
+ "D_tracking": [
+  {
+   "L": 0,
+   "controller": "fixed2",
+   "rmse": 0.013238310529073444,
+   "stall_rate": 0.0,
+   "mean_h": 2.0,
+   "fresh_frac": 1.0,
+   "mean_age": 0.5
+  },
+  {
+   "L": 0,
+   "controller": "fixed4",
+   "rmse": 0.01855065530426573,
+   "stall_rate": 0.0,
+   "mean_h": 4.0,
+   "fresh_frac": 1.0,
+   "mean_age": 1.5
+  },
+  {
+   "L": 0,
+   "controller": "fixed8",
+   "rmse": 0.02694393348735573,
+   "stall_rate": 0.0,
+   "mean_h": 8.0,
+   "fresh_frac": 0.5008,
+   "mean_age": 3.4968
+  },
+  {
+   "L": 0,
+   "controller": "fixed16",
+   "rmse": 0.04718872277947748,
+   "stall_rate": 0.0,
+   "mean_h": 16.0,
+   "fresh_frac": 0.2512,
+   "mean_age": 7.4904
+  },
+  {
+   "L": 0,
+   "controller": "fixed32",
+   "rmse": 0.12365192662827466,
+   "stall_rate": 0.0,
+   "mean_h": 32.0,
+   "fresh_frac": 0.1264,
+   "mean_age": 15.4776
+  },
+  {
+   "L": 0,
+   "controller": "dial",
+   "rmse": 0.013238310529073444,
+   "stall_rate": 0.0,
+   "mean_h": 2.0,
+   "fresh_frac": 1.0,
+   "mean_age": 0.5
+  },
+  {
+   "L": 2,
+   "controller": "fixed2",
+   "rmse": 3.2569618927298647,
+   "stall_rate": 0.9992,
+   "mean_h": 2.0,
+   "fresh_frac": 1.0,
+   "mean_age": 0.5
+  },
+  {
+   "L": 2,
+   "controller": "fixed4",
+   "rmse": 0.02245525072726321,
+   "stall_rate": 0.0,
+   "mean_h": 4.0,
+   "fresh_frac": 1.0,
+   "mean_age": 2.4984
+  },
+  {
+   "L": 2,
+   "controller": "fixed8",
+   "rmse": 0.031370904598074054,
+   "stall_rate": 0.0,
+   "mean_h": 8.0,
+   "fresh_frac": 0.3344,
+   "mean_age": 4.4952
+  },
+  {
+   "L": 2,
+   "controller": "fixed16",
+   "rmse": 0.04683448874869065,
+   "stall_rate": 0.0,
+   "mean_h": 16.0,
+   "fresh_frac": 0.144,
+   "mean_age": 8.484
+  },
+  {
+   "L": 2,
+   "controller": "fixed32",
+   "rmse": 0.11462796472433182,
+   "stall_rate": 0.0,
+   "mean_h": 32.0,
+   "fresh_frac": 0.068,
+   "mean_age": 16.452
+  },
+  {
+   "L": 2,
+   "controller": "dial",
+   "rmse": 0.027120661524805433,
+   "stall_rate": 0.0,
+   "mean_h": 6.0,
+   "fresh_frac": 0.5008,
+   "mean_age": 3.4968
+  },
+  {
+   "L": 4,
+   "controller": "fixed2",
+   "rmse": 3.2569618927298647,
+   "stall_rate": 0.9992,
+   "mean_h": 2.0,
+   "fresh_frac": 1.0,
+   "mean_age": 0.5
+  },
+  {
+   "L": 4,
+   "controller": "fixed4",
+   "rmse": 3.2569624815956697,
+   "stall_rate": 0.9984,
+   "mean_h": 4.0,
+   "fresh_frac": 1.0,
+   "mean_age": 1.5
+  },
+  {
+   "L": 4,
+   "controller": "fixed8",
+   "rmse": 0.03734138780175841,
+   "stall_rate": 0.0,
+   "mean_h": 8.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 5.4936
+  },
+  {
+   "L": 4,
+   "controller": "fixed16",
+   "rmse": 0.06665816265329744,
+   "stall_rate": 0.0,
+   "mean_h": 16.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 9.4872
+  },
+  {
+   "L": 4,
+   "controller": "fixed32",
+   "rmse": 0.13589675673108922,
+   "stall_rate": 0.0,
+   "mean_h": 32.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 17.4552
+  },
+  {
+   "L": 4,
+   "controller": "dial",
+   "rmse": 0.04492294228551941,
+   "stall_rate": 0.0,
+   "mean_h": 10.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 6.492
+  },
+  {
+   "L": 6,
+   "controller": "fixed2",
+   "rmse": 3.2569618927298647,
+   "stall_rate": 0.9992,
+   "mean_h": 2.0,
+   "fresh_frac": 1.0,
+   "mean_age": 0.5
+  },
+  {
+   "L": 6,
+   "controller": "fixed4",
+   "rmse": 3.2569624815956697,
+   "stall_rate": 0.9984,
+   "mean_h": 4.0,
+   "fresh_frac": 1.0,
+   "mean_age": 1.5
+  },
+  {
+   "L": 6,
+   "controller": "fixed8",
+   "rmse": 0.5606576539738812,
+   "stall_rate": 0.664,
+   "mean_h": 8.0,
+   "fresh_frac": 0.004761904761904762,
+   "mean_age": 6.4714285714285715
+  },
+  {
+   "L": 6,
+   "controller": "fixed16",
+   "rmse": 0.08594798295127853,
+   "stall_rate": 0.0,
+   "mean_h": 16.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 10.476
+  },
+  {
+   "L": 6,
+   "controller": "fixed32",
+   "rmse": 0.17480616987750894,
+   "stall_rate": 0.0,
+   "mean_h": 32.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 18.452
+  },
+  {
+   "L": 6,
+   "controller": "dial",
+   "rmse": 0.07280971615497481,
+   "stall_rate": 0.0,
+   "mean_h": 14.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 9.4808
+  },
+  {
+   "L": 8,
+   "controller": "fixed2",
+   "rmse": 3.2569618927298647,
+   "stall_rate": 0.9992,
+   "mean_h": 2.0,
+   "fresh_frac": 1.0,
+   "mean_age": 0.5
+  },
+  {
+   "L": 8,
+   "controller": "fixed4",
+   "rmse": 3.2569624815956697,
+   "stall_rate": 0.9984,
+   "mean_h": 4.0,
+   "fresh_frac": 1.0,
+   "mean_age": 1.5
+  },
+  {
+   "L": 8,
+   "controller": "fixed8",
+   "rmse": 3.2541835373705132,
+   "stall_rate": 0.9968,
+   "mean_h": 8.0,
+   "fresh_frac": 0.5,
+   "mean_age": 3.5
+  },
+  {
+   "L": 8,
+   "controller": "fixed16",
+   "rmse": 0.09539365064419922,
+   "stall_rate": 0.0,
+   "mean_h": 16.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 11.4712
+  },
+  {
+   "L": 8,
+   "controller": "fixed32",
+   "rmse": 0.2184984901862136,
+   "stall_rate": 0.0,
+   "mean_h": 32.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 19.4328
+  },
+  {
+   "L": 8,
+   "controller": "dial",
+   "rmse": 0.11475734549522269,
+   "stall_rate": 0.0,
+   "mean_h": 18.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 12.468
+  },
+  {
+   "L": 12,
+   "controller": "fixed2",
+   "rmse": 3.2569618927298647,
+   "stall_rate": 0.9992,
+   "mean_h": 2.0,
+   "fresh_frac": 1.0,
+   "mean_age": 0.5
+  },
+  {
+   "L": 12,
+   "controller": "fixed4",
+   "rmse": 3.2569624815956697,
+   "stall_rate": 0.9984,
+   "mean_h": 4.0,
+   "fresh_frac": 1.0,
+   "mean_age": 1.5
+  },
+  {
+   "L": 12,
+   "controller": "fixed8",
+   "rmse": 3.2541835373705132,
+   "stall_rate": 0.9968,
+   "mean_h": 8.0,
+   "fresh_frac": 0.5,
+   "mean_age": 3.5
+  },
+  {
+   "L": 12,
+   "controller": "fixed16",
+   "rmse": 0.9976054496644234,
+   "stall_rate": 0.6624,
+   "mean_h": 16.0,
+   "fresh_frac": 0.004739336492890996,
+   "mean_age": 13.386255924170616
+  },
+  {
+   "L": 12,
+   "controller": "fixed32",
+   "rmse": 0.30059211746355236,
+   "stall_rate": 0.0,
+   "mean_h": 32.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 21.404
+  },
+  {
+   "L": 12,
+   "controller": "dial",
+   "rmse": 0.2395867506870817,
+   "stall_rate": 0.0,
+   "mean_h": 26.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 18.4296
+  },
+  {
+   "L": 16,
+   "controller": "fixed2",
+   "rmse": 3.2569618927298647,
+   "stall_rate": 0.9992,
+   "mean_h": 2.0,
+   "fresh_frac": 1.0,
+   "mean_age": 0.5
+  },
+  {
+   "L": 16,
+   "controller": "fixed4",
+   "rmse": 3.2569624815956697,
+   "stall_rate": 0.9984,
+   "mean_h": 4.0,
+   "fresh_frac": 1.0,
+   "mean_age": 1.5
+  },
+  {
+   "L": 16,
+   "controller": "fixed8",
+   "rmse": 3.2541835373705132,
+   "stall_rate": 0.9968,
+   "mean_h": 8.0,
+   "fresh_frac": 0.5,
+   "mean_age": 3.5
+  },
+  {
+   "L": 16,
+   "controller": "fixed16",
+   "rmse": 3.2437518745237526,
+   "stall_rate": 0.9936,
+   "mean_h": 16.0,
+   "fresh_frac": 0.25,
+   "mean_age": 7.5
+  },
+  {
+   "L": 16,
+   "controller": "fixed32",
+   "rmse": 0.36552467265993427,
+   "stall_rate": 0.0,
+   "mean_h": 32.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 23.388
+  },
+  {
+   "L": 16,
+   "controller": "dial",
+   "rmse": 0.36552467265993427,
+   "stall_rate": 0.0,
+   "mean_h": 32.0,
+   "fresh_frac": 0.0016,
+   "mean_age": 23.388
+  }
+ ]
+}
