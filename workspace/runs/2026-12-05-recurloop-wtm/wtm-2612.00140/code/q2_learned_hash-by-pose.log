@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "code/wtm/probe2d_learned.py", line 396, in <module>
+    evs = evaluate(model, arm, seed)
+  File "code/wtm/probe2d_learned.py", line 356, in evaluate
+    tour(0)
+    ~~~~^^^
+  File "code/wtm/probe2d_learned.py", line 310, in tour
+    Rw = np.zeros_like(R.numpy())
+                       ~~~~~~~^^
+RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead.
+code/wtm/probe2d_learned.py:321: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  A, C, _ = model.write(A, C, R, Rw, QA, torch.tensor(E), torch.tensor(v), arm)
+hash-by-pose  seed0 (2s) trainloss=None A=0.574 B_ext=0.000 A_ret=0.561 B_after=0.611 purity=0.336 spread=3.86
+hash-by-pose  seed1 (1s) trainloss=None A=0.575 B_ext=0.000 A_ret=0.574 B_after=0.576 purity=0.323 spread=3.86
+saved q2_learned_results.json

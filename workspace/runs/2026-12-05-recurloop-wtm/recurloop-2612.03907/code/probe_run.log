@@ -1,0 +1,18 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+model loaded; sha ok: be7baf670edd
+text tokens: 604782 -> 10 batches of 4x1024
+sciq rows: 150 arms: ['default', 'alpha0', 'pass1']
+default   passes=2  CE=3.1243  QA-BPB~0.8703  gate=0.349  ratio=0.299  559s
+alpha0    passes=2  CE=4.8024  QA-BPB~1.2423  gate=0.000  ratio=0.000  208s
+Traceback (most recent call last):
+  File "code/recurloop/probe_feedback.py", line 157, in <module>
+    set_arm(model, kind, stats)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "code/recurloop/probe_feedback.py", line 85, in set_arm
+    fn = make_inject(kind, stats)
+  File "code/recurloop/probe_feedback.py", line 80, in make_inject
+    return {"default": orig, "alpha0": alpha0, "alpha01": alpha01,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            "constgate": constgate, "scramble": scramble}[kind]
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'pass1'
