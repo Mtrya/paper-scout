@@ -1,0 +1,54 @@
+[colab] Creating session 'run-e90b96'...
+[colab] Session READY (run-e90b96). Executing colab_q2b.py...
+gpu: Tesla T4
+== setup ==
+torch 2.14.1+cu130 | gpu: Tesla T4
+== 113M load ==
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:104: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+You are not authenticated with the Hugging Face Hub in this notebook.
+If the error persists, please let us know by opening an issue on GitHub (https://github.com/huggingface/huggingface_hub/issues/new).
+  warnings.warn(
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+config.json:   0%|          | 0.00/499 [00:00<?, ?B/s]
+tokenizer.json: 0.00B [00:00, ?B/s]
+provenance.json:   0%|          | 0.00/476 [00:00<?, ?B/s]
+model.safetensors:   0%|          | 0.00/454M [00:00<?, ?B/s]
+`torch_dtype` is deprecated! Use `dtype` instead!
+== GSM8K diagnostic (raw completions) ==
+README.md: 0.00B [00:00, ?B/s]
+main/train-00000-of-00001.parquet:   0%|          | 0.00/2.31M [00:00<?, ?B/s]
+main/test-00000-of-00001.parquet:   0%|          | 0.00/419k [00:00<?, ?B/s]
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]
+=== diag arm=StdFB problem=0 gold=18
+ Janet eats 3 eggs per day, so 3 x 4 = <<3*4=12>>12 eggs per day. She bakes 4 muffins per day, so 4 x 2 = <<4*2=8>>8 dollars per day. Total daily income = 12 + 8 = <<12+8=20>>20 dollars. #### 20
+---
+=== diag arm=StdFB problem=1 gold=3
+ 2 bolts of blue fiber and 2/2 = 1 bolts of white fiber. Total = 2 + 1 = <<2+1=3>>3 bolts. #### 3
+---
+=== diag arm=FP(2) problem=0 gold=18
+ Janet eats 3 eggs every morning, so she eats 3 x 4 = <<3*4=12>>12 eggs in a day. She bakes muffins for her friends every day, so she bakes 4 x 4 = <<4*4=16>>16 muffins in a day. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. So she sells 16 - 12 = <<16-12=4>>4 fresh duck eggs. So she sells 4 x 2 = <<4*2=8>>8 dollars per day at the farmers' market. #### 8
+---
+=== diag arm=FP(2) problem=1 gold=3
+ It takes 2/2 = <<2/2=1>>1 bolts of blue fiber and 1/2 = <<1/2=0.5>>0.5 bolts of white fiber. So it takes 1 + 0.5 = <<1+0.5=1.5>>1.5 bolts in total. #### 1.5
+---
+== GSM8K 75 x [StdFB, FP(2)] ==
+gsm8k: 75 problems (0 skipped as over-context)
+gsm8k StdFB 25/75 acc=0.120
+gsm8k StdFB 50/75 acc=0.080
+gsm8k StdFB 75/75 acc=0.053
+gsm8k StdFB FINAL 4/75 = 0.0533
+gsm8k FP(2) 25/75 acc=0.080
+gsm8k FP(2) 50/75 acc=0.100
+gsm8k FP(2) 75/75 acc=0.107
+gsm8k FP(2) FINAL 8/75 = 0.1067
+== 1.3B load ==
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+model.safetensors:   0%|          | 0.00/5.17G [00:00<?, ?B/s]
+tokenizer.json: 0.00B [00:00, ?B/s]
+config.json:   0%|          | 0.00/499 [00:00<?, ?B/s]
+provenance.json:   0%|          | 0.00/478 [00:00<?, ?B/s]
+== 1.3B latency ==
+1.3B Standard {'ttft_ms': 2236.7, 'decode_tps': 5.21}
+1.3B StdFB {'ttft_ms': 2234.9, 'decode_tps': 5.31}

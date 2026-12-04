@@ -1,0 +1,37 @@
+[colab] Creating session 'run-076c79'...
+[colab] Session READY (run-076c79). Executing colab_q3diag.py...
+rows: 5012
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:104: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+You are not authenticated with the Hugging Face Hub in this notebook.
+If the error persists, please let us know by opening an issue on GitHub (https://github.com/huggingface/huggingface_hub/issues/new).
+  warnings.warn(
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+provenance.json:   0%|          | 0.00/478 [00:00<?, ?B/s]
+config.json:   0%|          | 0.00/499 [00:00<?, ?B/s]
+tokenizer.json: 0.00B [00:00, ?B/s]
+model.safetensors:   0%|          | 0.00/5.17G [00:00<?, ?B/s]
+`torch_dtype` is deprecated! Use `dtype` instead!
+=== problem 0 numops=1 gold='the boat and the shoe'
+PROMPT TAIL: ...'ne into Box 5. Move the television from Box 0 to Box 6. Put the drink into Box 2. Move the chemical and the stone from Box 5 to Box 2.\nStatement: Box 0 contains'
+RAW COMPLETION: ' the boat and the shoe, Box 1 contains the camera and the car and the plane, Box 2 contains the cake, the dish, the stone, and the chemical, Box 3 contains the fan, Box 4 contains the cross and the file and the note, Box'
+---
+=== problem 1 numops=0 gold='the camera and the car and the plane'
+PROMPT TAIL: ...'ne into Box 5. Move the television from Box 0 to Box 6. Put the drink into Box 2. Move the chemical and the stone from Box 5 to Box 2.\nStatement: Box 1 contains'
+RAW COMPLETION: ' the camera and the car and the plane, Box 0 contains the boat and the shoe and the television, Box 2 contains the cake, the dish and the stone and the chemical, Box 3 contains the fan, Box 4 contains the cross and the f'
+---
+=== problem 2 numops=3 gold='the chemical and the drink and the stone'
+PROMPT TAIL: ...'ne into Box 5. Move the television from Box 0 to Box 6. Put the drink into Box 2. Move the chemical and the stone from Box 5 to Box 2.\nStatement: Box 2 contains'
+RAW COMPLETION: ' the cake, the dish, the stone, the chemical, the drink, Box 3 contains the fan, Box 4 contains the cross and the file and the note, Box 5 contains nothing, Box 6 contains the cake, the television, the stone, the chemica'
+---
+=== problem 3 numops=0 gold='the fan'
+PROMPT TAIL: ...'ne into Box 5. Move the television from Box 0 to Box 6. Put the drink into Box 2. Move the chemical and the stone from Box 5 to Box 2.\nStatement: Box 3 contains'
+RAW COMPLETION: ' the fan, Box 0 contains the boat and the shoe, Box 1 contains the camera and the car and the plane, Box 2 contains the cake, the dish and the stone and the chemical, Box 4 contains the cross and the file and the note, B'
+---
+=== problem 4 numops=0 gold='the cross and the file and the note'
+PROMPT TAIL: ...'ne into Box 5. Move the television from Box 0 to Box 6. Put the drink into Box 2. Move the chemical and the stone from Box 5 to Box 2.\nStatement: Box 4 contains'
+RAW COMPLETION: ' the cross and the file and the note, Box 0 contains the boat and the shoe and the television, Box 1 contains the camera and the car and the plane, Box 2 contains the cake, the dish and the stone and the chemical, Box 3 '
+---
+diag done
+[colab] Stopping session 'run-076c79'...
+[colab] Session terminated.

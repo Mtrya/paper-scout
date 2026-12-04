@@ -1,0 +1,8 @@
+code/wtm/probe2d_learned.py:280: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  losses.append(float(loss))
+code/wtm/probe2d_learned.py:321: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  A, C, _ = model.write(A, C, R, Rw, QA, torch.tensor(E), torch.tensor(v), arm)
+slot-shuffle  seed0 (211s) trainloss=2.5844263624678687 A=0.346 B_ext=0.113 A_ret=0.113 B_after=0.368 purity=0.006 spread=8.26
+slot-shuffle  seed1 (406s) trainloss=2.4181330686257683 A=0.367 B_ext=0.154 A_ret=0.170 B_after=0.350 purity=0.006 spread=8.22
+saved q2_learned_results.json

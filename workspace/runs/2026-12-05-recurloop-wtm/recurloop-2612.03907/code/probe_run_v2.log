@@ -1,0 +1,11 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+model loaded; sha ok: be7baf670edd
+text tokens: 604782 -> 10 batches of 4x1024
+sciq rows: 150 arms: ['default', 'alpha0', 'pass1', 'alpha01']
+default   passes=2  CE=2.9829  QA-BPB~0.8430  gate=0.376  ratio=0.300  201s
+alpha0    passes=2  CE=4.8024  QA-BPB~1.2423  gate=0.000  ratio=0.000  197s
+pass1     passes=1  CE=4.8024  QA-BPB~1.2423  gate=-  ratio=-  99s
+constgate passes=2  CE=3.4467  QA-BPB~-  gate=0.500  ratio=0.300  195s
+scramble  passes=2  CE=4.2860  QA-BPB~-  gate=0.376  ratio=0.300  197s
+alpha01   passes=2  CE=3.0949  QA-BPB~0.8658  gate=0.376  ratio=0.100  196s
+saved code/recurloop/probe_results_v2.json

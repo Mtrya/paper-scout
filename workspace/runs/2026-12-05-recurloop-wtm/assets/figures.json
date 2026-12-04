@@ -1,0 +1,30 @@
+{
+ "recurloop:architecture": {
+  "file": "assets/recurloop-fig2-architecture.png",
+  "caption": "Recurloop 双轴循环架构（引自论文 Fig. 2）。(a) 为纯竖直循环基线；(b) 为 Recurloop 总体方案，其中 Token loop 是跨越 token 的唯一隐式通路；(c) 展开 backbone 内部信息流：原生 token 嵌入在 Prelude 底部成形为 Stream 1，上一位置终态注入形成 Stream 2，两流在循环 Core 内部经由超连接在注意力和前馈层外逐层混流，最终在 (c) 顶部的 Coda 输出端完成当前预测并派生出下一位置的反馈状态。"
+ },
+ "recurloop:training-decoding": {
+  "file": "assets/recurloop-fig6-training-decoding.png",
+  "caption": "序列多趟训练与 Parallel KV 全前缀解码机制（引自论文 Fig. 6）。(a) 左上展示训练期右移对角线反馈，第 1 趟不设损失专门构建状态；(b) 右上为单趟滚动解码；(c) 下半展示全前缀解码与并行 KV 机制：对角线箭头携带上一位置 pass k−1 的状态，各 pass 独立持有专属的 KV bank，从而使单一 token 内部的 K 趟前向能并成单步微批次并发推进，摊薄受限于显存带宽时的权重读取时延。"
+ },
+ "recurloop:counterfactual": {
+  "file": "assets/recurloop-probe-inference-counterfactual.png",
+  "caption": "官方 113M 检查点推理期横向反馈反事实（本轮探针，wikitext-2 test+validation，配对 10 批）。切断反馈（α=0）与单趟解码（pass1）交叉熵同升 1.82 nat 且逐批一致（最大差 8×10⁻⁶）；打乱携带内容 +1.30 nat、去门控 +0.46 nat、注入强度减至三分之一（α=0.1）仅 +0.11 nat。反馈存在与携带内容是运行时主要承重，门控方向次之，剂量最钝。"
+ },
+ "wtm:architecture": {
+  "file": "assets/wtm-img-07.png",
+  "caption": "World Turing Machine 的 Reader/Writer 读写架构（引自论文 Fig. 2）。相机观测提供位姿与图像后，Reader 先执行写前预测并输出末层注意力分布；Writer 复用该分布的转置与行和，分别将视觉预测残差写入内容矩阵、将几何证据写入地址矩阵——读得多的槽写得多。"
+ },
+ "wtm:route-bridge": {
+  "file": "assets/wtm-route-bridge.png",
+  "caption": "读写共享路由与 delta-rule 更新的代数对应（本轮自绘）。Reader 末层注意力矩阵先经转置、再按槽位读质量（行和）归一化每一行后形成路由算子，其每一行是对应槽位的归一化读出分布；该分布与目标特征和写前预测之差相乘，形式上严格同构于带读质量自适应步长的 delta-rule 回归更新。"
+ },
+ "wtm:emergent": {
+  "file": "assets/wtm-img-11.png",
+  "caption": "测试期记忆槽位在三维点云上的空间响应分布（引自论文 Fig. 5）。无显式空间坐标监督时，不同槽位对局部墙面、房间角落与物体表现出专化覆盖；论文测得注意力与三维位置的秩相关系数 0.307、跨视角对应 AUROC 0.947。本轮微型合成探针未能分离各写路由臂，提示该组织的承重可能需要真实模型的软路由机制与大槽数容量——推断而非证明。"
+ },
+ "wtm:probe-arms": {
+  "file": "assets/wtm-probe-arms.png",
+  "caption": "微型端到端 WTM 在隔离合成世界中的写路由对照（本轮探针，37K 参数、12K 训练步、6 训练世界 2 留出世界、2 种子）。五个可学习写路由臂在留出世界整体预测（A_all）上无法分离（无显著性检验）；非参数几何哈希在分布内预测与保持上全面高于全部可学习臂、外推精确为零（完美查表、零泛化的极点）；无质量自适应步长臂的保持得分反超原版，与论文真实尺度消融方向相反。"
+ }
+}

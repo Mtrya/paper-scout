@@ -1,0 +1,26 @@
+[colab] Creating session 'run-f5bbbe'...
+[colab] Session READY (run-f5bbbe). Executing colab_q3b.py...
+gpu: Tesla T4
+== setup ==
+== boxes data ==
+boxes rows: 5012
+boxes subsample: 501 | by numops: {0: 130, 1: 141, 2: 108, 3: 65, 4: 29, 5: 14, 6: 11, 7: 3}
+cruxeval subsample: 200
+== 1.3B load ==
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:104: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+You are not authenticated with the Hugging Face Hub in this notebook.
+If the error persists, please let us know by opening an issue on GitHub (https://github.com/huggingface/huggingface_hub/issues/new).
+  warnings.warn(
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+config.json:   0%|          | 0.00/499 [00:00<?, ?B/s]
+model.safetensors:   0%|          | 0.00/5.17G [00:00<?, ?B/s]
+tokenizer.json: 0.00B [00:00, ?B/s]
+provenance.json:   0%|          | 0.00/478 [00:00<?, ?B/s]
+`torch_dtype` is deprecated! Use `dtype` instead!
+== boxes Standard ==
+boxes Standard 10/501 acc=0.000 (339s)
+boxes Standard 20/501 acc=0.000 (537s)
+boxes Standard: time budget hit at 25/501
+boxes summary Standard {'n': 25, 'acc': 0.0, 'per_numops': {0: 0.0}, 'acc_ge1': None, 'mean_gen_tokens': 80.6}
+== crux Standard ==
