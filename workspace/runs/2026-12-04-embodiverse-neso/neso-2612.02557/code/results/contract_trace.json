@@ -1,0 +1,215 @@
+{
+  "action_response_carries_task_success": {
+    "value": true,
+    "evidence": {
+      "file": "neso/environments/mcp/control.py",
+      "line": 582,
+      "text": "return {\"task_success\": task_success, \"observation\": observation,"
+    }
+  },
+  "task_success_schema_text": {
+    "value": "Whether the task's success conditions are satisfied at the end of this operation (final native step). False means the task success conditions are not satisfied, not that execution failed.",
+    "evidence": {
+      "file": "neso/environments/mcp/schemas.py",
+      "line": 54,
+      "text": "TASK_SUCCESS_DESCRIPTION = ("
+    }
+  },
+  "get_observation_returns_verdict": {
+    "value": false,
+    "evidence": []
+  },
+  "after_success_actions_error": {
+    "value": true,
+    "evidence": {
+      "file": "neso/environments/mcp/schemas.py",
+      "line": 65,
+      "text": "ACTION_ERROR_DESCRIPTION = ("
+    }
+  },
+  "move_defaults": {
+    "value": {
+      "max_linear_velocity_m_s": 0.1,
+      "max_linear_acceleration_m_s2": 0.2,
+      "max_angular_velocity_rad_s": 0.5,
+      "max_angular_acceleration_rad_s2": 1.0
+    },
+    "evidence": {
+      "file": "neso/environments/mcp/schemas.py",
+      "line": 74,
+      "text": "MOVE_DEFAULTS = {"
+    }
+  },
+  "final_hold_steps": {
+    "value": 5,
+    "evidence": {
+      "file": "neso/environments/mcp/schemas.py",
+      "line": 80,
+      "text": "FINAL_HOLD_STEPS = 5"
+    }
+  },
+  "quintic_scaling": {
+    "value": "duration = max(period, 1.875 d/v, sqrt(10/sqrt(3) d/a))",
+    "evidence": {
+      "file": "neso/environments/mcp/control.py",
+      "line": 72,
+      "text": "self.duration = max(self.duration, 1.875 * distance / velocity,"
+    }
+  },
+  "libero_control_hz": {
+    "value": 20,
+    "evidence": {
+      "file": "neso/environments/backends/libero.py",
+      "line": 141,
+      "text": "\"command_frequency_hz\": 20,"
+    }
+  },
+  "robodojo_fps": {
+    "value": 25,
+    "evidence": {
+      "file": "neso/environments/backends/robodojo.py",
+      "line": 278,
+      "text": "fps = 25"
+    }
+  },
+  "robodojo_waypoint_limits": {
+    "value": {
+      "max_steps": 24,
+      "max_step_m": 0.01,
+      "position_tolerance_m": 0.005
+    },
+    "evidence": {
+      "file": "neso/environments/mcp/schemas.py",
+      "line": 81,
+      "text": "WAYPOINT_LIMITS = {"
+    }
+  },
+  "native_success_agreement": {
+    "value": true,
+    "evidence": {
+      "file": "neso/environments/tasks/libero/spatial.py",
+      "line": 266,
+      "text": "raise ValueError(\"Placement predicates disagree with native LIBERO success\")"
+    }
+  },
+  "topple_categories": {
+    "value": [
+      "wine_bottle",
+      "white_yellow_mug",
+      "porcelain_mug",
+      "moka_pot"
+    ],
+    "evidence": {
+      "file": "neso/environments/tasks/libero/rules/placement.py",
+      "line": 16,
+      "text": "TABLETOP_TOPPLE_CATEGORIES = frozenset({\"wine_bottle\", \"white_yellow_mug\", \"porcelain_mug\", \"moka_pot\"})"
+    }
+  },
+  "topple_rule_covers_spatial_bowl": {
+    "value": false,
+    "evidence": {
+      "file": "neso/environments/tasks/libero/common.py",
+      "line": 501,
+      "text": "def toppled_object(self, graph, metrics=None):"
+    }
+  },
+  "topple_forces_failure": {
+    "value": true,
+    "evidence": {
+      "file": "neso/environments/backends/libero.py",
+      "line": 509,
+      "text": "result.update(task_failure=self._task_failure, task_success=False)"
+    }
+  },
+  "robodojo_eval_action_cap": {
+    "value": 240,
+    "evidence": {
+      "file": "neso/environments/outcome.py",
+      "line": 15,
+      "text": "ROBODOJO_EVAL_MAX_ACTIONS = 240"
+    }
+  },
+  "libero_eval_action_cap": {
+    "value": null,
+    "evidence": {
+      "file": "neso/environments/outcome.py",
+      "line": 82,
+      "text": "if (episode_config.get(\"environment\") == \"robodojo\" and"
+    }
+  },
+  "shell_tool_disabled_only_for_robodojo": {
+    "value": true,
+    "evidence": {
+      "file": "neso/agent/harness/codex.py",
+      "line": 196,
+      "text": "launch.extend([\"--disable\", \"shell_tool\"])"
+    }
+  },
+  "spatial_task_count": {
+    "value": 10,
+    "evidence": {
+      "file": "neso/environments/tasks/libero/spatial.py",
+      "first": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "last": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    }
+  },
+  "spatial_tasks_share_object_and_goal": {
+    "value": true,
+    "evidence": {
+      "tasks": [
+        "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+        "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+      ]
+    }
+  },
+  "spatial_distinct_locations": {
+    "value": [
+      "between_the_plate_and_the_ramekin",
+      "from_table_center",
+      "in_the_top_drawer_of_the_wooden_cabinet",
+      "next_to_the_cookie_box",
+      "next_to_the_plate",
+      "next_to_the_ramekin",
+      "on_the_cookie_box",
+      "on_the_ramekin",
+      "on_the_stove",
+      "on_the_wooden_cabinet"
+    ],
+    "evidence": {}
+  },
+  "success_definition": {
+    "value": "Final simulator task_success; CLI errors remain in the denominator (paper's Table 1 does not print N)",
+    "evidence": {
+      "file": "neso/rollout/evaluate.py",
+      "line": 166,
+      "text": "\"success_definition\": \"Final simulator task_success; CLI errors remain in the denominator\","
+    }
+  },
+  "slime_submodule_populated": {
+    "value": false,
+    "evidence": {
+      "path": "workspace/code/Neso/third_party/slime",
+      "entries": []
+    }
+  },
+  "training_loop_files": {
+    "value": [],
+    "evidence": {
+      "searched": 79
+    }
+  },
+  "files_named_train": {
+    "value": [],
+    "evidence": {
+      "note": "no RL trainer, rollout batcher or curriculum sampler ships with the repo"
+    }
+  }
+}

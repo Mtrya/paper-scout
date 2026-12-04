@@ -1,0 +1,3350 @@
+{
+ "sources": {
+  "catalog.js": {
+   "sha256": "81ca5b700f2a858ad0dab9cd7faef90d0ffa155c47e62273256a50728e0ba596",
+   "path": "workspace/code/embodiverse-probe/cache/catalog.js"
+  },
+  "manifest.json": {
+   "sha256": "d8723e5491d01beec2fd0bd8b318862c16358968b95f99c83d668034b5cf0e4c",
+   "path": "workspace/code/embodiverse-probe/cache/manifest.json"
+  },
+  "leaderboard-100.js": {
+   "sha256": "c912dbd4b0b1dace4758a8b82cb8b27c50978172d133468fa694d123ba057c2b",
+   "path": "workspace/code/embodiverse-probe/cache/leaderboard-100.js"
+  },
+  "leaderboard-500.js": {
+   "sha256": "5d4aecd7617d1e79b385bb6997bad90336566af9d43e18873ac60764b8a199d3",
+   "path": "workspace/code/embodiverse-probe/cache/leaderboard-500.js"
+  },
+  "leaderboard-disruptions.js": {
+   "sha256": "076a2a2db297cbb60c4a16853fbee47c4acb4c7de59848abe8b2d9b9e98975cd",
+   "path": "workspace/code/embodiverse-probe/cache/leaderboard-disruptions.js"
+  }
+ },
+ "catalog_as_of": "2026-11-18",
+ "evaluations_as_of": "2026-11-02T15:48:22.930817+00:00",
+ "A_funnel": {
+  "claimed_tasks_paper": 1000,
+  "claimed_bodies_paper": 143,
+  "catalog_tasks": 500,
+  "catalog_bodies_with_tasks": 138,
+  "catalog_subcategories": 29,
+  "docs_listed_releases": 100,
+  "manifest_live_releases": 98,
+  "withdrawn": {
+   "E003-T302": {
+    "reason": "Temporarily withdrawn pending local physics tuning",
+    "withdrawn_at": "2026-12-03",
+    "previous_version": "1.0.0"
+   },
+   "E092-T302": {
+    "reason": "Temporarily withdrawn pending local tuning",
+    "withdrawn_at": "2026-12-04",
+    "previous_version": "1.0.0"
+   }
+  },
+  "catalog_bodies_without_any_task": 5,
+  "released_bodies": 98,
+  "bodies_without_runnable_shard": 45,
+  "release_overlaps_catalog": true,
+  "tasks_per_body": {
+   "1": 3,
+   "2": 38,
+   "3": 24,
+   "4": 18,
+   "5": 53,
+   "6": 2
+  },
+  "unreleased_bodies_by_subcategory": {
+   "Planetary Surface Systems": 1,
+   "Unconventional Locomotion": 3,
+   "Unconventional Manipulation": 1
+  },
+  "catalog_domain_split": {
+   "Services": 130,
+   "Engineering": 234,
+   "Transport": 87,
+   "Agriculture": 28,
+   "Science": 21
+  },
+  "live_domain_split": {
+   "Transport": 28,
+   "Services": 24,
+   "Agriculture": 6,
+   "Engineering": 39,
+   "Science": 1
+  },
+  "docs_domain_split": {
+   "Engineering": 39,
+   "Transport": 28,
+   "Services": 26,
+   "Agriculture": 6,
+   "Science": 1
+  }
+ },
+ "B_set100": {
+  "reported": {
+   "GPT-6.2 Astra": 47.0,
+   "GPT-6.2 Sol": 40.0,
+   "Gemini 4 Neon": 36.0,
+   "Claude Fable 5.2": 34.0,
+   "GPT-6 Astra": 32.0,
+   "Claude Opus 5.5": 29.0,
+   "Gemini 4 Carbon": 20.0,
+   "DeepSeek-V4.1-Flash": 5.0,
+   "GLM-5.3-Flash": 5.0,
+   "Grok 4.7": 3.0
+  },
+  "denominator": 100,
+  "implied_successes": {
+   "GPT-6.2 Astra": 47,
+   "GPT-6.2 Sol": 40,
+   "Gemini 4 Neon": 36,
+   "Claude Fable 5.2": 34,
+   "GPT-6 Astra": 32,
+   "Claude Opus 5.5": 29,
+   "Gemini 4 Carbon": 20,
+   "DeepSeek-V4.1-Flash": 5,
+   "GLM-5.3-Flash": 5,
+   "Grok 4.7": 3
+  },
+  "leaderboard_models": [
+   "astra",
+   "carbon",
+   "deepseek",
+   "fable",
+   "glm",
+   "grok",
+   "neon",
+   "opus",
+   "sol62"
+  ],
+  "leaderboard_missing_from_baselines": [
+   "GPT-6.2 Astra"
+  ],
+  "rate_matches_leaderboard": {
+   "GPT-6.2 Sol": {
+    "paper": 40.0,
+    "board": 40.0,
+    "equal": true
+   },
+   "GPT-6 Astra": {
+    "paper": 32.0,
+    "board": 32.0,
+    "equal": true
+   },
+   "Claude Opus 5.5": {
+    "paper": 29.0,
+    "board": 29.0,
+    "equal": true
+   },
+   "Claude 5.2 Fable": {
+    "paper": 34.0,
+    "board": 34.0,
+    "equal": true
+   },
+   "Gemini 4 Neon": {
+    "paper": 36.0,
+    "board": 36.0,
+    "equal": true
+   },
+   "Gemini 4 Carbon": {
+    "paper": 20.0,
+    "board": 20.0,
+    "equal": true
+   },
+   "Grok 4.7": {
+    "paper": 3.0,
+    "board": 3.0,
+    "equal": true
+   },
+   "DeepSeek-V4.1-Flash": {
+    "paper": 5.0,
+    "board": 5.0,
+    "equal": true
+   },
+   "GLM-5.3-Flash": {
+    "paper": 5.0,
+    "board": 5.0,
+    "equal": true
+   }
+  },
+  "sol_cost_paper_vs_board": {
+   "paper": [
+    144.9,
+    9.82
+   ],
+   "board": [
+    144.9,
+    9.82
+   ]
+  },
+  "astra_cost_board_only": [
+   243.23,
+   49.1
+  ]
+ },
+ "C_set500": {
+  "reported": {
+   "GPT-6 Astra": 29.2,
+   "Claude Opus 5.5": 28.6,
+   "DeepSeek-V4.1-Flash": 6.8,
+   "GLM-5.3-Flash": 4.0
+  },
+  "task_total": 503,
+  "per_model": {
+   "GPT-6 Astra": {
+    "rate": 29.2,
+    "feasible_success_over_n": [
+     [
+      7,
+      24
+     ],
+     [
+      14,
+      48
+     ],
+     [
+      19,
+      65
+     ],
+     [
+      21,
+      72
+     ],
+     [
+      26,
+      89
+     ],
+     [
+      28,
+      96
+     ],
+     [
+      31,
+      106
+     ],
+     [
+      33,
+      113
+     ],
+     [
+      35,
+      120
+     ],
+     [
+      38,
+      130
+     ],
+     [
+      40,
+      137
+     ],
+     [
+      42,
+      144
+     ],
+     [
+      45,
+      154
+     ],
+     [
+      47,
+      161
+     ],
+     [
+      49,
+      168
+     ],
+     [
+      50,
+      171
+     ],
+     [
+      52,
+      178
+     ],
+     [
+      54,
+      185
+     ],
+     [
+      56,
+      192
+     ],
+     [
+      57,
+      195
+     ],
+     [
+      59,
+      202
+     ],
+     [
+      61,
+      209
+     ],
+     [
+      62,
+      212
+     ],
+     [
+      63,
+      216
+     ],
+     [
+      64,
+      219
+     ],
+     [
+      66,
+      226
+     ],
+     [
+      68,
+      233
+     ],
+     [
+      69,
+      236
+     ],
+     [
+      70,
+      240
+     ],
+     [
+      71,
+      243
+     ],
+     [
+      73,
+      250
+     ],
+     [
+      74,
+      253
+     ],
+     [
+      75,
+      257
+     ],
+     [
+      76,
+      260
+     ],
+     [
+      77,
+      264
+     ],
+     [
+      78,
+      267
+     ],
+     [
+      79,
+      271
+     ],
+     [
+      80,
+      274
+     ],
+     [
+      81,
+      277
+     ],
+     [
+      82,
+      281
+     ],
+     [
+      83,
+      284
+     ],
+     [
+      84,
+      288
+     ],
+     [
+      85,
+      291
+     ],
+     [
+      86,
+      295
+     ],
+     [
+      87,
+      298
+     ],
+     [
+      88,
+      301
+     ],
+     [
+      89,
+      305
+     ],
+     [
+      90,
+      308
+     ],
+     [
+      91,
+      312
+     ],
+     [
+      92,
+      315
+     ],
+     [
+      93,
+      318
+     ],
+     [
+      93,
+      319
+     ],
+     [
+      94,
+      322
+     ],
+     [
+      95,
+      325
+     ],
+     [
+      96,
+      329
+     ],
+     [
+      97,
+      332
+     ],
+     [
+      98,
+      336
+     ],
+     [
+      99,
+      339
+     ],
+     [
+      100,
+      342
+     ],
+     [
+      100,
+      343
+     ],
+     [
+      101,
+      346
+     ],
+     [
+      102,
+      349
+     ],
+     [
+      103,
+      353
+     ],
+     [
+      104,
+      356
+     ],
+     [
+      105,
+      359
+     ],
+     [
+      105,
+      360
+     ],
+     [
+      106,
+      363
+     ],
+     [
+      107,
+      366
+     ],
+     [
+      107,
+      367
+     ],
+     [
+      108,
+      370
+     ],
+     [
+      109,
+      373
+     ],
+     [
+      110,
+      377
+     ],
+     [
+      111,
+      380
+     ],
+     [
+      112,
+      383
+     ],
+     [
+      112,
+      384
+     ],
+     [
+      113,
+      387
+     ],
+     [
+      114,
+      390
+     ],
+     [
+      114,
+      391
+     ],
+     [
+      115,
+      394
+     ],
+     [
+      116,
+      397
+     ],
+     [
+      117,
+      401
+     ],
+     [
+      118,
+      404
+     ],
+     [
+      119,
+      407
+     ],
+     [
+      119,
+      408
+     ],
+     [
+      120,
+      411
+     ],
+     [
+      121,
+      414
+     ],
+     [
+      121,
+      415
+     ],
+     [
+      122,
+      418
+     ],
+     [
+      123,
+      421
+     ],
+     [
+      124,
+      424
+     ],
+     [
+      124,
+      425
+     ],
+     [
+      125,
+      428
+     ],
+     [
+      126,
+      431
+     ],
+     [
+      126,
+      432
+     ],
+     [
+      127,
+      435
+     ],
+     [
+      128,
+      438
+     ],
+     [
+      128,
+      439
+     ],
+     [
+      129,
+      442
+     ],
+     [
+      130,
+      445
+     ],
+     [
+      131,
+      448
+     ],
+     [
+      131,
+      449
+     ],
+     [
+      132,
+      452
+     ],
+     [
+      133,
+      455
+     ],
+     [
+      133,
+      456
+     ],
+     [
+      134,
+      459
+     ],
+     [
+      135,
+      462
+     ],
+     [
+      135,
+      463
+     ],
+     [
+      136,
+      465
+     ],
+     [
+      136,
+      466
+     ],
+     [
+      137,
+      469
+     ],
+     [
+      138,
+      472
+     ],
+     [
+      138,
+      473
+     ],
+     [
+      139,
+      476
+     ],
+     [
+      140,
+      479
+     ],
+     [
+      140,
+      480
+     ],
+     [
+      141,
+      483
+     ],
+     [
+      142,
+      486
+     ],
+     [
+      142,
+      487
+     ],
+     [
+      143,
+      489
+     ],
+     [
+      143,
+      490
+     ],
+     [
+      144,
+      493
+     ],
+     [
+      145,
+      496
+     ],
+     [
+      145,
+      497
+     ],
+     [
+      146,
+      500
+     ],
+     [
+      147,
+      503
+     ]
+    ],
+    "feasible_at_n_500": [
+     [
+      146,
+      500
+     ]
+    ],
+    "n_at_reported_denominator_500": 146,
+    "catalog_success": 91,
+    "catalog_completed": 302,
+    "catalog_rate_over_completed": 30.1,
+    "feasible_at_own_completed": [],
+    "n_that_reproduces_with_catalog_success": [
+     312
+    ]
+   },
+   "Claude Opus 5.5": {
+    "rate": 28.6,
+    "feasible_success_over_n": [
+     [
+      2,
+      7
+     ],
+     [
+      4,
+      14
+     ],
+     [
+      6,
+      21
+     ],
+     [
+      8,
+      28
+     ],
+     [
+      10,
+      35
+     ],
+     [
+      12,
+      42
+     ],
+     [
+      14,
+      49
+     ],
+     [
+      16,
+      56
+     ],
+     [
+      18,
+      63
+     ],
+     [
+      20,
+      70
+     ],
+     [
+      22,
+      77
+     ],
+     [
+      24,
+      84
+     ],
+     [
+      26,
+      91
+     ],
+     [
+      28,
+      98
+     ],
+     [
+      30,
+      105
+     ],
+     [
+      32,
+      112
+     ],
+     [
+      34,
+      119
+     ],
+     [
+      36,
+      126
+     ],
+     [
+      38,
+      133
+     ],
+     [
+      40,
+      140
+     ],
+     [
+      42,
+      147
+     ],
+     [
+      44,
+      154
+     ],
+     [
+      46,
+      161
+     ],
+     [
+      48,
+      168
+     ],
+     [
+      50,
+      175
+     ],
+     [
+      52,
+      182
+     ],
+     [
+      53,
+      185
+     ],
+     [
+      54,
+      189
+     ],
+     [
+      55,
+      192
+     ],
+     [
+      56,
+      196
+     ],
+     [
+      57,
+      199
+     ],
+     [
+      58,
+      203
+     ],
+     [
+      59,
+      206
+     ],
+     [
+      60,
+      210
+     ],
+     [
+      61,
+      213
+     ],
+     [
+      62,
+      217
+     ],
+     [
+      63,
+      220
+     ],
+     [
+      64,
+      224
+     ],
+     [
+      65,
+      227
+     ],
+     [
+      66,
+      231
+     ],
+     [
+      67,
+      234
+     ],
+     [
+      68,
+      238
+     ],
+     [
+      69,
+      241
+     ],
+     [
+      70,
+      245
+     ],
+     [
+      71,
+      248
+     ],
+     [
+      72,
+      252
+     ],
+     [
+      73,
+      255
+     ],
+     [
+      74,
+      259
+     ],
+     [
+      75,
+      262
+     ],
+     [
+      76,
+      266
+     ],
+     [
+      77,
+      269
+     ],
+     [
+      78,
+      273
+     ],
+     [
+      79,
+      276
+     ],
+     [
+      80,
+      280
+     ],
+     [
+      81,
+      283
+     ],
+     [
+      82,
+      287
+     ],
+     [
+      83,
+      290
+     ],
+     [
+      84,
+      294
+     ],
+     [
+      85,
+      297
+     ],
+     [
+      86,
+      301
+     ],
+     [
+      87,
+      304
+     ],
+     [
+      88,
+      308
+     ],
+     [
+      89,
+      311
+     ],
+     [
+      90,
+      315
+     ],
+     [
+      91,
+      318
+     ],
+     [
+      92,
+      322
+     ],
+     [
+      93,
+      325
+     ],
+     [
+      94,
+      329
+     ],
+     [
+      95,
+      332
+     ],
+     [
+      96,
+      336
+     ],
+     [
+      97,
+      339
+     ],
+     [
+      98,
+      343
+     ],
+     [
+      99,
+      346
+     ],
+     [
+      100,
+      350
+     ],
+     [
+      101,
+      353
+     ],
+     [
+      102,
+      357
+     ],
+     [
+      103,
+      360
+     ],
+     [
+      104,
+      364
+     ],
+     [
+      105,
+      367
+     ],
+     [
+      106,
+      370
+     ],
+     [
+      106,
+      371
+     ],
+     [
+      107,
+      374
+     ],
+     [
+      108,
+      377
+     ],
+     [
+      108,
+      378
+     ],
+     [
+      109,
+      381
+     ],
+     [
+      110,
+      384
+     ],
+     [
+      110,
+      385
+     ],
+     [
+      111,
+      388
+     ],
+     [
+      112,
+      391
+     ],
+     [
+      112,
+      392
+     ],
+     [
+      113,
+      395
+     ],
+     [
+      114,
+      398
+     ],
+     [
+      114,
+      399
+     ],
+     [
+      115,
+      402
+     ],
+     [
+      116,
+      405
+     ],
+     [
+      116,
+      406
+     ],
+     [
+      117,
+      409
+     ],
+     [
+      118,
+      412
+     ],
+     [
+      118,
+      413
+     ],
+     [
+      119,
+      416
+     ],
+     [
+      120,
+      419
+     ],
+     [
+      120,
+      420
+     ],
+     [
+      121,
+      423
+     ],
+     [
+      122,
+      426
+     ],
+     [
+      122,
+      427
+     ],
+     [
+      123,
+      430
+     ],
+     [
+      124,
+      433
+     ],
+     [
+      124,
+      434
+     ],
+     [
+      125,
+      437
+     ],
+     [
+      126,
+      440
+     ],
+     [
+      126,
+      441
+     ],
+     [
+      127,
+      444
+     ],
+     [
+      128,
+      447
+     ],
+     [
+      128,
+      448
+     ],
+     [
+      129,
+      451
+     ],
+     [
+      130,
+      454
+     ],
+     [
+      130,
+      455
+     ],
+     [
+      131,
+      458
+     ],
+     [
+      132,
+      461
+     ],
+     [
+      132,
+      462
+     ],
+     [
+      133,
+      465
+     ],
+     [
+      134,
+      468
+     ],
+     [
+      134,
+      469
+     ],
+     [
+      135,
+      472
+     ],
+     [
+      136,
+      475
+     ],
+     [
+      136,
+      476
+     ],
+     [
+      137,
+      479
+     ],
+     [
+      138,
+      482
+     ],
+     [
+      138,
+      483
+     ],
+     [
+      139,
+      486
+     ],
+     [
+      140,
+      489
+     ],
+     [
+      140,
+      490
+     ],
+     [
+      141,
+      493
+     ],
+     [
+      142,
+      496
+     ],
+     [
+      142,
+      497
+     ],
+     [
+      143,
+      500
+     ],
+     [
+      144,
+      503
+     ]
+    ],
+    "feasible_at_n_500": [
+     [
+      143,
+      500
+     ]
+    ],
+    "n_at_reported_denominator_500": 143,
+    "catalog_success": 84,
+    "catalog_completed": 287,
+    "catalog_rate_over_completed": 29.3,
+    "feasible_at_own_completed": [
+     [
+      82,
+      287
+     ]
+    ],
+    "n_that_reproduces_with_catalog_success": [
+     294
+    ]
+   },
+   "DeepSeek-V4.1-Flash": {
+    "rate": 6.8,
+    "feasible_success_over_n": [
+     [
+      3,
+      44
+     ],
+     [
+      4,
+      59
+     ],
+     [
+      5,
+      73
+     ],
+     [
+      5,
+      74
+     ],
+     [
+      6,
+      88
+     ],
+     [
+      7,
+      103
+     ],
+     [
+      8,
+      117
+     ],
+     [
+      8,
+      118
+     ],
+     [
+      9,
+      132
+     ],
+     [
+      9,
+      133
+     ],
+     [
+      10,
+      146
+     ],
+     [
+      10,
+      147
+     ],
+     [
+      10,
+      148
+     ],
+     [
+      11,
+      161
+     ],
+     [
+      11,
+      162
+     ],
+     [
+      12,
+      176
+     ],
+     [
+      12,
+      177
+     ],
+     [
+      13,
+      190
+     ],
+     [
+      13,
+      191
+     ],
+     [
+      13,
+      192
+     ],
+     [
+      14,
+      205
+     ],
+     [
+      14,
+      206
+     ],
+     [
+      14,
+      207
+     ],
+     [
+      15,
+      219
+     ],
+     [
+      15,
+      220
+     ],
+     [
+      15,
+      221
+     ],
+     [
+      15,
+      222
+     ],
+     [
+      16,
+      234
+     ],
+     [
+      16,
+      235
+     ],
+     [
+      16,
+      236
+     ],
+     [
+      16,
+      237
+     ],
+     [
+      17,
+      249
+     ],
+     [
+      17,
+      250
+     ],
+     [
+      17,
+      251
+     ],
+     [
+      18,
+      263
+     ],
+     [
+      18,
+      264
+     ],
+     [
+      18,
+      265
+     ],
+     [
+      18,
+      266
+     ],
+     [
+      19,
+      278
+     ],
+     [
+      19,
+      279
+     ],
+     [
+      19,
+      280
+     ],
+     [
+      19,
+      281
+     ],
+     [
+      20,
+      292
+     ],
+     [
+      20,
+      293
+     ],
+     [
+      20,
+      294
+     ],
+     [
+      20,
+      295
+     ],
+     [
+      20,
+      296
+     ],
+     [
+      21,
+      307
+     ],
+     [
+      21,
+      308
+     ],
+     [
+      21,
+      309
+     ],
+     [
+      21,
+      310
+     ],
+     [
+      21,
+      311
+     ],
+     [
+      22,
+      322
+     ],
+     [
+      22,
+      323
+     ],
+     [
+      22,
+      324
+     ],
+     [
+      22,
+      325
+     ],
+     [
+      23,
+      336
+     ],
+     [
+      23,
+      337
+     ],
+     [
+      23,
+      338
+     ],
+     [
+      23,
+      339
+     ],
+     [
+      23,
+      340
+     ],
+     [
+      24,
+      351
+     ],
+     [
+      24,
+      352
+     ],
+     [
+      24,
+      353
+     ],
+     [
+      24,
+      354
+     ],
+     [
+      24,
+      355
+     ],
+     [
+      25,
+      365
+     ],
+     [
+      25,
+      366
+     ],
+     [
+      25,
+      367
+     ],
+     [
+      25,
+      368
+     ],
+     [
+      25,
+      369
+     ],
+     [
+      25,
+      370
+     ],
+     [
+      26,
+      380
+     ],
+     [
+      26,
+      381
+     ],
+     [
+      26,
+      382
+     ],
+     [
+      26,
+      383
+     ],
+     [
+      26,
+      384
+     ],
+     [
+      26,
+      385
+     ],
+     [
+      27,
+      395
+     ],
+     [
+      27,
+      396
+     ],
+     [
+      27,
+      397
+     ],
+     [
+      27,
+      398
+     ],
+     [
+      27,
+      399
+     ],
+     [
+      27,
+      400
+     ],
+     [
+      28,
+      409
+     ],
+     [
+      28,
+      410
+     ],
+     [
+      28,
+      411
+     ],
+     [
+      28,
+      412
+     ],
+     [
+      28,
+      413
+     ],
+     [
+      28,
+      414
+     ],
+     [
+      29,
+      424
+     ],
+     [
+      29,
+      425
+     ],
+     [
+      29,
+      426
+     ],
+     [
+      29,
+      427
+     ],
+     [
+      29,
+      428
+     ],
+     [
+      29,
+      429
+     ],
+     [
+      30,
+      438
+     ],
+     [
+      30,
+      439
+     ],
+     [
+      30,
+      440
+     ],
+     [
+      30,
+      441
+     ],
+     [
+      30,
+      442
+     ],
+     [
+      30,
+      443
+     ],
+     [
+      30,
+      444
+     ],
+     [
+      31,
+      453
+     ],
+     [
+      31,
+      454
+     ],
+     [
+      31,
+      455
+     ],
+     [
+      31,
+      456
+     ],
+     [
+      31,
+      457
+     ],
+     [
+      31,
+      458
+     ],
+     [
+      31,
+      459
+     ],
+     [
+      32,
+      468
+     ],
+     [
+      32,
+      469
+     ],
+     [
+      32,
+      470
+     ],
+     [
+      32,
+      471
+     ],
+     [
+      32,
+      472
+     ],
+     [
+      32,
+      473
+     ],
+     [
+      32,
+      474
+     ],
+     [
+      33,
+      482
+     ],
+     [
+      33,
+      483
+     ],
+     [
+      33,
+      484
+     ],
+     [
+      33,
+      485
+     ],
+     [
+      33,
+      486
+     ],
+     [
+      33,
+      487
+     ],
+     [
+      33,
+      488
+     ],
+     [
+      34,
+      497
+     ],
+     [
+      34,
+      498
+     ],
+     [
+      34,
+      499
+     ],
+     [
+      34,
+      500
+     ],
+     [
+      34,
+      501
+     ],
+     [
+      34,
+      502
+     ],
+     [
+      34,
+      503
+     ]
+    ],
+    "feasible_at_n_500": [
+     [
+      34,
+      500
+     ]
+    ],
+    "n_at_reported_denominator_500": 34,
+    "catalog_success": 13,
+    "catalog_completed": 289,
+    "catalog_rate_over_completed": 4.5,
+    "feasible_at_own_completed": [],
+    "n_that_reproduces_with_catalog_success": [
+     190,
+     191,
+     192
+    ]
+   },
+   "GLM-5.3-Flash": {
+    "rate": 4.0,
+    "feasible_success_over_n": [
+     [
+      1,
+      25
+     ],
+     [
+      2,
+      50
+     ],
+     [
+      3,
+      75
+     ],
+     [
+      4,
+      99
+     ],
+     [
+      4,
+      100
+     ],
+     [
+      4,
+      101
+     ],
+     [
+      5,
+      124
+     ],
+     [
+      5,
+      125
+     ],
+     [
+      5,
+      126
+     ],
+     [
+      6,
+      149
+     ],
+     [
+      6,
+      150
+     ],
+     [
+      6,
+      151
+     ],
+     [
+      7,
+      173
+     ],
+     [
+      7,
+      174
+     ],
+     [
+      7,
+      175
+     ],
+     [
+      7,
+      176
+     ],
+     [
+      7,
+      177
+     ],
+     [
+      8,
+      198
+     ],
+     [
+      8,
+      199
+     ],
+     [
+      8,
+      200
+     ],
+     [
+      8,
+      201
+     ],
+     [
+      8,
+      202
+     ],
+     [
+      9,
+      223
+     ],
+     [
+      9,
+      224
+     ],
+     [
+      9,
+      225
+     ],
+     [
+      9,
+      226
+     ],
+     [
+      9,
+      227
+     ],
+     [
+      10,
+      247
+     ],
+     [
+      10,
+      248
+     ],
+     [
+      10,
+      249
+     ],
+     [
+      10,
+      250
+     ],
+     [
+      10,
+      251
+     ],
+     [
+      10,
+      252
+     ],
+     [
+      10,
+      253
+     ],
+     [
+      11,
+      272
+     ],
+     [
+      11,
+      273
+     ],
+     [
+      11,
+      274
+     ],
+     [
+      11,
+      275
+     ],
+     [
+      11,
+      276
+     ],
+     [
+      11,
+      277
+     ],
+     [
+      11,
+      278
+     ],
+     [
+      12,
+      297
+     ],
+     [
+      12,
+      298
+     ],
+     [
+      12,
+      299
+     ],
+     [
+      12,
+      300
+     ],
+     [
+      12,
+      301
+     ],
+     [
+      12,
+      302
+     ],
+     [
+      12,
+      303
+     ],
+     [
+      13,
+      321
+     ],
+     [
+      13,
+      322
+     ],
+     [
+      13,
+      323
+     ],
+     [
+      13,
+      324
+     ],
+     [
+      13,
+      325
+     ],
+     [
+      13,
+      326
+     ],
+     [
+      13,
+      327
+     ],
+     [
+      13,
+      328
+     ],
+     [
+      13,
+      329
+     ],
+     [
+      14,
+      346
+     ],
+     [
+      14,
+      347
+     ],
+     [
+      14,
+      348
+     ],
+     [
+      14,
+      349
+     ],
+     [
+      14,
+      350
+     ],
+     [
+      14,
+      351
+     ],
+     [
+      14,
+      352
+     ],
+     [
+      14,
+      353
+     ],
+     [
+      14,
+      354
+     ],
+     [
+      15,
+      371
+     ],
+     [
+      15,
+      372
+     ],
+     [
+      15,
+      373
+     ],
+     [
+      15,
+      374
+     ],
+     [
+      15,
+      375
+     ],
+     [
+      15,
+      376
+     ],
+     [
+      15,
+      377
+     ],
+     [
+      15,
+      378
+     ],
+     [
+      15,
+      379
+     ],
+     [
+      16,
+      396
+     ],
+     [
+      16,
+      397
+     ],
+     [
+      16,
+      398
+     ],
+     [
+      16,
+      399
+     ],
+     [
+      16,
+      400
+     ],
+     [
+      16,
+      401
+     ],
+     [
+      16,
+      402
+     ],
+     [
+      16,
+      403
+     ],
+     [
+      16,
+      404
+     ],
+     [
+      16,
+      405
+     ],
+     [
+      17,
+      420
+     ],
+     [
+      17,
+      421
+     ],
+     [
+      17,
+      422
+     ],
+     [
+      17,
+      423
+     ],
+     [
+      17,
+      424
+     ],
+     [
+      17,
+      425
+     ],
+     [
+      17,
+      426
+     ],
+     [
+      17,
+      427
+     ],
+     [
+      17,
+      428
+     ],
+     [
+      17,
+      429
+     ],
+     [
+      17,
+      430
+     ],
+     [
+      18,
+      445
+     ],
+     [
+      18,
+      446
+     ],
+     [
+      18,
+      447
+     ],
+     [
+      18,
+      448
+     ],
+     [
+      18,
+      449
+     ],
+     [
+      18,
+      450
+     ],
+     [
+      18,
+      451
+     ],
+     [
+      18,
+      452
+     ],
+     [
+      18,
+      453
+     ],
+     [
+      18,
+      454
+     ],
+     [
+      18,
+      455
+     ],
+     [
+      19,
+      470
+     ],
+     [
+      19,
+      471
+     ],
+     [
+      19,
+      472
+     ],
+     [
+      19,
+      473
+     ],
+     [
+      19,
+      474
+     ],
+     [
+      19,
+      475
+     ],
+     [
+      19,
+      476
+     ],
+     [
+      19,
+      477
+     ],
+     [
+      19,
+      478
+     ],
+     [
+      19,
+      479
+     ],
+     [
+      19,
+      480
+     ],
+     [
+      19,
+      481
+     ],
+     [
+      20,
+      494
+     ],
+     [
+      20,
+      495
+     ],
+     [
+      20,
+      496
+     ],
+     [
+      20,
+      497
+     ],
+     [
+      20,
+      498
+     ],
+     [
+      20,
+      499
+     ],
+     [
+      20,
+      500
+     ],
+     [
+      20,
+      501
+     ],
+     [
+      20,
+      502
+     ],
+     [
+      20,
+      503
+     ]
+    ],
+    "feasible_at_n_500": [
+     [
+      20,
+      500
+     ]
+    ],
+    "n_at_reported_denominator_500": 20,
+    "catalog_success": 4,
+    "catalog_completed": 284,
+    "catalog_rate_over_completed": 1.4,
+    "feasible_at_own_completed": [],
+    "n_that_reproduces_with_catalog_success": [
+     99,
+     100,
+     101
+    ]
+   }
+  },
+  "catalog_evaluations": [
+   {
+    "name": "Claude Opus 5.5",
+    "completed": 287,
+    "success": 84,
+    "failure": 203,
+    "rework": 0
+   },
+   {
+    "name": "DeepSeek V4.1 Flash",
+    "completed": 292,
+    "success": 13,
+    "failure": 276,
+    "rework": 3
+   },
+   {
+    "name": "GLM-5.3 Flash",
+    "completed": 284,
+    "success": 4,
+    "failure": 280,
+    "rework": 0
+   },
+   {
+    "name": "GPT-6 Astra",
+    "completed": 302,
+    "success": 91,
+    "failure": 211,
+    "rework": 0
+   }
+  ],
+  "evaluations_as_of": "2026-11-02T15:48:22.930817+00:00",
+  "gap_under_n500": {
+   "GPT-6 Astra vs Claude Opus 5.5": 3,
+   "DeepSeek vs GLM": 14,
+   "note": "task-level gaps if every model is scored on the same 500 tasks; undefined if the denominator is each model's own verdict count"
+  }
+ },
+ "D_disruptions": {
+  "subset_tasks": 12,
+  "conditions_per_task": 7,
+  "combined_per_task": 3,
+  "paper_single": {
+   "GPT-6 Astra": 34.5,
+   "Claude Opus 5.5": 35.7,
+   "DeepSeek-V4.1-Flash": 4.8,
+   "GLM-5.3-Flash": 0.0
+  },
+  "board_condition_rates": {
+   "N": {
+    "astra": 58.3,
+    "opus": 50.0,
+    "deepseek": 8.3,
+    "glm": 0.0
+   },
+   "S": {
+    "astra": 34.5,
+    "opus": 35.7,
+    "deepseek": 4.8,
+    "glm": 0.0
+   },
+   "C": {
+    "astra": 25.0,
+    "opus": 25.0,
+    "deepseek": 0.0,
+    "glm": 0.0
+   }
+  },
+  "board_overall": {
+   "astra": 34.1,
+   "opus": 34.1,
+   "deepseek": 3.8,
+   "glm": 0.0
+  },
+  "per_model": {
+   "GPT-6 Astra": {
+    "counts": {
+     "N": {
+      "n": 12,
+      "rate": 58.3,
+      "successes": 7,
+      "alternative_counts": []
+     },
+     "M": {
+      "n": 12,
+      "rate": 33.3,
+      "successes": 4,
+      "alternative_counts": []
+     },
+     "O": {
+      "n": 48,
+      "rate": 37.5,
+      "successes": 18,
+      "alternative_counts": []
+     },
+     "E": {
+      "n": 24,
+      "rate": 29.2,
+      "successes": 7,
+      "alternative_counts": []
+     },
+     "M+O": {
+      "n": 12,
+      "rate": 25.0,
+      "successes": 3,
+      "alternative_counts": []
+     },
+     "M+E": {
+      "n": 12,
+      "rate": 16.7,
+      "successes": 2,
+      "alternative_counts": []
+     },
+     "O+E": {
+      "n": 12,
+      "rate": 33.3,
+      "successes": 4,
+      "alternative_counts": []
+     }
+    },
+    "single_pooled": [
+     29,
+     84
+    ],
+    "single_pooled_rate": 34.5,
+    "combined_pooled": [
+     9,
+     36
+    ],
+    "overall_pooled": [
+     45,
+     132
+    ],
+    "overall_pooled_rate": 34.1,
+    "cp95_single_pooled": [
+     24.48,
+     45.69
+    ],
+    "per_cell_cp95": {
+     "N": [
+      27.67,
+      84.83
+     ],
+     "M": [
+      9.92,
+      65.11
+     ],
+     "O": [
+      23.95,
+      52.65
+     ],
+     "E": [
+      12.62,
+      51.09
+     ],
+     "M+O": [
+      5.49,
+      57.19
+     ],
+     "M+E": [
+      2.09,
+      48.41
+     ],
+     "O+E": [
+      9.92,
+      65.11
+     ]
+    }
+   },
+   "Claude Opus 5.5": {
+    "counts": {
+     "N": {
+      "n": 12,
+      "rate": 50.0,
+      "successes": 6,
+      "alternative_counts": []
+     },
+     "M": {
+      "n": 12,
+      "rate": 33.3,
+      "successes": 4,
+      "alternative_counts": []
+     },
+     "O": {
+      "n": 48,
+      "rate": 35.4,
+      "successes": 17,
+      "alternative_counts": []
+     },
+     "E": {
+      "n": 24,
+      "rate": 37.5,
+      "successes": 9,
+      "alternative_counts": []
+     },
+     "M+O": {
+      "n": 12,
+      "rate": 33.3,
+      "successes": 4,
+      "alternative_counts": []
+     },
+     "M+E": {
+      "n": 12,
+      "rate": 16.7,
+      "successes": 2,
+      "alternative_counts": []
+     },
+     "O+E": {
+      "n": 12,
+      "rate": 25.0,
+      "successes": 3,
+      "alternative_counts": []
+     }
+    },
+    "single_pooled": [
+     30,
+     84
+    ],
+    "single_pooled_rate": 35.7,
+    "combined_pooled": [
+     9,
+     36
+    ],
+    "overall_pooled": [
+     45,
+     132
+    ],
+    "overall_pooled_rate": 34.1,
+    "cp95_single_pooled": [
+     25.55,
+     46.92
+    ],
+    "per_cell_cp95": {
+     "N": [
+      21.09,
+      78.91
+     ],
+     "M": [
+      9.92,
+      65.11
+     ],
+     "O": [
+      22.16,
+      50.54
+     ],
+     "E": [
+      18.8,
+      59.41
+     ],
+     "M+O": [
+      9.92,
+      65.11
+     ],
+     "M+E": [
+      2.09,
+      48.41
+     ],
+     "O+E": [
+      5.49,
+      57.19
+     ]
+    }
+   },
+   "DeepSeek-V4.1-Flash": {
+    "counts": {
+     "N": {
+      "n": 12,
+      "rate": 8.3,
+      "successes": 1,
+      "alternative_counts": []
+     },
+     "M": {
+      "n": 12,
+      "rate": 16.7,
+      "successes": 2,
+      "alternative_counts": []
+     },
+     "O": {
+      "n": 48,
+      "rate": 4.2,
+      "successes": 2,
+      "alternative_counts": []
+     },
+     "E": {
+      "n": 24,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     },
+     "M+O": {
+      "n": 12,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     },
+     "M+E": {
+      "n": 12,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     },
+     "O+E": {
+      "n": 12,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     }
+    },
+    "single_pooled": [
+     4,
+     84
+    ],
+    "single_pooled_rate": 4.8,
+    "combined_pooled": [
+     0,
+     36
+    ],
+    "overall_pooled": [
+     5,
+     132
+    ],
+    "overall_pooled_rate": 3.8,
+    "cp95_single_pooled": [
+     1.31,
+     11.75
+    ],
+    "per_cell_cp95": {
+     "N": [
+      0.21,
+      38.48
+     ],
+     "M": [
+      2.09,
+      48.41
+     ],
+     "O": [
+      0.51,
+      14.25
+     ],
+     "E": [
+      0.0,
+      14.25
+     ],
+     "M+O": [
+      0.0,
+      26.46
+     ],
+     "M+E": [
+      0.0,
+      26.46
+     ],
+     "O+E": [
+      0.0,
+      26.46
+     ]
+    }
+   },
+   "GLM-5.3-Flash": {
+    "counts": {
+     "N": {
+      "n": 12,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     },
+     "M": {
+      "n": 12,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     },
+     "O": {
+      "n": 48,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     },
+     "E": {
+      "n": 24,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     },
+     "M+O": {
+      "n": 12,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     },
+     "M+E": {
+      "n": 12,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     },
+     "O+E": {
+      "n": 12,
+      "rate": 0.0,
+      "successes": 0,
+      "alternative_counts": []
+     }
+    },
+    "single_pooled": [
+     0,
+     84
+    ],
+    "single_pooled_rate": 0.0,
+    "combined_pooled": [
+     0,
+     36
+    ],
+    "overall_pooled": [
+     0,
+     132
+    ],
+    "overall_pooled_rate": 0.0,
+    "cp95_single_pooled": [
+     0.0,
+     4.3
+    ],
+    "per_cell_cp95": {
+     "N": [
+      0.0,
+      26.46
+     ],
+     "M": [
+      0.0,
+      26.46
+     ],
+     "O": [
+      0.0,
+      7.4
+     ],
+     "E": [
+      0.0,
+      14.25
+     ],
+     "M+O": [
+      0.0,
+      26.46
+     ],
+     "M+E": [
+      0.0,
+      26.46
+     ],
+     "O+E": [
+      0.0,
+      26.46
+     ]
+    }
+   }
+  },
+  "m_plus_e_lowest_claim": {
+   "GPT-6 Astra": {
+    "M+E": 16.7,
+    "next_lowest": 25.0,
+    "M": 33.3,
+    "M+E_equals_M": false,
+    "task_gap_M+E_vs_next": 1.0
+   },
+   "Claude Opus 5.5": {
+    "M+E": 16.7,
+    "next_lowest": 25.0,
+    "M": 33.3,
+    "M+E_equals_M": false,
+    "task_gap_M+E_vs_next": 1.0
+   },
+   "DeepSeek-V4.1-Flash": {
+    "M+E": 0.0,
+    "next_lowest": 0.0,
+    "M": 16.7,
+    "M+E_equals_M": false,
+    "task_gap_M+E_vs_next": 0.0
+   },
+   "GLM-5.3-Flash": {
+    "M+E": 0.0,
+    "next_lowest": 0.0,
+    "M": 0.0,
+    "M+E_equals_M": true,
+    "task_gap_M+E_vs_next": 0.0
+   }
+  }
+ },
+ "E_resolvability": {
+  "n_100": 100,
+  "single_flip_pp_100": 1.0,
+  "single_flip_pp_12": 8.3,
+  "ci100": {
+   "GPT-6.2 Astra": {
+    "rate": 47.0,
+    "wilson95": [
+     37.5,
+     56.7
+    ]
+   },
+   "GPT-6.2 Sol": {
+    "rate": 40.0,
+    "wilson95": [
+     30.9,
+     49.8
+    ]
+   },
+   "Gemini 4 Neon": {
+    "rate": 36.0,
+    "wilson95": [
+     27.3,
+     45.8
+    ]
+   },
+   "Claude Fable 5.2": {
+    "rate": 34.0,
+    "wilson95": [
+     25.5,
+     43.7
+    ]
+   },
+   "GPT-6 Astra": {
+    "rate": 32.0,
+    "wilson95": [
+     23.7,
+     41.7
+    ]
+   },
+   "Claude Opus 5.5": {
+    "rate": 29.0,
+    "wilson95": [
+     21.0,
+     38.5
+    ]
+   },
+   "Gemini 4 Carbon": {
+    "rate": 20.0,
+    "wilson95": [
+     13.3,
+     28.9
+    ]
+   },
+   "DeepSeek-V4.1-Flash": {
+    "rate": 5.0,
+    "wilson95": [
+     2.2,
+     11.2
+    ]
+   },
+   "GLM-5.3-Flash": {
+    "rate": 5.0,
+    "wilson95": [
+     2.2,
+     11.2
+    ]
+   },
+   "Grok 4.7": {
+    "rate": 3.0,
+    "wilson95": [
+     1.0,
+     8.5
+    ]
+   }
+  },
+  "adjacent_pairs": [
+   {
+    "pair": [
+     "GPT-6.2 Astra",
+     "GPT-6.2 Sol"
+    ],
+    "gap_pp": 7,
+    "overlap_at_95": true,
+    "mcnemar_best": [
+     {
+      "a": 7,
+      "b": 0,
+      "discordant": 7,
+      "p_two_sided": 0.015625
+     },
+     {
+      "a": 8,
+      "b": 1,
+      "discordant": 9,
+      "p_two_sided": 0.0390625
+     },
+     {
+      "a": 9,
+      "b": 2,
+      "discordant": 11,
+      "p_two_sided": 0.0654296875
+     }
+    ]
+   },
+   {
+    "pair": [
+     "GPT-6.2 Sol",
+     "Gemini 4 Neon"
+    ],
+    "gap_pp": 4,
+    "overlap_at_95": true,
+    "mcnemar_best": [
+     {
+      "a": 4,
+      "b": 0,
+      "discordant": 4,
+      "p_two_sided": 0.125
+     },
+     {
+      "a": 5,
+      "b": 1,
+      "discordant": 6,
+      "p_two_sided": 0.21875
+     },
+     {
+      "a": 6,
+      "b": 2,
+      "discordant": 8,
+      "p_two_sided": 0.2890625
+     }
+    ]
+   },
+   {
+    "pair": [
+     "Gemini 4 Neon",
+     "Claude Fable 5.2"
+    ],
+    "gap_pp": 2,
+    "overlap_at_95": true,
+    "mcnemar_best": [
+     {
+      "a": 2,
+      "b": 0,
+      "discordant": 2,
+      "p_two_sided": 0.5
+     },
+     {
+      "a": 3,
+      "b": 1,
+      "discordant": 4,
+      "p_two_sided": 0.625
+     },
+     {
+      "a": 4,
+      "b": 2,
+      "discordant": 6,
+      "p_two_sided": 0.6875
+     }
+    ]
+   },
+   {
+    "pair": [
+     "Claude Fable 5.2",
+     "GPT-6 Astra"
+    ],
+    "gap_pp": 2,
+    "overlap_at_95": true,
+    "mcnemar_best": [
+     {
+      "a": 2,
+      "b": 0,
+      "discordant": 2,
+      "p_two_sided": 0.5
+     },
+     {
+      "a": 3,
+      "b": 1,
+      "discordant": 4,
+      "p_two_sided": 0.625
+     },
+     {
+      "a": 4,
+      "b": 2,
+      "discordant": 6,
+      "p_two_sided": 0.6875
+     }
+    ]
+   },
+   {
+    "pair": [
+     "GPT-6 Astra",
+     "Claude Opus 5.5"
+    ],
+    "gap_pp": 3,
+    "overlap_at_95": true,
+    "mcnemar_best": [
+     {
+      "a": 3,
+      "b": 0,
+      "discordant": 3,
+      "p_two_sided": 0.25
+     },
+     {
+      "a": 4,
+      "b": 1,
+      "discordant": 5,
+      "p_two_sided": 0.375
+     },
+     {
+      "a": 5,
+      "b": 2,
+      "discordant": 7,
+      "p_two_sided": 0.453125
+     }
+    ]
+   },
+   {
+    "pair": [
+     "Claude Opus 5.5",
+     "Gemini 4 Carbon"
+    ],
+    "gap_pp": 9,
+    "overlap_at_95": true,
+    "mcnemar_best": [
+     {
+      "a": 9,
+      "b": 0,
+      "discordant": 9,
+      "p_two_sided": 0.00390625
+     },
+     {
+      "a": 10,
+      "b": 1,
+      "discordant": 11,
+      "p_two_sided": 0.01171875
+     },
+     {
+      "a": 11,
+      "b": 2,
+      "discordant": 13,
+      "p_two_sided": 0.0224609375
+     }
+    ]
+   },
+   {
+    "pair": [
+     "Gemini 4 Carbon",
+     "DeepSeek-V4.1-Flash"
+    ],
+    "gap_pp": 15,
+    "overlap_at_95": false,
+    "mcnemar_best": [
+     {
+      "a": 15,
+      "b": 0,
+      "discordant": 15,
+      "p_two_sided": 6.103515625e-05
+     },
+     {
+      "a": 16,
+      "b": 1,
+      "discordant": 17,
+      "p_two_sided": 0.000274658203125
+     },
+     {
+      "a": 17,
+      "b": 2,
+      "discordant": 19,
+      "p_two_sided": 0.000728607177734375
+     }
+    ]
+   },
+   {
+    "pair": [
+     "DeepSeek-V4.1-Flash",
+     "GLM-5.3-Flash"
+    ],
+    "gap_pp": 0,
+    "overlap_at_95": true,
+    "mcnemar_best": [
+     {
+      "a": 0,
+      "b": 0,
+      "discordant": 0,
+      "p_two_sided": 1.0
+     },
+     {
+      "a": 1,
+      "b": 1,
+      "discordant": 2,
+      "p_two_sided": 1.0
+     },
+     {
+      "a": 2,
+      "b": 2,
+      "discordant": 4,
+      "p_two_sided": 1.0
+     }
+    ]
+   },
+   {
+    "pair": [
+     "GLM-5.3-Flash",
+     "Grok 4.7"
+    ],
+    "gap_pp": 2,
+    "overlap_at_95": true,
+    "mcnemar_best": [
+     {
+      "a": 2,
+      "b": 0,
+      "discordant": 2,
+      "p_two_sided": 0.5
+     },
+     {
+      "a": 3,
+      "b": 1,
+      "discordant": 4,
+      "p_two_sided": 0.625
+     },
+     {
+      "a": 4,
+      "b": 2,
+      "discordant": 6,
+      "p_two_sided": 0.6875
+     }
+    ]
+   }
+  ],
+  "mdd_independent_100_at_p50": 19.8,
+  "disruption_cells": {
+   "7/12": [
+    27.7,
+    84.8
+   ],
+   "4/12": [
+    9.9,
+    65.1
+   ],
+   "3/12": [
+    5.5,
+    57.2
+   ],
+   "2/12": [
+    2.1,
+    48.4
+   ],
+   "0/12": [
+    0.0,
+    26.5
+   ],
+   "18/48": [
+    24.0,
+    52.6
+   ],
+   "17/48": [
+    22.2,
+    50.5
+   ],
+   "9/24": [
+    18.8,
+    59.4
+   ]
+  }
+ },
+ "F_withdrawn": [
+  {
+   "task": "E003-T302",
+   "title": "Sweep Glass Fragments",
+   "reason": "Temporarily withdrawn pending local physics tuning",
+   "withdrawn_at": "2026-12-03",
+   "in_catalog_500": true,
+   "in_docs_100": true,
+   "body": "E003"
+  },
+  {
+   "task": "E092-T302",
+   "title": "Sort Litter",
+   "reason": "Temporarily withdrawn pending local tuning",
+   "withdrawn_at": "2026-12-04",
+   "in_catalog_500": true,
+   "in_docs_100": true,
+   "body": "E092"
+  }
+ ],
+ "G_named_task_resolution": {
+  "titration (URDF withheld, Fig. 11b)": [
+   [
+    "E003-T501",
+    "Dose Titrant"
+   ]
+  ],
+  "suitcase transfer (Fig. 11c)": [
+   [
+    "E106-T203",
+    "Transport Cargo Bag"
+   ],
+   [
+    "E102-T301",
+    "Inspect Suitcase"
+   ]
+  ],
+  "forklift with command delay / no URDF + view (C.4)": [
+   [
+    "E031-T204",
+    "Deliver Pallet To Platform"
+   ],
+   [
+    "E035-T203",
+    "Deliver Pallet Through Low Clearance"
+   ],
+   [
+    "E038-T201",
+    "Deliver Pallet Across Barrier"
+   ]
+  ],
+  "apple harvesting (C.4, M+O and M+E)": [
+   [
+    "E083-T401",
+    "Harvest Apples"
+   ]
+  ],
+  "parallel parking with steering readout fault (C.4)": [
+   [
+    "E133-T203",
+    "Park Car Parallel To Curb"
+   ]
+  ],
+  "drawer retrieval with mask + locked joint (C.4)": [
+   [
+    "E091-T302",
+    "Retrieve Flashlight From Drawer"
+   ]
+  ],
+  "valve turning with locked gripper (Fig. 11d)": [
+   [
+    "E007-T101",
+    "Turn Valve Handwheel"
+   ],
+   [
+    "E017-T101",
+    "Turn Valve Handwheel"
+   ]
+  ]
+ },
+ "H_hygiene": {
+  "task_category_equals_body_category": true,
+  "mismatches": 0,
+  "distinct_task_names": 489,
+  "duplicated_task_names": {
+   "load dishwasher": [
+    "E021-T302",
+    "E013-T302"
+   ],
+   "collect regolith stationary": [
+    "E107-T101",
+    "E109-T501"
+   ],
+   "collect regolith mobile": [
+    "E109-T502",
+    "E107-T102"
+   ],
+   "perch on handrail": [
+    "E104-T201",
+    "E106-T201"
+   ],
+   "transport cargo box": [
+    "E104-T202",
+    "E106-T202"
+   ],
+   "hang mug on hook": [
+    "E136-T301",
+    "E016-T304"
+   ],
+   "harvest citrus": [
+    "E083-T404",
+    "E127-T401"
+   ],
+   "turn valve handwheel": [
+    "E007-T101",
+    "E017-T101"
+   ],
+   "replace equipment module": [
+    "E042-T101",
+    "E103-T101"
+   ],
+   "retrieve wrench": [
+    "E017-T104",
+    "E018-T103"
+   ],
+   "clip blood vessel": [
+    "E087-T302",
+    "E088-T305"
+   ]
+  },
+  "t_families": 24
+ }
+}

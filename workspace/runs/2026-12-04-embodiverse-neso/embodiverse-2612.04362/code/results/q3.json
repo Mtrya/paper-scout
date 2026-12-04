@@ -1,0 +1,2857 @@
+{
+ "rows": [
+  {
+   "task_id": "E5420-T2000",
+   "public_id": "E135-T101",
+   "internal_task_id": "E5420-T2000",
+   "sibling_task_dirs": [],
+   "release_meta_domain": "Engineering",
+   "release_meta_robot": "Array Bot",
+   "name": "BarAlignment",
+   "schema": null,
+   "embodiment": "E5420-ArrayBot",
+   "embodiment_revision": "physical-candidate-6-damping30",
+   "embodiment_identity_note": null,
+   "scene_id": null,
+   "scene_name": null,
+   "instruction_chars": 320,
+   "sim_limit_s": 1800,
+   "control_dt": 0.08,
+   "max_control_steps": 22500,
+   "budgets": {
+    "simulation_seconds": 1800,
+    "wall_seconds": 21600,
+    "max_steps_per_action": 500
+   },
+   "channels": {
+    "count": 256,
+    "kinds": [
+     "position"
+    ],
+    "units": [
+     "m"
+    ],
+    "has_effort_limit": true,
+    "sample_ranges": [
+     [
+      0.0,
+      0.055
+     ],
+     [
+      0.0,
+      0.055
+     ],
+     [
+      0.0,
+      0.055
+     ]
+    ],
+    "names_sample": [
+     "joint_0_0",
+     "joint_0_1",
+     "joint_0_2"
+    ]
+   },
+   "observations": {
+    "env_keys": [],
+    "cameras": 1,
+    "camera_models": [
+     "rgb"
+    ]
+   },
+   "criteria": {
+    "evaluation_parameter_keys": [
+     "angular_speed_max_rad_s",
+     "center_error_xy_max_m",
+     "dimensions_m",
+     "final_support",
+     "goal_axis_world",
+     "goal_center_xy_m",
+     "hold_seconds",
+     "linear_speed_max_m_s",
+     "long_axis_error_max_deg",
+     "support_force_min_N"
+    ],
+    "success_condition_ids": [],
+    "prose_conditions": 0,
+    "threshold_basis": [],
+    "holds_seconds": [],
+    "tolerances_public_in_task_json": true,
+    "evaluator_file": "evaluation.py",
+    "evaluator_class": "BarEvaluation",
+    "evaluator_declared": null
+   },
+   "success_definition_text": null,
+   "bench_ready_declared": null,
+   "readiness_json": {
+    "schema_version": 3,
+    "policy_revision": "2026-10-29-deployment-closure-device",
+    "id": "E5420-T2000",
+    "revision": "env-r1-r34-native-confirmed-taskview-camera",
+    "preparation_status": "ready",
+    "bench_ready": true,
+    "evaluation_status": "可评测",
+    "readiness": {
+     "identity": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/identity_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "static_reuse",
+      "limitations": []
+     },
+     "asset_scene": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/asset_scene_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "static_reuse",
+      "limitations": [
+       "Engineering material estimates, not real-device/FEM/FSR calibration"
+      ]
+     },
+     "task_semantics": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/task_semantics_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "static_reuse",
+      "limitations": []
+     },
+     "input_lock": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/input_lock_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "static_reuse",
+      "limitations": []
+     },
+     "physical_validation": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/physical_validation_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "approximate_reuse",
+      "limitations": [
+       "No new complete physical run",
+       "Engineering MPC used privileged state feedback, not an agent result",
+       "No hardware/FEM/FSR calibration",
+       "Historical failures retained at original source"
+      ]
+     },
+     "camera_contract": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/camera_contract_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "live",
+      "limitations": []
+     },
+     "env_contract": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/env_contract_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "live",
+      "limitations": []
+     },
+     "public_boundary": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/public_boundary_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "live",
+      "limitations": []
+     },
+     "evaluator": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/evaluator_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "approximate_reuse",
+      "limitations": [
+       "No new full current public-agent success/failure episode or six-hour wall timeout run"
+      ]
+     },
+     "same_path": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/same_path_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "static_reuse",
+      "limitations": []
+     },
+     "evidence": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E5420-T2000/bench/evidence/evidence_admission.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "env-r1-r34-native-confirmed-taskview-camera",
+      "checked_at": "2026-10-31T06:21:38.296738+00:00",
+      "validation_mode": "static_reuse",
+      "limitations": [
+       "No Feishu/Git/media upload in this authorized scope"
+      ]
+     }
+    },
+    "changes_since_physical_evidence": [
+     {
+      "change": "Final-state scoring removes permanent historical drop/noncap disqualification after user approval",
+      "revalidated": true
+     },
+     {
+      "change": "Simulation budget1800s replaces engineering90s",
+      "revalidated": true
+     },
+     {
+      "change": "Public RGB now uses this Task taskview; render-only fixed mount added",
+      "revalidated": true
+     }
+    ],
+    "blockers": [],
+    "next_skill": [],
+    "deployment_evidence": {
+     "path": "assets/check/benchmark-recovery-20261031/E5420-T2000/deployment-portable.json"
+    },
+    "publication": {
+     "status": "published",
+     "task_id": "E5420-T2000",
+     "record_id": "reczz28RbwkeGdxh",
+     "published_at": "2026-10-31T06:45:25+00:00",
+     "verified_at": "2026-10-31T06:45:42.137339+00:00",
+     "fields": {
+      "Tasks状态": [
+       "已有L1评测入口"
+      ],
+      "Bench-ready 状态": [
+       "验证通过"
+      ],
+      "验证认领人": "苏驰 / sc-arraybot-handroid-20261031",
+      "验证锁 ID": null,
+      "验证更新时间": "2026-10-31T06:45:25+00:00",
+      "验证备注": "2026-10-31T06:45:25+00:00 Bench-ready技术准入通过；revision=env-r1-r34-native-confirmed-taskview-camera；回执=tasks/E5420-T2000/bench/readiness.json；本轮不运行agent。"
+     },
+     "local_checker": "codex/tasks/bench-ready-arraybot-handroid-20261031/claims/E5420-T2000-20261031T064525133486Z-publication-checker.json",
+     "readback": "codex/tasks/bench-ready-arraybot-handroid-20261031/claims/E5420-T2000-20261031T064525133486Z-publication-readback.json",
+     "receipt": "tasks/E5420-T2000/bench/evidence/publication.json"
+    },
+    "model_rollout": "not_run; prohibited",
+    "formal_E11": "not_run",
+    "current_time_budget_update": {
+     "applied_at": "2026-11-08T12:14:50.132353+00:00",
+     "simulation_seconds": 1800,
+     "wall_seconds": 21600,
+     "control_dt": 0.08,
+     "max_control_steps": 22500,
+     "category": "uniform_default",
+     "authority": "用户：按照建议进行修改，不用备份原配置；不用检查可完成性；不用做任何额外验证。",
+     "validation": "not_run_user_requested",
+     "feasibility": "not_run_user_requested",
+     "ready_status": "unchanged; no new admission or validation claimed"
+    }
+   },
+   "qualification": {},
+   "agent_run_declared": null,
+   "license_disclosure": false,
+   "checks_total": 18,
+   "checks_with_user_quote": 3,
+   "condition_l1": {
+    "model_mode": "correct",
+    "observation_faults": 0,
+    "execution_faults": 0,
+    "seed": 0,
+    "max_requests": 20000,
+    "run_kind": "development"
+   },
+   "admissions": {
+    "asset_scene": {
+     "status": "passed",
+     "validation_mode": "static_reuse",
+     "checks": [
+      "asset_dependency_closure",
+      "source_license_scale"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "camera_contract": {
+     "status": "passed",
+     "validation_mode": "live",
+     "checks": [
+      "camera_confirmation",
+      "actual_public_stream"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "env_contract": {
+     "status": "passed",
+     "validation_mode": "live",
+     "checks": [
+      "l1_entry",
+      "shared_interface_conformance",
+      "nonzero_gpu_lifecycle"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "evaluator": {
+     "status": "passed",
+     "validation_mode": "approximate_reuse",
+     "checks": [
+      "success_criteria_confirmation",
+      "evaluator_same_owner"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "evidence": {
+     "status": "passed",
+     "validation_mode": "static_reuse",
+     "checks": [
+      "evidence"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "identity": {
+     "status": "passed",
+     "validation_mode": "static_reuse",
+     "checks": [
+      "identity"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "input_lock": {
+     "status": "passed",
+     "validation_mode": "static_reuse",
+     "checks": [
+      "formal_landing",
+      "isolated_deployment"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "physical_validation": {
+     "status": "passed",
+     "validation_mode": "approximate_reuse",
+     "checks": [
+      "physical_review"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "public_boundary": {
+     "status": "passed",
+     "validation_mode": "live",
+     "checks": [
+      "public_boundary"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "publication": {
+     "status": "published",
+     "validation_mode": null,
+     "checks": [],
+     "checks_with_user_quote": 0
+    },
+    "same_path": {
+     "status": "passed",
+     "validation_mode": "static_reuse",
+     "checks": [
+      "same_path"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "task_semantics": {
+     "status": "passed",
+     "validation_mode": "static_reuse",
+     "checks": [
+      "instruction_confirmation",
+      "time_budget_confirmation"
+     ],
+     "checks_with_user_quote": 1
+    }
+   },
+   "confirmation": {
+    "source": "codex/tasks/bench-ready-arraybot-handroid-20261031/confirmed/current-decision.json",
+    "prompt": "confirmed_user",
+    "success": "confirmed_user",
+    "camera": "confirmed_user_taskview_as_camera_0",
+    "technical_admission": "pending"
+   },
+   "validation_stages": {},
+   "physical_review_mode": "approximate_reuse",
+   "declared_limitations": null,
+   "simulation_coupling": "same native Newton state synchronized to separate paused Isaac scene; no secondary integration",
+   "engineering_log_lines": 14,
+   "engineering_log_says_no_agent_run": true,
+   "task_json_sha256": "a56fadd907bdccfa6254d86b091da66e07319104ff82822fe672dae00062f1e4",
+   "morphology_note": "desktop pin array, 256 position channels"
+  },
+  {
+   "task_id": "E2216-T1000",
+   "public_id": "E040-T201",
+   "internal_task_id": "E2216-T1000",
+   "sibling_task_dirs": [],
+   "release_meta_domain": "Transport",
+   "release_meta_robot": "Mecalux SCX",
+   "name": "RetrieveHighRackPallet",
+   "schema": "0.12",
+   "embodiment": "E2216-AutomatedRackStorage",
+   "embodiment_revision": "scx-physical-v1-rail-and-fork-clearance",
+   "embodiment_identity_note": "Mecalux SCX photo-informed research approximation, not OEM CAD",
+   "scene_id": null,
+   "scene_name": "HighBayRackWarehouse-E2216-T1000",
+   "instruction_chars": 456,
+   "sim_limit_s": 1800,
+   "control_dt": null,
+   "max_control_steps": 90000,
+   "budgets": {
+    "simulation_seconds": 1800,
+    "wall_seconds": 21600,
+    "status": "current_default_confirmed_prompt",
+    "max_control_steps": 90000
+   },
+   "channels": {
+    "count": 3,
+    "kinds": [
+     "position",
+     "velocity"
+    ],
+    "units": [
+     "m",
+     "rad/s"
+    ],
+    "has_effort_limit": false,
+    "sample_ranges": [
+     [
+      -4.3,
+      4.3
+     ],
+     [
+      0.5,
+      22.0
+     ],
+     [
+      -0.8,
+      0.8
+     ]
+    ],
+    "names_sample": [
+     "wheel_velocity",
+     "lift_position",
+     "fork_position"
+    ]
+   },
+   "observations": {
+    "env_keys": [
+     "camera_sampling",
+     "encoders",
+     "evaluator_truth",
+     "repeat_observe"
+    ],
+    "cameras": 6,
+    "camera_models": [
+     "rgb"
+    ]
+   },
+   "criteria": {
+    "evaluation_parameter_keys": [],
+    "success_condition_ids": [
+     "delivered",
+     "stable",
+     "neighbors_unchanged",
+     "fork_safe"
+    ],
+    "prose_conditions": 0,
+    "threshold_basis": [
+     "design_estimate_pending_user"
+    ],
+    "holds_seconds": [
+     0,
+     2
+    ],
+    "tolerances_public_in_task_json": true,
+    "evaluator_file": "evaluation.py",
+    "evaluator_class": "RackEvaluation",
+    "evaluator_declared": null
+   },
+   "success_definition_text": null,
+   "bench_ready_declared": null,
+   "readiness_json": {
+    "schema_version": 3,
+    "policy_revision": "2026-10-29-deployment-closure-device",
+    "id": "E2216-T1000",
+    "revision": "bench-ready-r1",
+    "preparation_status": "ready",
+    "bench_ready": true,
+    "evaluation_status": "可评测",
+    "readiness": {
+     "asset_scene": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/asset_scene.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-10-30T03:38:41.375609+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "live"
+     },
+     "camera_contract": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/camera_contract.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-10-30T03:38:41.375609+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "live"
+     },
+     "env_contract": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/env_contract.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-10-30T03:38:41.375609+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "live"
+     },
+     "evaluator": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/evaluator.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-10-30T03:38:41.375609+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "live"
+     },
+     "evidence": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/evidence.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-10-30T03:38:41.375609+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "live"
+     },
+     "identity": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/identity.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-10-30T03:38:41.375609+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "live"
+     },
+     "input_lock": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/input_lock.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-11-10T03:28:29.783426+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "current_binding_verification_and_unchanged_deployment_reuse"
+     },
+     "physical_validation": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/physical_validation.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-10-30T03:38:41.375609+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "approximate_reuse"
+     },
+     "public_boundary": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/public_boundary.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-10-30T03:38:41.375609+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "live"
+     },
+     "same_path": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/same_path.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-10-30T03:38:41.375609+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "live"
+     },
+     "task_semantics": {
+      "status": "passed",
+      "evidence": [
+       {
+        "path": "tasks/E2216-T1000/bench/evidence/task_semantics.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "revision": "bench-ready-r1",
+      "checked_at": "2026-10-30T03:38:41.375609+00:00",
+      "limitations": [
+       "New GPU evidence is one initialization and one safe control tick; existing physical evidence remains a separate 123-second r8 engineering episode."
+      ],
+      "validation_mode": "live"
+     }
+    },
+    "changes_since_physical_evidence": [
+     {
+      "change": "approved text/budget and terminal neighbor semantics; formal paths/shared runtime and device recording",
+      "revalidated": true,
+      "scope": "20 CPU evaluator/classification checks, formal static reader checks, real isolated GPU lifecycle and approximate physical review"
+     },
+     {
+      "change": "2026-11-10 input lock repair for two current shared agent instruction files; Task/Env canonical lock references updated",
+      "revalidated": true,
+      "scope": "812 declared input bytes, identical Task/Env lock binding, current L1 preflight, unchanged task semantics/physical assets/code/cameras; original isolated GPU lifecycle remains reused"
+     }
+    ],
+    "blockers": [],
+    "next_skill": [],
+    "deployment_evidence": {
+     "path": "assets/check/benchmark-recovery-20261031/E2216-T1000/deployment-portable.json"
+    },
+    "publication": {
+     "status": "published",
+     "published_at": "2026-11-10T03:39:44.671831+00:00",
+     "record_id": "reczz28QJ7jJlglT",
+     "readback": "codex/rework/E2216-AutomatedRackStorage/20261110T023642Z/execution/evidence/T1000_publication.json",
+     "fields_verified": [
+      "Tasks状态",
+      "Bench-ready 状态",
+      "验证认领人",
+      "验证锁 ID",
+      "验证更新时间",
+      "验证备注"
+     ],
+     "repair_commit": "05599f6e23750a8ff4cb7ff924dea07961682293"
+    },
+    "current_time_budget_update": {
+     "applied_at": "2026-11-08T12:14:50.132353+00:00",
+     "simulation_seconds": 1800,
+     "wall_seconds": 21600,
+     "control_dt": 0.02,
+     "max_control_steps": 90000,
+     "category": "uniform_default",
+     "authority": "用户：按照建议进行修改，不用备份原配置；不用检查可完成性；不用做任何额外验证。",
+     "validation": "not_run_user_requested",
+     "feasibility": "not_run_user_requested",
+     "ready_status": "unchanged; no new admission or validation claimed"
+    },
+    "rework_delivery": {
+     "repair_id": "E2216-T1000-20261110-input-binding",
+     "checked_at": "2026-11-10T03:28:29.783426+00:00",
+     "status": "published",
+     "human_authorization": "用户：是（确认飞书回写、局部修复、必要验证、main交付及Ready恢复；不运行评测）",
+     "input_lock_sha256": "01c3b82ecf9a4fef68e4a9d782986be04c363e5108485e9bb90d3782891ae808",
+     "evidence": "codex/rework/E2216-AutomatedRackStorage/20261110T023642Z/execution/evidence/T1000_binding_verification.json",
+     "strict_check": "codex/rework/E2216-AutomatedRackStorage/20261110T023642Z/execution/evidence/E2216-T1000_strict_candidate_02.json",
+     "repair_commit": "05599f6e23750a8ff4cb7ff924dea07961682293",
+     "published_at": "2026-11-10T03:39:44.671831+00:00",
+     "readback": "codex/rework/E2216-AutomatedRackStorage/20261110T023642Z/execution/evidence/T1000_publication.json"
+    },
+    "publication_history": [
+     {
+      "status": "published",
+      "published_at": "2026-10-30T03:59:18.658513+00:00",
+      "record_id": "reczz28QJ7jJlglT",
+      "readback": "codex/tasks/bench-ready-e2215-e2216-20261030/publication/E2216-T1000-readback.json",
+      "fields_verified": [
+       "Tasks状态",
+       "Bench-ready 状态",
+       "验证认领人",
+       "验证锁 ID",
+       "验证更新时间",
+       "验证备注"
+      ]
+     }
+    ]
+   },
+   "qualification": {
+    "bench_ready": null
+   },
+   "agent_run_declared": {
+    "visual": "not_requested",
+    "physical": "passed"
+   },
+   "license_disclosure": false,
+   "checks_total": 29,
+   "checks_with_user_quote": 3,
+   "condition_l1": {
+    "model_mode": "correct",
+    "observation_faults": 0,
+    "execution_faults": 0,
+    "seed": 0,
+    "max_requests": 3000,
+    "run_kind": "development"
+   },
+   "admissions": {
+    "asset_scene": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "asset_dependency_closure",
+      "unchanged_licensed_physical_assets"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "camera_contract": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "camera_confirmation",
+      "two_declared_public_rgb_streams",
+      "actual_initial_and_action_endpoint_images"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "env_contract": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "l1_entry",
+      "shared_interface_conformance",
+      "nonzero_gpu_lifecycle",
+      "repeated_observe_and_invalid_action_zero_execution"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "evaluator": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "success_criteria_confirmation",
+      "terminal_boundary_checks_20",
+      "shared_failure_and_interrupted_classification"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "evidence": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "scoped_real_evidence_and_failed_start_preserved",
+      "no_model_rollout_no_full_physical_rerun"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "identity": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "task_identity_and_actual_entry",
+      "formal_task_scoped_scene_manifest"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "input_lock": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "formal_landing",
+      "isolated_deployment",
+      "actual_runtime_input_binding",
+      "current_shared_instruction_lock_repair"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "physical_validation": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "approximate_physical_evidence_review"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "public_boundary": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "actual_allowlisted_response_and_media",
+      "private_scene_truth_and_review_views_absent"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "same_path": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "shared_BaseTask_and_ExperimentSession",
+      "single_independent_RackEvaluation",
+      "current_runtime_bytes_equal_final_executed_snapshot"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "task_semantics": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "instruction_confirmation",
+      "time_budget_confirmation",
+      "actual_public_text_matches_approved_full_text"
+     ],
+     "checks_with_user_quote": 1
+    }
+   },
+   "confirmation": null,
+   "validation_stages": {
+    "T00": "passed_engineering_definition",
+    "T01": "current_user_confirmed_six_views",
+    "T02": "passed_real_native_contact_and_complete_engineering_episode",
+    "T03": "passed_physical_mode_current_video",
+    "T04": "passed_current_engineering_terminal_state_and_safety_retraction",
+    "Env": "implemented_shared_BaseTask_ExperimentSession"
+   },
+   "physical_review_mode": null,
+   "declared_limitations": [
+    "photo-informed research installation, non-OEM model",
+    "rigid strapped unit loads; stopped roller bed; no cardboard or flexible rope dynamics",
+    "sensors use ideal authored pinhole models; no hardware calibration",
+    "no agent run; physical evidence reviewed from original successful r8 engineering episode"
+   ],
+   "simulation_coupling": null,
+   "engineering_log_lines": 19,
+   "engineering_log_says_no_agent_run": false,
+   "task_json_sha256": "5d7807eba7681039bd160f3a5493a5824463859b9e7ae3cbf9c04078499ef25c",
+   "morphology_note": "aisle stacker crane"
+  },
+  {
+   "task_id": "E2213-T3000",
+   "public_id": "E037-T203",
+   "internal_task_id": "E2213-T3000",
+   "sibling_task_dirs": [],
+   "release_meta_domain": "Transport",
+   "release_meta_robot": "Combilift C4000 E",
+   "name": "ClampAndStoreLargePanel",
+   "schema": null,
+   "embodiment": "E2213-CombiliftMultidirectionalForklift",
+   "embodiment_revision": null,
+   "embodiment_identity_note": null,
+   "scene_id": "task-local:E2213-T3000",
+   "scene_name": "task-local:E2213-T3000",
+   "instruction_chars": 699,
+   "sim_limit_s": 1800,
+   "control_dt": null,
+   "max_control_steps": null,
+   "budgets": {
+    "simulation_seconds": 1800,
+    "wall_seconds": 21600,
+    "max_steps_per_action": 1000
+   },
+   "channels": {
+    "count": 11,
+    "kinds": [
+     "position",
+     "velocity"
+    ],
+    "units": [
+     "m",
+     "rad",
+     "rad/s"
+    ],
+    "has_effort_limit": false,
+    "sample_ranges": [
+     [
+      -1.5707963267948966,
+      1.5707963267948966
+     ],
+     [
+      -1.5707963267948966,
+      1.5707963267948966
+     ],
+     [
+      -13.68363448275862,
+      13.68363448275862
+     ]
+    ],
+    "names_sample": [
+     "front_left_steering",
+     "front_right_steering",
+     "front_right_roll"
+    ]
+   },
+   "observations": {
+    "env_keys": [],
+    "cameras": 4,
+    "camera_models": [
+     "rgb"
+    ]
+   },
+   "criteria": {
+    "evaluation_parameter_keys": [],
+    "success_condition_ids": [
+     "text_0",
+     "text_1",
+     "text_2",
+     "text_3",
+     "text_4",
+     "text_5",
+     "text_6"
+    ],
+    "prose_conditions": 7,
+    "threshold_basis": [],
+    "holds_seconds": [],
+    "tolerances_public_in_task_json": false,
+    "evaluator_file": "evaluation.py",
+    "evaluator_class": "Evaluation",
+    "evaluator_declared": null
+   },
+   "success_definition_text": null,
+   "bench_ready_declared": null,
+   "readiness_json": {
+    "schema_version": 3,
+    "policy_revision": "2026-10-29-deployment-closure-device",
+    "id": "E2213-T3000",
+    "revision": "bench-native-r01",
+    "preparation_status": "ready",
+    "bench_ready": true,
+    "evaluation_status": "可评测",
+    "readiness": {
+     "identity": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T04:51:04.374468+00:00",
+      "limitations": [],
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/identity.json",
+        "kind": "gate_receipt"
+       }
+      ]
+     },
+     "asset_scene": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T04:51:04.374468+00:00",
+      "limitations": [],
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/asset_scene.json",
+        "kind": "gate_receipt"
+       }
+      ]
+     },
+     "input_lock": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T04:51:04.374468+00:00",
+      "limitations": [],
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/input_lock.json",
+        "kind": "gate_receipt"
+       }
+      ]
+     },
+     "physical_validation": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T04:51:04.374468+00:00",
+      "limitations": [
+       "Engineering mass/inertia/friction/hydraulic estimates; not hardware certification.",
+       "Measured panel creep about12.7cm; no zero-slip or long-term-hold claim.",
+       "Transient wheel support gaps disclosed; warehouse interior only.",
+       "No new full physical or autonomous agent run."
+      ],
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/physical_validation.json",
+        "kind": "gate_receipt"
+       }
+      ]
+     },
+     "task_semantics": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T04:51:04.374468+00:00",
+      "limitations": [],
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/task_semantics.json",
+        "kind": "gate_receipt"
+       }
+      ]
+     },
+     "env_contract": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T04:51:04.374468+00:00",
+      "limitations": [],
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/env_contract.json",
+        "kind": "gate_receipt"
+       }
+      ]
+     },
+     "public_boundary": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T04:51:04.374468+00:00",
+      "limitations": [],
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/public_boundary.json",
+        "kind": "gate_receipt"
+       }
+      ]
+     },
+     "evaluator": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T04:51:04.374468+00:00",
+      "limitations": [],
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/evaluator.json",
+        "kind": "gate_receipt"
+       }
+      ]
+     },
+     "same_path": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T04:51:04.374468+00:00",
+      "limitations": [],
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/same_path.json",
+        "kind": "gate_receipt"
+       }
+      ]
+     },
+     "camera_contract": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T05:39:14.423721+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/camera_contract.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "Current native live images and physical parent alignment reused unchanged; this step saves explicit human confirmation and Camera compatibility storage, without a new render or integration."
+      ]
+     },
+     "evidence": {
+      "status": "passed",
+      "revision": "bench-native-r01",
+      "checked_at": "2026-10-30T04:51:04.374468+00:00",
+      "limitations": [],
+      "evidence": [
+       {
+        "path": "tasks/E2213-T3000/bench/evidence/evidence.json",
+        "kind": "gate_receipt"
+       }
+      ]
+     }
+    },
+    "resolved_model_gap": {
+     "issue": "Originalr7correctmodelomittedquickcoupler/twopins/independentclampjaw",
+     "status": "resolved",
+     "evidence": {
+      "path": "codex/tasks/bench-ready-e2213-e2217-20261030/E2213-T3000/public_model_cpu_ae03/receipt.json"
+     },
+     "current_live_binding": {
+      "path": "codex/tasks/bench-ready-e2213-e2217-20261030/E2213-T3000/deployment/checked03.json"
+     },
+     "history": "Originalchecked01/probe01 and model02attempt retained and not used for finalAE03currentdeployment."
+    },
+    "changes_since_physical_evidence": [
+     {
+      "change": "Portableformalinputs/sharedBaseTask+ExperimentSession and runtime device binding",
+      "revalidated": true,
+      "scope": "CurrentfinalAE03probe03one-tick0.01s lifecycle with currentclosure; prior100tickattempt retained only ashistory"
+     },
+     {
+      "change": "Userconfirmedfinal-state-only evaluator and1800sdefaultbudget",
+      "revalidated": true,
+      "scope": "Physicalapproximate review/staticcurrentevaluator audit;actualcomplete23583samplereplay"
+     },
+     {
+      "change": "Completecorrect-modepublicrobot/independenttools/sensorsmodel,77files134lockedinputs",
+      "revalidated": true,
+      "scope": "OriginaltaskUSDgeometryreview+CPUactualpublicendpoints+newisolatedprobe03modelmanifest/closure; dynamicsunchanged"
+     },
+     {
+      "change": "Uniform native camera AE exposure with uniqueTask owner;4K/sensor metadata refreshed",
+      "revalidated": true,
+      "scope": "ActualAEAPI readback+6realimages/currentCamera technicalchecks passed; no imagefilepostprocess/light/optical/physical changes"
+     },
+     {
+      "change": "UnifiednativefourRGB rig and4:3optics",
+      "revalidated": true,
+      "scope": "Technical actualinitial/finalpose/imagealignment; supplemental user camera approval now recorded in camera_contract evidence"
+     }
+    ],
+    "blockers": [],
+    "next_skill": [
+     "embodiverse-sync"
+    ],
+    "deployment_evidence": {
+     "path": "assets/check/benchmark-recovery-20261031/E2213-T3000/deployment-portable.json"
+    },
+    "publication": {
+     "status": "published",
+     "published_at": "2026-10-30T05:59:16.494979+00:00",
+     "record_id": "reczz28QmtRqbypc",
+     "verified_fields": [
+      "Tasks状态",
+      "Bench-ready 状态",
+      "验证锁 ID",
+      "验证更新时间",
+      "验证备注"
+     ],
+     "readback": {
+      "path": "codex/tasks/bench-ready-e2213-e2217-20261030/remote/publication-E2213-T3000/readback.json"
+     }
+    },
+    "camera_confirmation": {
+     "source": "current_conversation",
+     "user_quote": "可以，就这样",
+     "record": "codex/tasks/bench-ready-e2213-e2217-20261030/confirmed/uniform-four-camera-20261030T053428Z/confirmation.jsonl",
+     "scope": "Unified four public RGB rig, same installation across three forklift tasks; current actual six-view review per task."
+    },
+    "current_time_budget_update": {
+     "applied_at": "2026-11-08T12:14:50.132353+00:00",
+     "simulation_seconds": 1800,
+     "wall_seconds": 21600,
+     "control_dt": 0.01,
+     "max_control_steps": 180000,
+     "category": "uniform_default",
+     "authority": "用户：按照建议进行修改，不用备份原配置；不用检查可完成性；不用做任何额外验证。",
+     "validation": "not_run_user_requested",
+     "feasibility": "not_run_user_requested",
+     "ready_status": "unchanged; no new admission or validation claimed"
+    }
+   },
+   "qualification": {},
+   "agent_run_declared": null,
+   "license_disclosure": false,
+   "checks_total": 28,
+   "checks_with_user_quote": 3,
+   "condition_l1": {
+    "model_mode": "correct",
+    "observation_faults": 0,
+    "execution_faults": 0,
+    "seed": 0,
+    "max_requests": 2000,
+    "run_kind": "development"
+   },
+   "admissions": {
+    "asset_scene": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "asset_dependency_closure",
+      "source_physical_representation",
+      "public_model_geometry_binding"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "camera_contract": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "camera_confirmation",
+      "camera_inventory",
+      "rgb_only_640x480",
+      "isaac_render_of_confirmed_views",
+      "task_env_declarations_match",
+      "env_public_stream_frames"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "env_contract": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "l1_entry",
+      "shared_interface_conformance",
+      "nonzero_gpu_lifecycle",
+      "model_information_coverage"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "evaluator": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "success_criteria_confirmation",
+      "actual_terminal_semantics_review",
+      "shared_result_mapping"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "evidence": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "source_scope_failures_and_admission"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "identity": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "formal_task_local_identity"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "input_lock": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "formal_landing",
+      "isolated_deployment",
+      "actual_input_lock"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "physical_validation": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "approximate_physical_review"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "public_boundary": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "actual_public_projection",
+      "public_broker_scope",
+      "correct_model_public_service"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "same_path": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "single_class_session_evaluator"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "source_delivery_verification": {
+     "status": "passed_Task_engineering_validation",
+     "validation_mode": null,
+     "checks": [],
+     "checks_with_user_quote": 0
+    },
+    "source_engineering_checks": {
+     "status": "engineering_subchecks_only",
+     "validation_mode": null,
+     "checks": [],
+     "checks_with_user_quote": 0
+    },
+    "source_mounting_checks": {
+     "status": "independent_mounting_analysis",
+     "validation_mode": null,
+     "checks": [],
+     "checks_with_user_quote": 0
+    },
+    "source_physical_evaluation": {
+     "status": "passed_independent_task_criteria",
+     "validation_mode": null,
+     "checks": [],
+     "checks_with_user_quote": 0
+    },
+    "task_semantics": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "instruction_confirmation",
+      "time_budget_confirmation"
+     ],
+     "checks_with_user_quote": 1
+    }
+   },
+   "confirmation": null,
+   "validation_stages": {},
+   "physical_review_mode": null,
+   "declared_limitations": null,
+   "simulation_coupling": null,
+   "engineering_log_lines": 21,
+   "engineering_log_says_no_agent_run": false,
+   "task_json_sha256": "c5b44f8716628337e46ac6cd21d9f2100a02f60d000e58b22db64d28c0777ffa",
+   "morphology_note": "multidirectional forklift with a clamp"
+  },
+  {
+   "task_id": "E1206-T4000",
+   "public_id": "E008-T103",
+   "internal_task_id": "E1206-T4000",
+   "sibling_task_dirs": [],
+   "release_meta_domain": "Engineering",
+   "release_meta_robot": "Sphinx Hand",
+   "name": "PegAlignmentInsertion",
+   "schema": "0.12",
+   "embodiment": "E1206-SphinxHand",
+   "embodiment_revision": "physical-candidate-2",
+   "embodiment_identity_note": null,
+   "scene_id": "S0306",
+   "scene_name": null,
+   "instruction_chars": 109,
+   "sim_limit_s": 1800,
+   "control_dt": null,
+   "max_control_steps": null,
+   "budgets": {
+    "simulation_seconds": 1800,
+    "wall_seconds": 21600
+   },
+   "channels": {
+    "count": 13,
+    "kinds": [
+     "position"
+    ],
+    "units": [
+     "rad"
+    ],
+    "has_effort_limit": true,
+    "sample_ranges": [
+     [
+      -2.897300087848498,
+      2.897300087848498
+     ],
+     [
+      -1.762799988219413,
+      1.762799988219413
+     ],
+     [
+      -2.897300087848498,
+      2.897300087848498
+     ]
+    ],
+    "names_sample": [
+     "panda_joint1",
+     "panda_joint2",
+     "panda_joint3"
+    ]
+   },
+   "observations": {
+    "env_keys": [],
+    "cameras": 2,
+    "camera_models": [
+     "rgb"
+    ]
+   },
+   "criteria": {
+    "evaluation_parameter_keys": [],
+    "success_condition_ids": [
+     "inserted_depth",
+     "flat_orientation",
+     "axis_tilt",
+     "actual_profile_clearance",
+     "grasp_contacts",
+     "force_limit",
+     "stable_hold"
+    ],
+    "prose_conditions": 0,
+    "threshold_basis": [],
+    "holds_seconds": [],
+    "tolerances_public_in_task_json": false,
+    "evaluator_file": "evaluation.py",
+    "evaluator_class": "InsertionEvaluation",
+    "evaluator_declared": null
+   },
+   "success_definition_text": null,
+   "bench_ready_declared": null,
+   "readiness_json": {
+    "schema_version": 3,
+    "id": "E1206-T4000",
+    "revision": "r2-bench-review",
+    "preparation_status": "ready",
+    "bench_ready": true,
+    "evaluation_status": "可评测",
+    "policy_revision": "2026-10-29-deployment-closure-device",
+    "readiness": {
+     "identity": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/identity.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "asset_scene": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/asset_scene.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "task_semantics": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/task_semantics.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "input_lock": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/input_lock.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "physical_validation": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/physical_validation.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "No new full physical trajectory; original 17 s engineering run reused; rigid-contact silicone approximation and estimated materials remain."
+      ]
+     },
+     "camera_contract": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/camera_contract.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "env_contract": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/env_contract.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "Short legal act covers one control step (0.008 s), not a full solution or maximum-size 1000-step request."
+      ]
+     },
+     "public_boundary": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/public_boundary.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "evaluator": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/evaluator.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "Success/timeout/surrender/interruption branches reviewed statically; no newly integrated four-endpoint simulation."
+      ]
+     },
+     "same_path": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/same_path.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "evidence": {
+      "status": "passed",
+      "revision": "r2-bench-review",
+      "checked_at": "2026-11-01T17:22:36.431560+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E1206-T4000/bench/evidence/evidence.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     }
+    },
+    "deployment_evidence": {
+     "path": "assets/check/E1206-T4000/r2-20261102-admission/deployment-final.json",
+     "kind": "deployment_report"
+    },
+    "changes_since_physical_evidence": [
+     {
+      "description": "Approved description/budget and diagnostic-only scorer update, fixed additional camera, device routing and private worker auditing.",
+      "revalidated": true,
+      "evidence": [
+       {
+        "path": "assets/check/E1206-T4000/r2-20261102-admission/supporting/contract-reader-check.json",
+        "kind": "artifact"
+       },
+       {
+        "path": "assets/check/E1206-T4000/r2-20261102-admission/supporting/evaluator-replay.json",
+        "kind": "artifact"
+       },
+       {
+        "path": "assets/check/E1206-T4000/r2-20261102-admission/deployment-final.json",
+        "kind": "artifact"
+       }
+      ]
+     }
+    ],
+    "blockers": [],
+    "next_skill": [],
+    "publication": {
+     "status": "published",
+     "published_at": "2026-11-01T17:28:05.024304+00:00",
+     "record_id": "reczz28SeZt8aEDU",
+     "revision": "r2-bench-review",
+     "readback_verified": true
+    },
+    "current_time_budget_update": {
+     "applied_at": "2026-11-08T12:14:50.132353+00:00",
+     "simulation_seconds": 1800,
+     "wall_seconds": 21600,
+     "control_dt": 0.008,
+     "max_control_steps": 225000,
+     "category": "uniform_default",
+     "authority": "用户：按照建议进行修改，不用备份原配置；不用检查可完成性；不用做任何额外验证。",
+     "validation": "not_run_user_requested",
+     "feasibility": "not_run_user_requested",
+     "ready_status": "unchanged; no new admission or validation claimed"
+    }
+   },
+   "qualification": {},
+   "agent_run_declared": null,
+   "license_disclosure": false,
+   "checks_total": 24,
+   "checks_with_user_quote": 3,
+   "condition_l1": {
+    "model_mode": "correct",
+    "observation_faults": 0,
+    "execution_faults": 0,
+    "seed": 0,
+    "max_requests": 20000,
+    "run_kind": "development"
+   },
+   "admissions": {
+    "asset_scene": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "asset_dependency_closure",
+      "license_scale_collision_semantics",
+      "natural_scene_visual_review"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "camera_contract": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "camera_confirmation",
+      "actual_public_streams"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "env_contract": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "l1_entry",
+      "shared_interface_conformance",
+      "reset_repeatability",
+      "nonzero_gpu_lifecycle"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "evaluator": {
+     "status": "passed",
+     "validation_mode": "approximate_reuse",
+     "checks": [
+      "success_criteria_confirmation",
+      "terminal_reader_and_mapping"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "evidence": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "receipt_and_artifact_integrity"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "identity": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "registered_task_identity",
+      "actual_entrypoint"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "input_lock": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "formal_landing",
+      "isolated_deployment",
+      "current_input_lock"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "physical_validation": {
+     "status": "passed",
+     "validation_mode": "approximate_reuse",
+     "checks": [
+      "roughly_equivalent_physical_review"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "public_boundary": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "public_projection",
+      "reject_without_integration"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "same_path": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "shared_broker_and_evaluator"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "task_semantics": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "instruction_confirmation",
+      "time_budget_confirmation",
+      "public_object_referents"
+     ],
+     "checks_with_user_quote": 1
+    }
+   },
+   "confirmation": null,
+   "validation_stages": {
+    "level": "formal_L1_entry_verified",
+    "scope": "Task1/2/3/4/A and realformalExperimentSessioninitialbinding; no agent or Bench-ready",
+    "checks": {
+     "task_specification": "passed",
+     "observation_samples": "passed",
+     "camera_previews": "passed",
+     "task_assets": "passed",
+     "scene_review": "passed",
+     "composition": "passed",
+     "embodiment_loaded": "passed",
+     "robot_holding": "passed",
+     "initial_state": "passed",
+     "position_control": "passed",
+     "object_trajectories": "not_applicable_no_object_driver",
+     "physics_validity": "passed",
+     "tool_interaction": "passed",
+     "robot_collision": "passed",
+     "workspace_reachability": "passed",
+     "task_animation": "not_applicable_physical_mode",
+     "video": "passed",
+     "robot_feasibility": "passed",
+     "interface": "passed",
+     "evaluator": "passed",
+     "engineering_checks": "passed",
+     "evidence_review": "passed",
+     "visual_check": "passed",
+     "camera_montage": "passed"
+    },
+    "latest_run": "codex/tasks/E1206-T4000/20261031T000000Z/evidence/formal-runner-20261030T183307Z",
+    "evidence": [
+     "codex/tasks/E1206-T4000/20261031T000000Z/physical/load-prefix-20261030T181725Z/physical-review.json",
+     "codex/tasks/E1206-T4000/20261031T000000Z/evidence/A-result.json",
+     "codex/tasks/E1206-T4000/20261031T000000Z/evidence/formal-runner-20261030T183307Z/formal-load-result.json"
+    ],
+    "mode_results": {
+     "visual": {
+      "status": "not_run",
+      "input_sha256": null,
+      "entrypoint": null,
+      "run": null,
+      "evidence": []
+     },
+     "physical": {
+      "status": "passed",
+      "input_sha256": null,
+      "entrypoint": "codex/tasks/E1206-T4000/20261031T000000Z/dev/probe.py",
+      "run": "codex/tasks/E1206-T4000/20261031T000000Z/physical/load-prefix-20261030T181725Z",
+      "evidence": [
+       "codex/tasks/E1206-T4000/20261031T000000Z/physical/load-prefix-20261030T181725Z/physical-review.json"
+      ]
+     }
+    }
+   },
+   "physical_review_mode": null,
+   "declared_limitations": [
+    "Project-authored nominal D6 coupon and fixture; material densities/inertias are engineering estimates, not calibrated manufacturing data.",
+    "Rigid contact approximates silicone compliance; no soft-body material model.",
+    "Force ceiling10N is conservative teaching-fixture operating limit; no actual force sensor calibration or hardware assembly fastener validation.",
+    "No agent rollout or Bench-ready validation is implied.",
+    "Public arm torque channels are ideal simulated actuator output measurements, not calibrated motor currents or a direct contact-truth wrench sensor. Hardware basis: official libfranka tau_J interface; electrical dynamics, sensor noise and calibration are not modeled.",
+    "Physical run is a single representative engineering solution, not the registered optional20trial statistical study or an agent rollout."
+   ],
+   "simulation_coupling": null,
+   "engineering_log_lines": 26,
+   "engineering_log_says_no_agent_run": false,
+   "task_json_sha256": "149f0da2aaf5073ba1f524216b5c016a607c79c155d1aa257d323cbd3cd6ae9b",
+   "morphology_note": "three-finger spherical parallel hand"
+  },
+  {
+   "task_id": "E2115-T1000",
+   "public_id": "E030-T101",
+   "internal_task_id": "E2115-T1000",
+   "sibling_task_dirs": [],
+   "release_meta_domain": "Engineering",
+   "release_meta_robot": "Schmidt Servo Press616",
+   "name": "PressFitBearing",
+   "schema": null,
+   "embodiment": null,
+   "embodiment_revision": null,
+   "embodiment_identity_note": null,
+   "scene_id": null,
+   "scene_name": null,
+   "instruction_chars": 409,
+   "sim_limit_s": 1800,
+   "control_dt": null,
+   "max_control_steps": 108000,
+   "budgets": {
+    "simulation_seconds": 1800,
+    "wall_seconds": 21600,
+    "max_control_steps": 108000
+   },
+   "channels": {
+    "count": 3,
+    "kinds": [
+     "position"
+    ],
+    "units": [
+     "m"
+    ],
+    "has_effort_limit": false,
+    "sample_ranges": [
+     [
+      0.0,
+      0.2
+     ],
+     [
+      0.0,
+      0.045
+     ],
+     [
+      0.0,
+      0.045
+     ]
+    ],
+    "names_sample": [
+     "press_ram",
+     "clamp_left",
+     "clamp_right"
+    ]
+   },
+   "observations": {
+    "env_keys": [],
+    "cameras": 0,
+    "camera_models": []
+   },
+   "criteria": {
+    "evaluation_parameter_keys": [
+     "depth_tolerance",
+     "force_limit_N",
+     "hold_s",
+     "radial_tolerance",
+     "simulation_seconds",
+     "stroke_limit_m",
+     "tilt_limit_deg"
+    ],
+    "success_condition_ids": [],
+    "prose_conditions": 0,
+    "threshold_basis": [],
+    "holds_seconds": [],
+    "tolerances_public_in_task_json": true,
+    "evaluator_file": "evaluation.py",
+    "evaluator_class": "PressFitEvaluation",
+    "evaluator_declared": null
+   },
+   "success_definition_text": "task.json#criteria (confirmed current terminal semantics); peak force/stroke diagnostic only",
+   "bench_ready_declared": false,
+   "readiness_json": {
+    "schema_version": 3,
+    "policy_revision": "2026-10-29-deployment-closure-device",
+    "id": "E2115-T1000",
+    "revision": "rework-plc-r2",
+    "preparation_status": "ready",
+    "bench_ready": true,
+    "evaluation_status": "可评测",
+    "readiness": {
+     "identity": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/identity.json",
+        "sha256": "41358fd198085d6f4ff7470125f7d8af8cecb991911d62b85e0ac0747c00a137",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "asset_scene": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/asset_scene.json",
+        "sha256": "e9994a915610f5d511d8c17bdcfae4bb3cdbba36bfeed51fca986016b63f8e88",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "task_semantics": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/task_semantics.json",
+        "sha256": "d25452bdda9df93a325978d1f504d812b7249d99fad5e2023e06bdcf298f41b6",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "input_lock": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/input_lock.json",
+        "sha256": "33fdc7651d2a6803cf5517965db1b273d6d1a078f4b3e3308e7abfd2af060be1",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "physical_validation": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/physical_validation.json",
+        "sha256": "51bfda5872bb29090c77b124c415e8a689dccbc11422f01e549ef1676f380350",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "Engineering small-strain POM model, not an OEM process calibration.",
+       "No plasticity, creep, heat or long-duration material validation; 1800s is episode ceiling.",
+       "30Hz recorded predicate re-evaluation is not per-control-tick new physical evidence.",
+       "Native contact residual remains; source complete physical not rerun."
+      ]
+     },
+     "camera_contract": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/camera_contract.json",
+        "sha256": "b633cb091d4554a53ed776d9d09e698244f961a7077f0d7e1cbc9bd2d219f1ee",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "env_contract": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/env_contract.json",
+        "sha256": "fc451538051dd7b357a89ca5c3af4a6211d81b2b3fcc4476b6a64673f1bcb933",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "public_boundary": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/public_boundary.json",
+        "sha256": "0cc785a09a40856b7738a51951c12d6fe33ee928aea37467ab7b9f4fb1c54503",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "evaluator": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/evaluator.json",
+        "sha256": "e7efefd00325bc874fe96dbaedea046af9ebfecc4848005dccb5f7b1c61b02c9",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "same_path": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/same_path.json",
+        "sha256": "db76037ae3860250324f477ed1f6afebd5c5a537249068d00a805db182572c1d",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     },
+     "evidence": {
+      "status": "passed",
+      "revision": "rework-plc-r2",
+      "checked_at": "2026-11-10T13:08:55.744592+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E2115-T1000/bench/gates/evidence.json",
+        "sha256": "7e150ac5b54b5ddaea6dfdad53b278cc514fd02dccaf9586c54d219d01502443",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": []
+     }
+    },
+    "changes_since_physical_evidence": [
+     {
+      "change": "Task root moved to canonical tasks/assets; explicit allocated device and owned RGB worker lifecycle/audit.",
+      "revalidated": true,
+      "scope": "CPU regression + approximate review; affected runtime via separate deployment evidence"
+     },
+     {
+      "change": "Evaluator now terminal-only, with confirmed 1800/21600 budgets and current full-text instruction.",
+      "revalidated": true,
+      "scope": "CPU regression + approximate review; affected runtime via separate deployment evidence"
+     },
+     {
+      "change": "Current shared BaseTask/API source copied into isolated snapshot; no old framework equivalence claim.",
+      "revalidated": true,
+      "scope": "CPU regression + approximate review; affected runtime via separate deployment evidence"
+     },
+     {
+      "change": "Task-private typed interlock feedback, safe ram-only retraction and PLC/servo reference consistency.",
+      "revalidated": true,
+      "scope": "26 CPU checks plus actual 0.4s Newton GPU gate/hold/clamp mechanism; original full physical and RGB deployment reused for unchanged portions."
+     },
+     {
+      "change": "Measured-stroke guard for reference-lag ram retraction; unchanged 1e-10m position comparison tolerance.",
+      "revalidated": true,
+      "scope": "CPU before/after/original-PLC counterexample, safe targets and historical GLM recovery; previous actual gate/hold/clamp mechanism evidence reused because it does not enter this exception."
+     }
+    ],
+    "blockers": [],
+    "next_skill": [],
+    "license_disclosure": {
+     "status": "unverified",
+     "handling": "explicit_user_nonblocking_instruction",
+     "public_redistribution_authorized": false
+    },
+    "deployment_evidence": {
+     "path": "codex/acceptance-archive/derived/E2115-T1000/20261130-historical/current-reviewed-deployment.json",
+     "sha256": "89f23434531aee29aeacf2f820944b8269ee531b7a9bdd14b0dfd735eb2b59ef"
+    },
+    "publication": {
+     "status": "pending_root_review_main_sync_and_remote_publication",
+     "previous_revision": "bench-migration-r1",
+     "claim": {
+      "path": "codex/rework/e2113_e2114_e2115_20261110/E2115-T1000-claim.json"
+     }
+    },
+    "current_time_budget_update": {
+     "applied_at": "2026-11-08T12:14:50.132353+00:00",
+     "simulation_seconds": 1800,
+     "wall_seconds": 21600,
+     "control_dt": 0.016666666666666666,
+     "max_control_steps": 108000,
+     "category": "uniform_default",
+     "authority": "用户：按照建议进行修改，不用备份原配置；不用检查可完成性；不用做任何额外验证。",
+     "validation": "not_run_user_requested",
+     "feasibility": "not_run_user_requested",
+     "ready_status": "unchanged; no new admission or validation claimed"
+    }
+   },
+   "qualification": {
+    "interface": "original_isolated_lifecycle_reused_with_current_interlock_CPU_regression",
+    "mechanism_A": "original_full_physical_reused_with_current_targeted_GPU_control_check",
+    "agent": "not_run_this_rework",
+    "bench_ready": false
+   },
+   "agent_run_declared": "not_run_this_rework",
+   "license_disclosure": true,
+   "checks_total": 31,
+   "checks_with_user_quote": 4,
+   "condition_l1": {
+    "model_mode": null,
+    "observation_faults": 0,
+    "execution_faults": 0,
+    "seed": null,
+    "max_requests": null,
+    "run_kind": null
+   },
+   "admissions": {
+    "rework-interlocks-20261110": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [],
+     "checks_with_user_quote": 0
+    },
+    "asset_scene": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "runtime_asset_closure",
+      "license_disclosure",
+      "asset_dependency_closure",
+      "current_deployment_mechanism_compatibility"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "camera_contract": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "camera_confirmation"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "env_contract": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "l1_entry",
+      "shared_interface_conformance",
+      "nonzero_gpu_lifecycle",
+      "interlock_control_path_regression",
+      "current_deployment_mechanism_compatibility",
+      "measured_nonadvancing_retraction_guard"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "evaluator": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "success_criteria_confirmation",
+      "criteria_boundary_regression"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "evidence": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "source_and_current_evidence_preserved",
+      "rework_history_preserved"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "identity": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "registered_id_and_owner_lock",
+      "current_authorized_rework_identity"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "input_lock": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "formal_landing",
+      "isolated_deployment",
+      "current_runtime_input_verification",
+      "current_deployment_mechanism_compatibility"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "physical_validation": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "approximate_physical_reuse",
+      "targeted_PLC_hold_recovery",
+      "measured_nonadvancing_retraction_guard"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "public_boundary": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "explicit_public_projection",
+      "safe_interlock_public_projection",
+      "measured_nonadvancing_retraction_guard"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "same_path": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "one_public_lifecycle",
+      "recoverable_midchunk_same_path"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "task_semantics": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "instruction_confirmation",
+      "time_budget_confirmation"
+     ],
+     "checks_with_user_quote": 2
+    }
+   },
+   "confirmation": null,
+   "validation_stages": {},
+   "physical_review_mode": null,
+   "declared_limitations": null,
+   "simulation_coupling": null,
+   "engineering_log_lines": 11,
+   "engineering_log_says_no_agent_run": false,
+   "task_json_sha256": "678ca34103aeea60a32e5ff6c2ed64e89cf39e3c2cc3c7733000a0ef094765e4",
+   "morphology_note": "vertical servo press"
+  },
+  {
+   "task_id": "E5402-T3000",
+   "public_id": "E020-T102",
+   "internal_task_id": "E5402-T3000",
+   "sibling_task_dirs": [
+    "E5402-T1000"
+   ],
+   "release_meta_domain": "Engineering",
+   "release_meta_robot": "Phantom X Hexapod",
+   "name": "CrossGap",
+   "schema": "0.7",
+   "embodiment": "E5402-Hexapod",
+   "embodiment_revision": "1.0-source-rigid",
+   "embodiment_identity_note": null,
+   "scene_id": "S0930",
+   "scene_name": null,
+   "instruction_chars": 372,
+   "sim_limit_s": 1800,
+   "control_dt": null,
+   "max_control_steps": 90000,
+   "budgets": {
+    "simulation_seconds": 1800,
+    "wall_seconds": 21600,
+    "max_control_steps": 90000,
+    "max_steps_per_action": 100
+   },
+   "channels": {
+    "count": 20,
+    "kinds": [
+     "position"
+    ],
+    "units": [
+     "rad"
+    ],
+    "has_effort_limit": false,
+    "sample_ranges": [
+     [
+      -2.6179939,
+      2.6179939
+     ],
+     [
+      -2.6179939,
+      2.6179939
+     ],
+     [
+      -2.6179939,
+      2.6179939
+     ]
+    ],
+    "names_sample": [
+     "j_c1_rf",
+     "j_thigh_rf",
+     "j_tibia_rf"
+    ]
+   },
+   "observations": {
+    "env_keys": [],
+    "cameras": 1,
+    "camera_models": [
+     "rgb"
+    ]
+   },
+   "criteria": {
+    "evaluation_parameter_keys": [
+     "angular_speed_rad_s",
+     "body_clearance_m",
+     "bottom_contact_distance_m",
+     "distal_toe_radius_m",
+     "effort_limit_nm",
+     "fall_base_height_m",
+     "far_edge_m",
+     "far_end_m",
+     "half_width_m",
+     "hold_s",
+     "linear_speed_m_s",
+     "loaded_contact_distance_m",
+     "loaded_contact_normal_n",
+     "maximum_time_s",
+     "tilt_rad"
+    ],
+    "success_condition_ids": [
+     "whole_robot_across",
+     "far_support",
+     "stopped_linear",
+     "stopped_angular",
+     "stable_tilt"
+    ],
+    "prose_conditions": 0,
+    "threshold_basis": [
+     "explicit user success confirmation2026-10-30; numeric owner task.json#criteria"
+    ],
+    "holds_seconds": [
+     2
+    ],
+    "tolerances_public_in_task_json": true,
+    "evaluator_file": "evaluation.py",
+    "evaluator_class": "CrossGapEvaluation",
+    "evaluator_declared": null
+   },
+   "success_definition_text": null,
+   "bench_ready_declared": null,
+   "readiness_json": {
+    "schema_version": 3,
+    "policy_revision": "2026-10-29-deployment-closure-device",
+    "id": "E5402-T3000",
+    "revision": "3.1-crossgap-ptz-rgb-final",
+    "preparation_status": "ready",
+    "bench_ready": true,
+    "evaluation_status": "可评测",
+    "readiness": {
+     "identity": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/identity.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [],
+      "validation_mode": "static_reuse"
+     },
+     "asset_scene": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/asset_scene.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "Independent S0930 Scene fullvalidation and sourceBlender rebuild are not_run; same tasksourceUSD geometry retained."
+      ],
+      "validation_mode": "static_reuse"
+     },
+     "task_semantics": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/task_semantics.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [],
+      "validation_mode": "static_reuse"
+     },
+     "input_lock": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/input_lock.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [],
+      "validation_mode": "live"
+     },
+     "physical_validation": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/physical_validation.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "No new complete robot physical or agent episode; original physical12/visual08 reused approximately.",
+       "Current gimbal replaces100g fixed hardware with177g estimated assembly; whole237sloadedroute not remeasured.",
+       "Current actualmicroprobe spans.2s/200native1mssteps and10controlticks; longruntime and broadroutecamera coverage not newly tested.",
+       "Independent S0930 Scene fullvalidation and sourceBlender rebuild are not_run; same tasksourceUSD geometry retained."
+      ],
+      "validation_mode": "approximate_reuse"
+     },
+     "camera_contract": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/camera_contract.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "Current actualmicroprobe spans.2s/200native1mssteps and10controlticks; longruntime and broadroutecamera coverage not newly tested."
+      ],
+      "validation_mode": "live"
+     },
+     "env_contract": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/env_contract.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "No new complete robot physical or agent episode; original physical12/visual08 reused approximately.",
+       "Current actualmicroprobe spans.2s/200native1mssteps and10controlticks; longruntime and broadroutecamera coverage not newly tested."
+      ],
+      "validation_mode": "live"
+     },
+     "public_boundary": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/public_boundary.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "OnlyL1correctmode run; no additionalinformationconditionclaimed"
+      ],
+      "validation_mode": "live"
+     },
+     "evaluator": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/evaluator.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "CPUterminalfixturesplusboundedactualruntime; no newfullterminalphysics matrix"
+      ],
+      "validation_mode": "static_reuse"
+     },
+     "same_path": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/same_path.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [],
+      "validation_mode": "static_reuse"
+     },
+     "evidence": {
+      "status": "passed",
+      "revision": "3.1-crossgap-ptz-rgb-final",
+      "checked_at": "2026-10-30T14:36:01.665934+00:00",
+      "evidence": [
+       {
+        "path": "tasks/E5402-T3000/bench/evidence/evidence.json",
+        "kind": "gate_receipt"
+       }
+      ],
+      "limitations": [
+       "No new complete robot physical or agent episode; original physical12/visual08 reused approximately.",
+       "Current gimbal replaces100g fixed hardware with177g estimated assembly; whole237sloadedroute not remeasured.",
+       "Current actualmicroprobe spans.2s/200native1mssteps and10controlticks; longruntime and broadroutecamera coverage not newly tested.",
+       "Independent S0930 Scene fullvalidation and sourceBlender rebuild are not_run; same tasksourceUSD geometry retained."
+      ],
+      "validation_mode": "static_reuse"
+     }
+    },
+    "changes_since_physical_evidence": [
+     {
+      "change": "100gfixedcamera replacedby177gpan/tiltassemblywith2finitePDchannels",
+      "revalidated": true,
+      "scope": "Approximateoriginalfullphysicalreview;CPUgeometry/criterionchecks;current.2snative20channelRGBmicrolifecycle"
+     },
+     {
+      "change": "640x480RGB-onlycamera_0andactualnativeencodertracking",
+      "revalidated": true,
+      "scope": "Approximateoriginalfullphysicalreview;CPUgeometry/criterionchecks;current.2snative20channelRGBmicrolifecycle"
+     },
+     {
+      "change": "CommonBaseTask/ExperimentSession wrappingandnativeevery-substepGPUcriterion;noengineeringphasegate",
+      "revalidated": true,
+      "scope": "Approximateoriginalfullphysicalreview;CPUgeometry/criterionchecks;current.2snative20channelRGBmicrolifecycle"
+     },
+     {
+      "change": "Default600→1800simseconds/21600wall;currentexclusivecanonicalinputs",
+      "revalidated": true,
+      "scope": "Approximateoriginalfullphysicalreview;CPUgeometry/criterionchecks;current.2snative20channelRGBmicrolifecycle"
+     },
+     {
+      "change": "Source support boolean near_mask==0 and far_mask!=0 is completed to the approved final-only far-surface requirement: other static effective toe support must be0; not an immediate failure and recoverable",
+      "revalidated": true,
+      "scope": "Approximateoriginalfullphysicalreview;CPUgeometry/criterionchecks;current.2snative20channelRGBmicrolifecycle"
+     }
+    ],
+    "blockers": [],
+    "next_skill": [],
+    "deployment_evidence": {
+     "path": "assets/check/benchmark-recovery-20261031/E5402-T3000/deployment-portable.json"
+    },
+    "publication": {
+     "status": "passed",
+     "published_at": "2026-10-30T14:39:07.034469+00:00",
+     "record_id": "reczz28MwVKoqzXt",
+     "readback": "codex/tasks/bench-ready-e5308-e5309-e5402-20261030/feishu/E5402-T3000-publication-20261030T143902Z-readback.json",
+     "fields": {
+      "Tasks状态": "已有L1评测入口",
+      "Bench-ready 状态": "验证通过"
+     }
+    },
+    "current_time_budget_update": {
+     "applied_at": "2026-11-08T12:14:50.132353+00:00",
+     "simulation_seconds": 1800,
+     "wall_seconds": 21600,
+     "control_dt": 0.02,
+     "max_control_steps": 90000,
+     "category": "uniform_default",
+     "authority": "用户：按照建议进行修改，不用备份原配置；不用检查可完成性；不用做任何额外验证。",
+     "validation": "not_run_user_requested",
+     "feasibility": "not_run_user_requested",
+     "ready_status": "unchanged; no new admission or validation claimed"
+    }
+   },
+   "qualification": {},
+   "agent_run_declared": null,
+   "license_disclosure": false,
+   "checks_total": 29,
+   "checks_with_user_quote": 3,
+   "condition_l1": {
+    "model_mode": "correct",
+    "observation_faults": 0,
+    "execution_faults": 0,
+    "seed": 0,
+    "max_requests": 92000,
+    "run_kind": "development"
+   },
+   "admissions": {
+    "asset_scene": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "asset_dependency_closure",
+      "source_geometry_unchanged",
+      "license_and_natural_scene"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "camera_contract": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "camera_confirmation",
+      "runtime_rgb_and_native_pose",
+      "actual_image_review"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "env_contract": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "l1_entry",
+      "shared_interface_conformance",
+      "nonzero_gpu_lifecycle"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "evaluator": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "success_criteria_confirmation",
+      "native_substep_criterion",
+      "priority_and_boundaries"
+     ],
+     "checks_with_user_quote": 1
+    },
+    "evidence": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "scoped_evidence_and_failure_history",
+      "no_fullrun_or_agent_claim"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "identity": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "canonical_identity_entrypoint",
+      "parent_scene_identity"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "input_lock": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "formal_landing",
+      "isolated_deployment",
+      "canonical_input_reader"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "physical_validation": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "rough_physical_correspondence",
+      "current_hardware_runtime",
+      "historical_terminal_geometry"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "public_boundary": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "brokered_sensor_model_boundary",
+      "same_camera_whitelist"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "same_path": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "one_broker_evaluator_path",
+      "read_only_evaluation"
+     ],
+     "checks_with_user_quote": 0
+    },
+    "task_semantics": {
+     "status": "passed",
+     "validation_mode": null,
+     "checks": [
+      "instruction_confirmation",
+      "time_budget_confirmation",
+      "public_object_identification"
+     ],
+     "checks_with_user_quote": 1
+    }
+   },
+   "confirmation": null,
+   "validation_stages": {
+    "T00": "passed",
+    "T01": "passed",
+    "T02": "passed",
+    "T03": "passed",
+    "T04": "passed"
+   },
+   "physical_review_mode": null,
+   "declared_limitations": null,
+   "simulation_coupling": null,
+   "engineering_log_lines": 13,
+   "engineering_log_says_no_agent_run": false,
+   "task_json_sha256": "12ab2ea3a6d9499a88b3b723ee8c75b1ec0a2c56fce0c0c9ffdf5232c715c2e3",
+   "morphology_note": "six-legged walker"
+  }
+ ],
+ "aggregate": {
+  "shards": 6,
+  "channel_counts": [
+   3,
+   3,
+   11,
+   13,
+   20,
+   256
+  ],
+  "channel_count_span": [
+   3,
+   256
+  ],
+  "distinct_kind_sets": [
+   [
+    "position"
+   ],
+   [
+    "position",
+    "velocity"
+   ]
+  ],
+  "units_seen": [
+   "m",
+   "rad",
+   "rad/s"
+  ],
+  "admission_validation_modes": {
+   "static_reuse": 6,
+   "live": 3,
+   "approximate_reuse": 4,
+   "null": 59
+  },
+  "all_task_json_have_tolerances": false,
+  "non_oem_identity_notes": [
+   "Mecalux SCX photo-informed research approximation, not OEM CAD"
+  ],
+  "declared_limitations": {
+   "E040-T201": [
+    "photo-informed research installation, non-OEM model",
+    "rigid strapped unit loads; stopped roller bed; no cardboard or flexible rope dynamics",
+    "sensors use ideal authored pinhole models; no hardware calibration",
+    "no agent run; physical evidence reviewed from original successful r8 engineering episode"
+   ],
+   "E008-T103": [
+    "Project-authored nominal D6 coupon and fixture; material densities/inertias are engineering estimates, not calibrated manufacturing data.",
+    "Rigid contact approximates silicone compliance; no soft-body material model.",
+    "Force ceiling10N is conservative teaching-fixture operating limit; no actual force sensor calibration or hardware assembly fastener validation.",
+    "No agent rollout or Bench-ready validation is implied.",
+    "Public arm torque channels are ideal simulated actuator output measurements, not calibrated motor currents or a direct contact-truth wrench sensor. Hardware basis: official libfranka tau_J interface; electrical dynamics, sensor noise and calibration are not modeled.",
+    "Physical run is a single representative engineering solution, not the registered optional20trial statistical study or an agent rollout."
+   ]
+  },
+  "sim_limits": [
+   1800
+  ],
+  "control_dt": [
+   0.08
+  ],
+  "control_dt_missing_in_shard": 5,
+  "hold_seconds": [
+   0,
+   2
+  ],
+  "max_control_steps": [
+   22500,
+   90000,
+   108000
+  ],
+  "max_requests": [
+   2000,
+   3000,
+   20000,
+   92000
+  ],
+  "l1_condition_shapes": [
+   "{\"execution_faults\": 0, \"max_requests\": 2000, \"model_mode\": \"correct\", \"observation_faults\": 0, \"run_kind\": \"development\", \"seed\": 0}",
+   "{\"execution_faults\": 0, \"max_requests\": 20000, \"model_mode\": \"correct\", \"observation_faults\": 0, \"run_kind\": \"development\", \"seed\": 0}",
+   "{\"execution_faults\": 0, \"max_requests\": 3000, \"model_mode\": \"correct\", \"observation_faults\": 0, \"run_kind\": \"development\", \"seed\": 0}",
+   "{\"execution_faults\": 0, \"max_requests\": 92000, \"model_mode\": \"correct\", \"observation_faults\": 0, \"run_kind\": \"development\", \"seed\": 0}",
+   "{\"execution_faults\": 0, \"max_requests\": null, \"model_mode\": null, \"observation_faults\": 0, \"run_kind\": null, \"seed\": null}"
+  ],
+  "engineering_logs_without_agent_runs": 1,
+  "admission_gate_count": 72,
+  "checks_total": 159,
+  "checks_with_user_quote": 19,
+  "bench_ready_false": [
+   "E030-T101"
+  ],
+  "readiness_flags": {
+   "E135-T101": true,
+   "E040-T201": true,
+   "E037-T203": true,
+   "E008-T103": true,
+   "E030-T101": true,
+   "E020-T102": true
+  },
+  "criteria_not_in_task_json": [
+   "E037-T203",
+   "E008-T103"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "embodiverse:walkthrough": {
+    "file": "assets/embodiverse-episode-walkthrough.png",
+    "caption": "ArrayBot 一局的可观测面与裁决面（自绘）。上排是读接口、探针、规划、分组驱动、稳定保持、裁决的时序；中排说明每次动作只交付最后一帧观测，500 步动作是 40 秒开环区间；下排三栏列出交给智能体的接口、被扣掉的信息，以及每 tick 由私有验证器检查的五个谓词。"
+  },
+  "embodiverse:funnel": {
+    "file": "assets/embodiverse-denominator-funnel.png",
+    "caption": "同一句“任务数”在四个官方产物里指四件不同的事（自绘，横条按对数宽度）。1,000 任务没有公开清单；500 任务对应站点目录（143 具本体，138 具有任务）；100 任务对应发布表（1 任务/本体）；98 是今日 HF manifest，两项在 12-03/12-04 撤回；12 是扰动子集，任务身份从未公布。"
+  },
+  "embodiverse:resolvability": {
+    "file": "assets/embodiverse-resolvability.png",
+    "caption": "一任务一次采样时的统计可辨度（自绘）。左：10 个公布成功率与 Wilson 95% 区间；GPT-6.2 Astra 的 47.0% 没有榜面台账。右：扰动单格 7/12、4/12、3/12、2/12 的精确 95% 区间；单格 12 个样本，一次翻转就是 8.3 个百分点。"
+  },
+  "embodiverse:fault-injection": {
+    "file": "assets/embodiverse-fault-injection.png",
+    "caption": "扰动落在智能体与本体边界上的位置（自绘）。上：agent/harness、task harness、solver 与渲染三层，以及模型、观测、执行三类扰动的注入点；下：三类可在载荷里自报的签名（掉包/禁用的无效标记、延迟的采样步滞后、冻结的采样步停住）与七个只能靠交互统计的静默算子。"
+  },
+  "neso:trace": {
+    "file": "assets/episode-trace.png",
+    "caption": "sft-000001 的逐轮实测（自绘，数据来自 Neso-18K 第一条轨迹）。实线是回包里的末端高度，虚线是夹爪开度（0.079 米全开 → 0.004 米夹紧），底部条带是每个回包的成功布尔；五段阴影分开两次搬运与三次尝试，第 33 轮在夹持状态下翻真。"
+  },
+  "neso:layers": {
+    "file": "assets/closed-loop-layers.png",
+    "caption": "Neso 的五层闭环与频率（自绘）。左：0.2 米名义位移的位姿指令被五次多项式展开成 3.75 秒、75 个参考步加 5 步保持（正文那条实际是 0.162 米、3.04 秒、61+5 步）；右：策略决策的上限约 0.27 Hz（零推理延迟的纯运动时间；按 0.162 米算是 0.33 Hz），LIBERO 的 OSC 控制器 20 Hz、RoboDojo 的反馈路点 25 Hz，两层差约 60–95 倍。"
+  },
+  "neso:pipeline": {
+    "file": "assets/neso-fig3-pipeline.png",
+    "caption": "论文的训练流程图（引自原图）。五阶段：27B 的 Stage 1–3，4B 的 Stage 4–5；下方是子任务树课程与进度监督。图中的 +0.15/+0.30/−0.25/+0.30 是示意；按代码里的认证规则，松手一次的真实账面损失在 −0.2 到 −0.8 之间。"
+  },
+  "neso:corpus": {
+    "file": "assets/dataset-corpus.png",
+    "caption": "Neso-18K 的语料解剖（自绘，抽样 1,200 条）。左上：1,124 条全任务、38 条放置子任务、38 条抓取子任务，物体只有黑碗、目标只有盘子；右上：工具调用构成，只读观测只占 0.07%；左下：成功后 62.8% 立即停止、37.2% 再发一次调用被挡回；右下：语料每轮生成 262 token（中位 215）对论文评测画像的 450。"
+  },
+  "neso:tradeoff": {
+    "file": "assets/id-ood-tradeoff.png",
+    "caption": "4B 与 27B 的 ID/OOD 权衡（自绘，柱高为论文点估计，论文未给任何格子的 episode 数）。ID 71.6 对 70.6；同族扰动 63.6/59.2 对 67.8/68.2；Goal 26.6 对 30.4；Enhance L3（推理型目标）20 对 36；RoboDojo pickup 8.7 对 60.0，三任务均值 2.9 对 25.1。"
+  }
+}

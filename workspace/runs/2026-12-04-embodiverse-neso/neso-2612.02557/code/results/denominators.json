@@ -1,0 +1,551 @@
+{
+  "libero": {
+    "spatial": {
+      "pi05": {
+        "percent": 98.2,
+        "admits_500": true,
+        "smallest_admissible_N": 55,
+        "n_admissible_denominators": 1499
+      },
+      "fastwam": {
+        "percent": 96.6,
+        "admits_500": true,
+        "smallest_admissible_N": 58,
+        "n_admissible_denominators": 1507
+      },
+      "gpt6": {
+        "percent": 82.6,
+        "admits_500": true,
+        "smallest_admissible_N": 69,
+        "n_admissible_denominators": 1501
+      },
+      "dsv41": {
+        "percent": 6.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1499
+      },
+      "qwen4b": {
+        "percent": 0.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1951
+      },
+      "qwen27b": {
+        "percent": 0.2,
+        "admits_500": true,
+        "smallest_admissible_N": 401,
+        "n_admissible_denominators": 1466
+      },
+      "neso4b": {
+        "percent": 71.6,
+        "admits_500": true,
+        "smallest_admissible_N": 67,
+        "n_admissible_denominators": 1499
+      },
+      "neso27b": {
+        "percent": 70.6,
+        "admits_500": true,
+        "smallest_admissible_N": 51,
+        "n_admissible_denominators": 1501
+      }
+    },
+    "spatial_plus": {
+      "pi05": {
+        "percent": 89.4,
+        "admits_500": true,
+        "smallest_admissible_N": 66,
+        "n_admissible_denominators": 1498
+      },
+      "fastwam": {
+        "percent": 71.3,
+        "admits_500": false,
+        "smallest_admissible_N": 87,
+        "n_admissible_denominators": 1493
+      },
+      "gpt6": {
+        "percent": 79.4,
+        "admits_500": true,
+        "smallest_admissible_N": 63,
+        "n_admissible_denominators": 1498
+      },
+      "dsv41": {
+        "percent": 10.1,
+        "admits_500": false,
+        "smallest_admissible_N": 69,
+        "n_admissible_denominators": 1501
+      },
+      "qwen4b": {
+        "percent": 0.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1951
+      },
+      "qwen27b": {
+        "percent": 1.0,
+        "admits_500": true,
+        "smallest_admissible_N": 96,
+        "n_admissible_denominators": 1500
+      },
+      "neso4b": {
+        "percent": 63.6,
+        "admits_500": true,
+        "smallest_admissible_N": 55,
+        "n_admissible_denominators": 1505
+      },
+      "neso27b": {
+        "percent": 67.8,
+        "admits_500": true,
+        "smallest_admissible_N": 59,
+        "n_admissible_denominators": 1498
+      }
+    },
+    "spatial_pro": {
+      "pi05": {
+        "percent": 68.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1500
+      },
+      "fastwam": {
+        "percent": 46.7,
+        "admits_500": false,
+        "smallest_admissible_N": 60,
+        "n_admissible_denominators": 1500
+      },
+      "gpt6": {
+        "percent": 93.6,
+        "admits_500": true,
+        "smallest_admissible_N": 78,
+        "n_admissible_denominators": 1488
+      },
+      "dsv41": {
+        "percent": 6.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1499
+      },
+      "qwen4b": {
+        "percent": 0.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1951
+      },
+      "qwen27b": {
+        "percent": 0.2,
+        "admits_500": true,
+        "smallest_admissible_N": 401,
+        "n_admissible_denominators": 1466
+      },
+      "neso4b": {
+        "percent": 59.2,
+        "admits_500": true,
+        "smallest_admissible_N": 71,
+        "n_admissible_denominators": 1497
+      },
+      "neso27b": {
+        "percent": 68.2,
+        "admits_500": true,
+        "smallest_admissible_N": 66,
+        "n_admissible_denominators": 1496
+      }
+    },
+    "goal": {
+      "pi05": {
+        "percent": 97.8,
+        "admits_500": true,
+        "smallest_admissible_N": 89,
+        "n_admissible_denominators": 1500
+      },
+      "fastwam": {
+        "percent": 94.7,
+        "admits_500": false,
+        "smallest_admissible_N": 57,
+        "n_admissible_denominators": 1501
+      },
+      "gpt6": {
+        "percent": 80.2,
+        "admits_500": true,
+        "smallest_admissible_N": 81,
+        "n_admissible_denominators": 1498
+      },
+      "dsv41": {
+        "percent": 22.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1505
+      },
+      "qwen4b": {
+        "percent": 0.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1951
+      },
+      "qwen27b": {
+        "percent": 3.0,
+        "admits_500": true,
+        "smallest_admissible_N": 66,
+        "n_admissible_denominators": 1499
+      },
+      "neso4b": {
+        "percent": 26.6,
+        "admits_500": true,
+        "smallest_admissible_N": 64,
+        "n_admissible_denominators": 1496
+      },
+      "neso27b": {
+        "percent": 30.4,
+        "admits_500": true,
+        "smallest_admissible_N": 56,
+        "n_admissible_denominators": 1501
+      }
+    },
+    "goal_plus": {
+      "pi05": {
+        "percent": 77.7,
+        "admits_500": false,
+        "smallest_admissible_N": 94,
+        "n_admissible_denominators": 1494
+      },
+      "fastwam": {
+        "percent": 65.3,
+        "admits_500": false,
+        "smallest_admissible_N": 72,
+        "n_admissible_denominators": 1498
+      },
+      "gpt6": {
+        "percent": 69.6,
+        "admits_500": true,
+        "smallest_admissible_N": 56,
+        "n_admissible_denominators": 1501
+      },
+      "dsv41": {
+        "percent": 14.5,
+        "admits_500": false,
+        "smallest_admissible_N": 55,
+        "n_admissible_denominators": 1500
+      },
+      "qwen4b": {
+        "percent": 0.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1951
+      },
+      "qwen27b": {
+        "percent": 4.2,
+        "admits_500": true,
+        "smallest_admissible_N": 71,
+        "n_admissible_denominators": 1496
+      },
+      "neso4b": {
+        "percent": 23.0,
+        "admits_500": true,
+        "smallest_admissible_N": 61,
+        "n_admissible_denominators": 1502
+      },
+      "neso27b": {
+        "percent": 26.5,
+        "admits_500": false,
+        "smallest_admissible_N": 68,
+        "n_admissible_denominators": 1499
+      }
+    },
+    "goal_pro": {
+      "pi05": {
+        "percent": 53.4,
+        "admits_500": true,
+        "smallest_admissible_N": 58,
+        "n_admissible_denominators": 1497
+      },
+      "fastwam": {
+        "percent": 34.2,
+        "admits_500": true,
+        "smallest_admissible_N": 73,
+        "n_admissible_denominators": 1496
+      },
+      "gpt6": {
+        "percent": 79.2,
+        "admits_500": true,
+        "smallest_admissible_N": 53,
+        "n_admissible_denominators": 1497
+      },
+      "dsv41": {
+        "percent": 10.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1496
+      },
+      "qwen4b": {
+        "percent": 0.0,
+        "admits_500": true,
+        "smallest_admissible_N": 50,
+        "n_admissible_denominators": 1951
+      },
+      "qwen27b": {
+        "percent": 3.0,
+        "admits_500": true,
+        "smallest_admissible_N": 66,
+        "n_admissible_denominators": 1499
+      },
+      "neso4b": {
+        "percent": 20.8,
+        "admits_500": true,
+        "smallest_admissible_N": 53,
+        "n_admissible_denominators": 1497
+      },
+      "neso27b": {
+        "percent": 24.4,
+        "admits_500": true,
+        "smallest_admissible_N": 78,
+        "n_admissible_denominators": 1499
+      }
+    }
+  },
+  "robodojo": {
+    "solve_equation": {
+      "gpt6": {
+        "success": 40.0,
+        "score": 40.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "dsv41": {
+        "success": 0.0,
+        "score": 0.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "qwen27b": {
+        "success": 0.0,
+        "score": 0.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "qwen4b": {
+        "success": 0.0,
+        "score": 0.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "neso4b": {
+        "success": 0.0,
+        "score": 0.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "neso27b": {
+        "success": 11.3,
+        "score": 11.3,
+        "admits_20": false,
+        "admits_50": false,
+        "smallest_admissible_N": 53
+      }
+    },
+    "general_pickup": {
+      "gpt6": {
+        "success": 84.0,
+        "score": 84.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "dsv41": {
+        "success": 30.0,
+        "score": 30.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "qwen27b": {
+        "success": 26.7,
+        "score": 26.7,
+        "admits_20": false,
+        "admits_50": false,
+        "smallest_admissible_N": 60
+      },
+      "qwen4b": {
+        "success": 0.0,
+        "score": 0.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "neso4b": {
+        "success": 8.7,
+        "score": 8.8,
+        "admits_20": false,
+        "admits_50": false,
+        "smallest_admissible_N": 69
+      },
+      "neso27b": {
+        "success": 60.0,
+        "score": 60.8,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      }
+    },
+    "stack_bowls": {
+      "gpt6": {
+        "success": 62.0,
+        "score": 66.5,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "dsv41": {
+        "success": 0.0,
+        "score": 3.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "qwen27b": {
+        "success": 0.0,
+        "score": 1.1,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "qwen4b": {
+        "success": 0.0,
+        "score": 0.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "neso4b": {
+        "success": 0.0,
+        "score": 0.0,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      },
+      "neso27b": {
+        "success": 4.0,
+        "score": 5.7,
+        "admits_20": false,
+        "admits_50": true,
+        "smallest_admissible_N": 50
+      }
+    }
+  },
+  "real_robot": {
+    "bowl_stacking": {
+      "gpt6": {
+        "successes": 2,
+        "trials": 5,
+        "rate": 40.0
+      },
+      "dsv41": {
+        "successes": 0,
+        "trials": 5,
+        "rate": 0.0
+      },
+      "qwen27b": {
+        "successes": 0,
+        "trials": 5,
+        "rate": 0.0
+      },
+      "neso27b": {
+        "successes": 5,
+        "trials": 10,
+        "rate": 50.0
+      }
+    },
+    "object_lifting": {
+      "gpt6": {
+        "successes": 2,
+        "trials": 5,
+        "rate": 40.0
+      },
+      "dsv41": {
+        "successes": 1,
+        "trials": 5,
+        "rate": 20.0
+      },
+      "qwen27b": {
+        "successes": 0,
+        "trials": 5,
+        "rate": 0.0
+      },
+      "neso27b": {
+        "successes": 2,
+        "trials": 10,
+        "rate": 20.0
+      }
+    },
+    "category_matching": {
+      "gpt6": {
+        "successes": 3,
+        "trials": 5,
+        "rate": 60.0
+      },
+      "dsv41": {
+        "successes": 0,
+        "trials": 5,
+        "rate": 0.0
+      },
+      "qwen27b": {
+        "successes": 0,
+        "trials": 5,
+        "rate": 0.0
+      },
+      "neso27b": {
+        "successes": 3,
+        "trials": 10,
+        "rate": 30.0
+      }
+    },
+    "container_selection": {
+      "gpt6": {
+        "successes": 3,
+        "trials": 5,
+        "rate": 60.0
+      },
+      "dsv41": {
+        "successes": 0,
+        "trials": 5,
+        "rate": 0.0
+      },
+      "qwen27b": {
+        "successes": 0,
+        "trials": 5,
+        "rate": 0.0
+      },
+      "neso27b": {
+        "successes": 2,
+        "trials": 10,
+        "rate": 20.0
+      }
+    }
+  },
+  "real_robot_pooled": {
+    "neso27b": [
+      12,
+      40,
+      30.0
+    ],
+    "gpt6_astra": [
+      10,
+      20,
+      50.0
+    ],
+    "clopper_pearson_95": {
+      "neso27b": [
+        16.6,
+        46.5
+      ],
+      "gpt6_astra": [
+        27.2,
+        72.8
+      ]
+    },
+    "note": "interval computed for 12/40; the GPT-6 rate 10/20 has interval 27.2-72.8, so the two arms overlap and the '30% vs 50%' ordering is not resolvable at these sample sizes"
+  }
+}
