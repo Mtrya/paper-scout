@@ -1,0 +1,227 @@
+{
+ "core_release": {
+  "schema_version": 1,
+  "release_id": "embodiverse-100-l1-v4",
+  "main_commit": "bd5e1c51d48d6f7c899fdbc72c69c952bb460103",
+  "test_condition": "L1"
+ },
+ "source": {
+  "tarball": "workspace/code/embodiverse-probe/cache/core.tar.gz",
+  "sha256": "9311f8402ab28de4a7ac486fe35eb91c4a65e278f6816e696041de39511178eb"
+ },
+ "sensor_ops": {
+  "all": [
+   "bias",
+   "scale",
+   "noise",
+   "constant",
+   "freeze",
+   "disable",
+   "quantize",
+   "clip",
+   "delay",
+   "dropout",
+   "rotate"
+  ],
+  "paper_named": [
+   "bias",
+   "scale",
+   "noise",
+   "dropout",
+   "freeze",
+   "delay",
+   "disable"
+  ],
+  "not_named_in_paper": [
+   "constant",
+   "quantize",
+   "clip",
+   "rotate"
+  ]
+ },
+ "execution_kinds": {
+  "all": [
+   "capacity",
+   "power_loss",
+   "lock",
+   "range",
+   "gain",
+   "delay",
+   "hold",
+   "dropout",
+   "scale"
+  ],
+  "command_side": [
+   "delay",
+   "dropout",
+   "hold",
+   "scale"
+  ],
+  "physical_side": [
+   "capacity",
+   "power_loss",
+   "lock",
+   "range",
+   "gain"
+  ]
+ },
+ "identity_guards": {
+  "A zero bias is not an observation challenge": {
+   "file": "embodiverse/experiments/sensors.py",
+   "lines": [
+    120
+   ]
+  },
+  "An identity scale is not an observation challenge": {
+   "file": "embodiverse/experiments/sensors.py",
+   "lines": [
+    122
+   ]
+  },
+  "Zero-variance noise is not an observation challenge": {
+   "file": "embodiverse/experiments/sensors.py",
+   "lines": [
+    128
+   ]
+  },
+  "Zero-probability dropout is not an observation challenge": {
+   "file": "embodiverse/experiments/sensors.py",
+   "lines": [
+    130
+   ]
+  },
+  "Identity gains are not an execution challenge": {
+   "file": "embodiverse/experiments/execution.py",
+   "lines": [
+    48
+   ]
+  },
+  "Identity command scale is not an execution challenge": {
+   "file": "embodiverse/experiments/execution.py",
+   "lines": [
+    63
+   ]
+  }
+ },
+ "determinism": {
+  "seed_derivation": {
+   "file": "embodiverse/experiments/sensors.py",
+   "lines": [
+    239
+   ]
+  },
+  "command_fault_seed": {
+   "file": "embodiverse/experiments/execution.py",
+   "lines": [
+    81
+   ]
+  },
+  "note": "one RNG per (episode seed, sensor id, transform index); bias drawn once and cached, noise stream advanced per sample"
+ },
+ "delivered_payload": {
+  "keys": [
+   "value",
+   "valid",
+   "unit",
+   "sample_step",
+   "sim_time",
+   "delivery_step",
+   "frame"
+  ],
+  "source": {
+   "file": "embodiverse/experiments/sensors.py",
+   "lines": [
+    407
+   ]
+  },
+  "exposure": {
+   "file": "embodiverse/experiments/session.py",
+   "lines": [
+    74,
+    407
+   ]
+  },
+  "note": "public_snapshot copies each delivered sample verbatim; the client sees valid/sample_step/delivery_step, so dropout and delay are self-announcing"
+ },
+ "model_dimension": {
+  "modes": [
+   "correct",
+   "absent",
+   "modified"
+  ],
+  "mode_source": {
+   "file": "embodiverse/experiments/config.py",
+   "lines": [
+    135
+   ]
+  },
+  "absent": {
+   "file": "embodiverse/experiments/models.py",
+   "lines": [
+    178,
+    196
+   ]
+  },
+  "modified_edits": {
+   "file": "embodiverse/experiments/models.py",
+   "lines": [
+    224
+   ]
+  },
+  "allowed_edit_targets": {
+   "file": "embodiverse/experiments/models.py",
+   "lines": [
+    256
+   ]
+  },
+  "describe_hides_model_block_when_absent": {
+   "file": "embodiverse/experiments/session.py",
+   "lines": [
+    501,
+    721
+   ]
+  }
+ },
+ "outcome_partition": {
+  "native_outcomes": {
+   "file": "embodiverse/base_evaluation.py",
+   "lines": [
+    8
+   ]
+  },
+  "classifier": {
+   "file": "embodiverse/experiments/results.py",
+   "lines": [
+    4
+   ]
+  },
+  "counts_as_failure": [
+   "success",
+   "agent_gave_up",
+   "task_failure/failure",
+   "budget_exhausted + simulation_deadline|wall_timeout"
+  ],
+  "counts_as_interrupted": [
+   "invalid_physics",
+   "cancelled",
+   "agent_finished",
+   "agent_error",
+   "agent_limit",
+   "infrastructure_error",
+   "budget_exhausted without a named reason"
+  ]
+ },
+ "observability": {
+  "dropout": "valid=false in the payload (sensors.py:_transform returns None)",
+  "disable": "valid=false for every sample",
+  "delay": "sample_step != delivery_step in the payload",
+  "freeze": "value identical across steps while the plant moves; stamps stay current",
+  "constant": "value identical across steps; indistinguishable from freeze/dropout-free sensor without an independent reference",
+  "bias": "static offset; identifiable only against an independent reference",
+  "scale": "static affine map; the agent can only estimate the composite gain (fault/1000 * plant gain), never the factor alone",
+  "noise": "bounded variance; cannot be averaged away when correlation approaches 1",
+  "quantize": "value lattice reveals the step, not the fault",
+  "clip": "saturation reveals a bound, not the intended range",
+  "rotate": "frame mismatch, only meaningful for vector3/quaternion sensors"
+ }
+}

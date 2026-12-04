@@ -1,0 +1,160 @@
+{
+  "n_rows_sampled": 1200,
+  "n_unique_instructions": 21,
+  "instruction_families": {
+    "full_task": 1124,
+    "placement_subtask": 38,
+    "pickup_subtask": 38
+  },
+  "instruction_counts": {
+    "pick up the black bowl next to the cookie box and place it on the plate": 145,
+    "pick up the black bowl next to the ramekin and place it on the plate": 132,
+    "pick up the black bowl on the cookie box and place it on the plate": 130,
+    "pick up the black bowl next to the plate and place it on the plate": 128,
+    "pick up the black bowl from table center and place it on the plate": 124,
+    "pick up the black bowl between the plate and the ramekin and place it on the plate": 122,
+    "pick up the black bowl on the wooden cabinet and place it on the plate": 109,
+    "pick up the black bowl on the stove and place it on the plate": 106,
+    "pick up the black bowl on the ramekin and place it on the plate": 86,
+    "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate": 42,
+    "Place the black bowl you are holding on the plate": 38,
+    "Pick up the black bowl originally between the plate and the ramekin": 8,
+    "Pick up the black bowl originally next to the plate": 6,
+    "Pick up the black bowl originally on the cookie box": 5,
+    "Pick up the black bowl originally on the stove": 4,
+    "Pick up the black bowl originally in the top drawer of the wooden cabinet": 4,
+    "Pick up the black bowl originally next to the cookie box": 3,
+    "Pick up the black bowl originally next to the ramekin": 3,
+    "Pick up the black bowl originally on the wooden cabinet": 2,
+    "Pick up the black bowl originally on the ramekin": 2,
+    "Pick up the black bowl originally at the center of the table": 1
+  },
+  "turns": {
+    "mean": 21.089166666666667,
+    "median": 18.0,
+    "p10": 11.0,
+    "p90": 38.0,
+    "min": 6,
+    "max": 83
+  },
+  "action_calls": {
+    "mean": 20.090833333333332,
+    "median": 17.0,
+    "p10": 10.0,
+    "p90": 37.0
+  },
+  "tool_mix_share": {
+    "mcp__robot.move_by": 0.6571819652411962,
+    "mcp__robot.set_gripper": 0.16873366792484135,
+    "mcp__robot.move_to": 0.12256833547637812,
+    "mcp__robot.init": 0.04977394334066117,
+    "mcp__robot.get_observation": 0.0007466091501099174,
+    "mcp__robot.get_environment_info": 0.00029034800282052344,
+    "exec_command": 0.00024886971670330584,
+    "get_goal": 0.00024886971670330584,
+    "list_mcp_resources": 0.00012443485835165292,
+    "update_goal": 8.295657223443528e-05
+  },
+  "tool_mix_counts": {
+    "mcp__robot.init": 1200,
+    "mcp__robot.move_to": 2955,
+    "mcp__robot.set_gripper": 4068,
+    "mcp__robot.move_by": 15844,
+    "mcp__robot.get_environment_info": 7,
+    "mcp__robot.get_observation": 18,
+    "update_goal": 2,
+    "exec_command": 6,
+    "list_mcp_resources": 3,
+    "get_goal": 6
+  },
+  "images_per_trajectory": {
+    "mean": 39.39833333333333,
+    "min": 10,
+    "max": 164
+  },
+  "stop_latency": {
+    "n_with_success": 1200,
+    "fraction_with_success": 1.0,
+    "mean_turns_after_last_true": 1.3733333333333333,
+    "histogram": {
+      "1": 754,
+      "2": 444,
+      "3": 2
+    },
+    "fraction_latency_le_1": 0.6283333333333333,
+    "latency_definition": "assistant turns emitted after the last tool result carrying task_success=true"
+  },
+  "success_integrity": {
+    "rows_with_any_true": 1200,
+    "rows_without_any_true": 0,
+    "trajectories_with_success_regression": 0,
+    "total_success_falls": 0,
+    "total_success_rises": 1200,
+    "rows_with_pose_feedback": 0
+  },
+  "post_success": {
+    "mean_tool_calls_after_success": 0.37333333333333335,
+    "rows_with_any_call_after_success": 446,
+    "share_with_any_call_after_success": 0.37166666666666665
+  },
+  "gripper": {
+    "mean_closes": 1.9558333333333333,
+    "mean_opens": 1.4341666666666666,
+    "rows_with_ge2_closes": 569,
+    "share_with_ge2_closes": 0.4741666666666667,
+    "rows_with_ge3_closes": 281,
+    "share_with_ge3_closes": 0.23416666666666666,
+    "rows_with_zero_close": 16
+  },
+  "generated_tokens": {
+    "per_step_mean": 261.60763531248443,
+    "per_step_median": 214.89906832298135,
+    "per_traj_mean": 5928.0675,
+    "per_traj_median": 3816.5,
+    "per_traj_p90": 12908.800000000001,
+    "per_step_p10": 122.74772727272727,
+    "per_step_p90": 429.8653947368422,
+    "n_tokenized": 1200,
+    "note": "token counts cover reasoning + visible text + tool name/arguments per assistant turn, tokenised with the Neso-27B tokenizer.json; they are lower bounds for the paper's number because tool results and prompts are excluded, as is the paper's masked non-policy context."
+  },
+  "final_message_style": {
+    "declares_task_complete": 815,
+    "n_with_final_text": 1200
+  },
+  "sampling": {
+    "total_rows": 18249,
+    "windows": [
+      0,
+      627,
+      1254,
+      1881,
+      2508,
+      3135,
+      3762,
+      4389,
+      5016,
+      5643,
+      6270,
+      6897,
+      7524,
+      8151,
+      8778,
+      9405,
+      10032,
+      10659,
+      11286,
+      11913,
+      12540,
+      13167,
+      13794,
+      14421,
+      15048,
+      15675,
+      16302,
+      16929,
+      17556,
+      18183
+    ],
+    "window_size": 40
+  }
+}

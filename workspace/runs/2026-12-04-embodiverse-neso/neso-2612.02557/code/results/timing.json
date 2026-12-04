@@ -1,0 +1,71 @@
+{
+  "source": {
+    "move_defaults": "neso/environments/mcp/schemas.py:74-79",
+    "final_hold_steps": "neso/environments/mcp/schemas.py:80",
+    "waypoint_limits": "neso/environments/mcp/schemas.py:81-84",
+    "quintic": "neso/environments/mcp/control.py:52-90",
+    "libero_frequency": "neso/environments/backends/libero.py:141",
+    "robodojo_fps": "neso/environments/backends/robodojo.py:278"
+  },
+  "libero": {
+    "period_seconds": 0.05,
+    "control_hz": 20,
+    "per_call": [
+      {
+        "distance_m": 0.02,
+        "motion_seconds": 0.7598356856515925,
+        "reference_steps": 16,
+        "native_steps": 21,
+        "motion_seconds_including_hold": 1.05
+      },
+      {
+        "distance_m": 0.05,
+        "motion_seconds": 1.2014057070673771,
+        "reference_steps": 25,
+        "native_steps": 30,
+        "motion_seconds_including_hold": 1.5
+      },
+      {
+        "distance_m": 0.1,
+        "motion_seconds": 1.875,
+        "reference_steps": 38,
+        "native_steps": 43,
+        "motion_seconds_including_hold": 2.15
+      },
+      {
+        "distance_m": 0.2,
+        "motion_seconds": 3.75,
+        "reference_steps": 75,
+        "native_steps": 80,
+        "motion_seconds_including_hold": 4.0
+      },
+      {
+        "distance_m": 0.3,
+        "motion_seconds": 5.625,
+        "reference_steps": 113,
+        "native_steps": 118,
+        "motion_seconds_including_hold": 5.9
+      },
+      {
+        "distance_m": 0.4,
+        "motion_seconds": 7.5,
+        "reference_steps": 150,
+        "native_steps": 155,
+        "motion_seconds_including_hold": 7.75
+      }
+    ]
+  },
+  "robodojo_waypoint_path": {
+    "control_hz": 25,
+    "max_native_steps_per_call": 24,
+    "max_displacement_m": 0.24,
+    "note": "feedback waypoints: up to 24 IK-checked 1 cm steps per tool call, each re-observed; stop reasons are returned to the policy"
+  },
+  "episode_scale_if_every_call_moved_0p2m": {
+    "turns": 42,
+    "native_steps": 3360,
+    "motion_seconds": 168.0,
+    "motion_only_tool_call_rate_hz": 0.26666666666666666
+  },
+  "note": "motion-only rate is an upper bound on the closed-loop frequency: it assumes zero inference latency between tool calls, and the real 27B turn also generates ~450 tokens (paper Table 5)."
+}

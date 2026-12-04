@@ -1,0 +1,48 @@
+{
+  "source": "arXiv 2612.02557, Table 1 (LIBERO), Table 2 (RoboDojo), Table 3 (real robot), Table 5 (tokens)",
+  "provenance": {
+    "n_episodes_in_table_1": "not stated in the paper",
+    "inferred_denominator": "500 (10 tasks x 50 init states); every percentage in Table 1 lands on an integer count at N=500 and on a non-integer at N=250",
+    "pi05_row_is_second_hand": "Spatial from openpi, Plus from Yan et al., PRO averaged over four suites by Zhou et al.; no single protocol re-run",
+    "gpt6_astra_row_is_second_hand": "marked with the paper's dagger symbol, retrieved from Tang et al. 2026 (PEAR)",
+    "robodojo_denominator": "not stated; the paper reports an unweighted mean over three hand-picked tasks, not RoboDojo's official five-dimension mean",
+    "real_robot_denominator": "Neso 10 trials/task (40 total), GPT-6 Astra and Qwen baselines 5 trials/task (20 total); tasks chosen by the authors, no blind scoring"
+  },
+  "groups": [
+    {"label": "LIBERO-Spatial\n(trained on)", "four_b": 71.6, "twentyseven_b": 70.6},
+    {"label": "Spatial-Plus", "four_b": 63.6, "twentyseven_b": 67.8},
+    {"label": "Spatial-PRO", "four_b": 59.2, "twentyseven_b": 68.2},
+    {"label": "Enhance L1\n(new objects)", "four_b": 60.0, "twentyseven_b": 64.0},
+    {"label": "Enhance L2\n(new layouts)", "four_b": 68.0, "twentyseven_b": 64.0},
+    {"label": "Enhance L3\n(reasoning goals)", "four_b": 20.0, "twentyseven_b": 36.0},
+    {"label": "LIBERO-Goal\n(unseen tasks)", "four_b": 26.6, "twentyseven_b": 30.4},
+    {"label": "RoboDojo pickup\n(dual-arm ARX)", "four_b": 8.7, "twentyseven_b": 60.0},
+    {"label": "RoboDojo 3-task\nmean", "four_b": 2.9, "twentyseven_b": 25.1}
+  ],
+  "separators": [0.5, 2.5, 6.5],
+  "band_labels": [
+    ["in-domain", 0.0],
+    ["perturbed", 1.5],
+    ["new goals / scenes", 4.5],
+    ["cross-embodiment", 7.5]
+  ],
+  "real_robot": {
+    "tasks": ["bowl stacking", "object lifting", "category matching", "container selection"],
+    "neso_27b": [[5, 10], [2, 10], [3, 10], [2, 10]],
+    "gpt6_astra": [[2, 5], [2, 5], [3, 5], [3, 5]],
+    "qwen_3_8_27b": [[0, 5], [0, 5], [0, 5], [0, 5]],
+    "overall": {"neso_27b": [12, 40], "gpt6_astra": [10, 20], "qwen_3_8_27b": [0, 20]}
+  },
+  "efficiency": {
+    "neso_h100_hours": 1000,
+    "pear_h100_hours": 50000,
+    "pear_source": "arXiv 2611.18562 Appendix A",
+    "h20_to_h100_peak_ratio": 0.1496,
+    "note": "1,000 H100-equivalent hours / 0.1496 = 6,684 H20-hours; on 32 H20 that is 209 h wall clock = 8.7 days, consistent with 132 reported training steps"
+  },
+  "tokens": {
+    "neso_4b_per_step": 200, "neso_4b_per_traj": 21564, "neso_4b_steps": 25,
+    "neso_27b_per_step": 450, "neso_27b_per_traj": 42001, "neso_27b_steps": 42,
+    "consistency_note": "450 x 42 = 18,900 != 42,001, so the per-trajectory column cannot be the sum of generated tokens; it is consistent with the cumulative context processed across turns (not stated by the paper)"
+  }
+}

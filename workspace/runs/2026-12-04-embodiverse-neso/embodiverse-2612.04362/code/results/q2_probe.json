@@ -1,0 +1,289 @@
+{
+ "determinism": {
+  "bias": {
+   "same_seed_identical": true,
+   "other_seed_identical": false
+  },
+  "noise_ar1": {
+   "same_seed_identical": true,
+   "other_seed_identical": false
+  },
+  "delay": {
+   "same_seed_identical": true,
+   "other_seed_identical": true
+  },
+  "dropout": {
+   "same_seed_identical": true,
+   "other_seed_identical": false
+  }
+ },
+ "payload": {
+  "delay": {
+   "sample_step": [
+    null,
+    null,
+    null,
+    0,
+    1
+   ],
+   "delivery_step": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "values": [
+    null,
+    null,
+    null,
+    [
+     0.1
+    ],
+    [
+     0.2
+    ]
+   ],
+   "lag_detectable_from_metadata": true
+  },
+  "dropout": {
+   "valid": [
+    false,
+    false
+   ],
+   "value": [
+    null,
+    null
+   ]
+  },
+  "freeze": {
+   "values": [
+    [
+     0.0
+    ],
+    [
+     0.0
+    ],
+    [
+     0.0
+    ],
+    [
+     0.0
+    ]
+   ],
+   "sample_steps": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "scale_bias": {
+   "commanded": [
+    0.0,
+    1.0
+   ],
+   "delivered": [
+    [
+     0.05
+    ],
+    [
+     0.75
+    ]
+   ],
+   "note": "an agent sees 0.05 and 0.75; neither 0.7 nor 0.05 is separable from the unknown plant gain"
+  }
+ },
+ "identification_cost": {
+  "iid_sigma0.02": {
+   "curve": [
+    {
+     "T": 10,
+     "frac_within_1pct": 0.578125,
+     "sd_estimate": 0.009427762357432047,
+     "median_nominal_se": 0.009600280979310621
+    },
+    {
+     "T": 20,
+     "frac_within_1pct": 0.84375,
+     "sd_estimate": 0.0056878422080383784,
+     "median_nominal_se": 0.007045700247815251
+    },
+    {
+     "T": 40,
+     "frac_within_1pct": 0.921875,
+     "sd_estimate": 0.004586136478479101,
+     "median_nominal_se": 0.0048372540429635034
+    },
+    {
+     "T": 80,
+     "frac_within_1pct": 0.984375,
+     "sd_estimate": 0.003302259104653776,
+     "median_nominal_se": 0.0034395559909538975
+    },
+    {
+     "T": 160,
+     "frac_within_1pct": 1.0,
+     "sd_estimate": 0.00229540385427862,
+     "median_nominal_se": 0.002442192294818705
+    },
+    {
+     "T": 320,
+     "frac_within_1pct": 1.0,
+     "sd_estimate": 0.0017456023994893378,
+     "median_nominal_se": 0.0017294345127752235
+    },
+    {
+     "T": 640,
+     "frac_within_1pct": 1.0,
+     "sd_estimate": 0.001532902771463215,
+     "median_nominal_se": 0.0012326214113925946
+    },
+    {
+     "T": 1280,
+     "frac_within_1pct": 1.0,
+     "sd_estimate": 0.0011022841896185427,
+     "median_nominal_se": 0.0008723613269764933
+    },
+    {
+     "T": 2560,
+     "frac_within_1pct": 1.0,
+     "sd_estimate": 0.0006563393237846602,
+     "median_nominal_se": 0.0006173839368384978
+    }
+   ],
+   "min_T_for_90pct": 40,
+   "nominal_se_understatement_at_best_T": 1.06
+  },
+  "ar1_rho0.9_sigma0.02": {
+   "curve": [
+    {
+     "T": 10,
+     "frac_within_1pct": 0.21875,
+     "sd_estimate": 0.024453036305814475,
+     "median_nominal_se": 0.005124301783511084
+    },
+    {
+     "T": 20,
+     "frac_within_1pct": 0.34375,
+     "sd_estimate": 0.018848806231541112,
+     "median_nominal_se": 0.004724594177871136
+    },
+    {
+     "T": 40,
+     "frac_within_1pct": 0.375,
+     "sd_estimate": 0.016399186826988685,
+     "median_nominal_se": 0.003748707939586466
+    },
+    {
+     "T": 80,
+     "frac_within_1pct": 0.4375,
+     "sd_estimate": 0.011948703432975244,
+     "median_nominal_se": 0.002999621025955957
+    },
+    {
+     "T": 160,
+     "frac_within_1pct": 0.609375,
+     "sd_estimate": 0.009248127345960042,
+     "median_nominal_se": 0.0022072351524860855
+    },
+    {
+     "T": 320,
+     "frac_within_1pct": 0.671875,
+     "sd_estimate": 0.007321411129156172,
+     "median_nominal_se": 0.0016528568882293983
+    },
+    {
+     "T": 640,
+     "frac_within_1pct": 0.78125,
+     "sd_estimate": 0.006274996096344174,
+     "median_nominal_se": 0.0012158048507010643
+    },
+    {
+     "T": 1280,
+     "frac_within_1pct": 0.953125,
+     "sd_estimate": 0.00443968697398689,
+     "median_nominal_se": 0.0008559396471658303
+    },
+    {
+     "T": 2560,
+     "frac_within_1pct": 1.0,
+     "sd_estimate": 0.002439249934253966,
+     "median_nominal_se": 0.0006139830320581515
+    }
+   ],
+   "min_T_for_90pct": 1280,
+   "nominal_se_understatement_at_best_T": 3.97
+  },
+  "ar1_rho0.99_sigma0.02": {
+   "curve": [
+    {
+     "T": 10,
+     "frac_within_1pct": 0.171875,
+     "sd_estimate": 0.02942825461989743,
+     "median_nominal_se": 0.003275020026089235
+    },
+    {
+     "T": 20,
+     "frac_within_1pct": 0.21875,
+     "sd_estimate": 0.027526775707889303,
+     "median_nominal_se": 0.0024389298928453275
+    },
+    {
+     "T": 40,
+     "frac_within_1pct": 0.234375,
+     "sd_estimate": 0.026269044857140888,
+     "median_nominal_se": 0.0020483357740945364
+    },
+    {
+     "T": 80,
+     "frac_within_1pct": 0.296875,
+     "sd_estimate": 0.023581221980107352,
+     "median_nominal_se": 0.0016746922266113323
+    },
+    {
+     "T": 160,
+     "frac_within_1pct": 0.34375,
+     "sd_estimate": 0.02015157229946049,
+     "median_nominal_se": 0.001419914860135714
+    },
+    {
+     "T": 320,
+     "frac_within_1pct": 0.375,
+     "sd_estimate": 0.018451844189354187,
+     "median_nominal_se": 0.0012472290161395301
+    },
+    {
+     "T": 640,
+     "frac_within_1pct": 0.328125,
+     "sd_estimate": 0.01858526823293823,
+     "median_nominal_se": 0.0010166054086137668
+    },
+    {
+     "T": 1280,
+     "frac_within_1pct": 0.390625,
+     "sd_estimate": 0.013288610498677524,
+     "median_nominal_se": 0.0007864106023531788
+    },
+    {
+     "T": 2560,
+     "frac_within_1pct": 0.703125,
+     "sd_estimate": 0.00744565844221607,
+     "median_nominal_se": 0.0005898056001829892
+    }
+   ],
+   "min_T_for_90pct": null,
+   "nominal_se_understatement_at_best_T": 12.62
+  }
+ },
+ "bias_with_no_command": {
+  "delivered": [
+   -0.009002290300425195,
+   -0.009002290300425195,
+   -0.009002290300425195,
+   -0.009002290300425195,
+   -0.009002290300425195
+  ],
+  "note": "holding the command at zero still returns a nonzero reading; one probe reveals that an offset exists, not its size relative to the plant"
+ }
+}
