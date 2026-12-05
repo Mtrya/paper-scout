@@ -1,0 +1,10 @@
+[setup] torch 2.15.0+cpu | AMD Ryzen 9 PRO 8945HS w/ Radeon 780M Graphics | 8 threads
+[arm A] implementation check: official primitives vs autograd diag(J S J^T)
+  linear       median_ratio=1.00000000 max_abs_diff=2.04e-09
+  layer_norm   median_ratio=0.99999993 max_abs_diff=8.08e-09
+  gelu         median_ratio=1.00000002 max_abs_diff=7.85e-09
+[arm B] closure bias: official composed vs exact first-order (block 1)
+  attention_unit           median_ratio=2.3716 rel_mae=4.0908 under=0.000
+  full_block               median_ratio=1.0003 rel_mae=0.0250 under=0.495
+  full_block_mc_vs_exact   median_ratio=0.9958 rel_mae=0.0096 under=0.647
+[arm C] per-operator MC fidelity

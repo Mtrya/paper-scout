@@ -1,0 +1,50 @@
+{
+ "peel:framework": {
+  "file": "assets/peel_fig2_framework.png",
+  "caption": "两阶段学习框架（引自论文 Fig. 2）。两处冻结贯穿始终：基座扩散策略的权重在两个阶段都不更新，训练只发生在其冻结表征之上。第一阶段冻结扩散策略编码器，在此潜空间表征之上训练奖励模型；第二阶段残差策略输出范数受限的加性动作修正，最终动作等于基座动作加残差修正。"
+ },
+ "peel:likert": {
+  "file": "assets/peel_fig4_likert.png",
+  "caption": "刀刃削皮整轨表现的 0 到 9 分 Likert 人工评估图鉴（引自论文 Fig. 4）。大于 3 分（切出足够长的一段连续皮层）即记为成功——0–9 分制下的低门槛；0 为丢弃、1 为切进果肉、2 为未切中、9 为均匀长薄片。"
+ },
+ "peel:thickness": {
+  "file": "assets/peel_fig5_thickness.png",
+  "caption": "腕部相机视角下的 6 档切削厚度人工标注分类（引自论文 Fig. 5，涵盖低于标准、标准、略厚、厚、过度切削与无效目标）。这个力敏感任务的定量成分，本质上是人类专家对照此类图鉴肉眼打出的类别标签，不是任何传感器测量。"
+ },
+ "peel:mechanism": {
+  "file": "assets/peel_mechanism_curves.png",
+  "caption": "基于 Kendall 剥离能量平衡推导的果皮张力随剥离角变化曲线（本轮推导）。当走刀角度小于约 22 度时，所需张力突破果皮极限抗撕载荷，皮先被撕裂而不是被剥下——浅角失败模式的物理本质。"
+ },
+ "peel:phase-map": {
+  "file": "assets/peel_phase_map.png",
+  "caption": "刀刃削皮的操作相图（本轮推导与绘制，示例材料参数）。横轴剥离角、纵轴法向力，划分出浅角撕裂区、受控剥离窗口（内嵌 6 档厚度带）与切穿失控区，与论文的失败分型形成假设映射。"
+ },
+ "peel:rwbc": {
+  "file": "assets/rwbc_2d_reweight.png",
+  "caption": "奖励加权行为克隆在二维动作空间中的解（本轮合成演示，合成加权均值设定下）。所有加权解都落在专家演示样本构成的支撑内部、指向高分演示方向——加权回归的本质是演示分布内重加权，无法产生超出演示的新行为。"
+ },
+ "peel:rwbc-mechanism": {
+  "file": "assets/rwbc_1d_mechanism.png",
+  "caption": "加权温度的一维机制分解（本轮合成演示，使用仓库真实奖励表与同款加权逻辑）。论文配置下有效样本量仅 25.3%，且权重硬截断使温度继续升高后修正量停止增长并轻微回落——加大温度不能继续增大修正位移。"
+ },
+ "probformer:mechanism": {
+  "file": "assets/probformer_fig2_mechanism.png",
+  "caption": "ProbFormer 双轨推理架构（引自论文 Fig. 2）。两处冻结：预训练 Transformer 权重全程不做任何更新；均值轨也不受方差轨回馈，与原生前向逐位一致。在指定中间块用重加噪候选的样本方差初始化 token 不确定度，随后沿冻结的 Transformer 块做一阶解析方差传播——不确定度是纯旁路。"
+ },
+ "probformer:uncertainty": {
+  "file": "assets/probformer_fig3_uncertainty.png",
+  "caption": "空间不确定度定性对比（引自论文 Fig. 3，共 3 例定性图、无定量重叠指标）。ProbFormer 的方差响应集中在拼写错误的字符上，参数后验与语义似然方法高亮整个文字区域。论文未交代热图取自哪一块；本轮 trace 表明读出端图案与初始化图案基本不相关。"
+ },
+ "probformer:mc-fidelity": {
+  "file": "assets/probformer_mc_fidelity.png",
+  "caption": "解析传播的方差保真度四面板（本轮探针，随机权重小型 Transformer、6 块、维度 128、逐算子 2 万次、逐深度 3 千次蒙特卡洛）。官方基元算子与精确一阶数值微分吻合到机器精度；注意力闭式单元约 3 倍单向高估且排序失真（Spearman 0.305），但整块被残差连接稀释至近无偏（中位比 1.0003）；级联 6 块后中位比 1.006–1.024、解析对蒙特卡洛的排序一致性升至 0.989；扰动幅度增大时排序比量级先退化。"
+ },
+ "probformer:q2-arms": {
+  "file": "assets/probformer_q2_arms.png",
+  "caption": "随机掩码反事实（本轮探针，SD3-Medium 真实管线、6 个歧义提示词、CLIP 文图余弦）。不干预的基线 0.3419 优于随机掩码修正 0.3300，而随机掩码与不确定度掩码 0.3251 无显著差异——在此口径下，修正操作整体在降分，选哪里修与随机选择不可分。"
+ },
+ "probformer:q2-trace": {
+  "file": "assets/probformer_q2_trace.png",
+  "caption": "真实 SD3-Medium 的逐块方差轨迹（本轮探针，6 个提示词 × 前 3 个修正步共 18 条轨迹，每条覆盖注入块（第 6 块）之后的第 7–24 块）。方差均值沿深度几何级增长（中位增幅 1.27×10⁷ 倍）；token 方差排序与初始化块的相关系数从首块中位 1.0 整体衰减至末块 0.105——读出端的掩码图案已被深层变换重洗；前 10% 方差份额从 0.111 升至 0.218，集中度翻倍但离稀疏定位尚远。"
+ }
+}

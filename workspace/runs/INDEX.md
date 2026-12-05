@@ -15,6 +15,15 @@ Entry format:
 
 证据级记号挂在论文 id 上:`实验`(含真实权重/数据的实验或实测探针)或 `核验`(精读、源码追踪、推导、轻量核验)。线程覆盖多篇且深度不同时逐篇标注,深度一致时合并;不围绕单篇论文的线程,记号标在线程名上。历史条目(2026-11-19 之前)无此记号,覆盖深度从条目正文判断。
 
+## 2026-12-06 — 2026-11-29 至 2026-12-06（聚焦巡航：Peel 与 ProbFormer，1:1）
+- Doc: https://fudan-nlp.feishu.cn/docx/XGZ7dm2YOozr4jxgMjEco0mIn5e
+- Run: runs/2026-12-06-peel-probformer/
+- Deep threads: How to Peel with a Knife 主观削皮品味的标签口径审计与 Kendall 剥离力学补全：撕裂墙、切穿天花板与奖励加权克隆的饱和边界 (实验, 2603.03280; 核验, 2303.04137, 2410.09309), ProbFormer 一阶解析方差传播的保真度解剖：注意力单向高估、残差稀释、K=4 初始化噪声与 SD3 反事实 (实验, 2612.05810; 核验, 1805.11327, 2310.11142, 2502.20946)
+- Covered papers: 2603.03280, 2612.05810, 2303.04137, 2410.09309, 1805.11327, 2310.11142, 2502.20946, 2612.03329
+- Shortlisted papers: 2612.00725, 2612.02942, 2612.02442, 2612.05086
+- 核心结果: Peel 侧（代码已发布 toruowo/how-to-peel @c831b22）：全部“定量”成分是单人专家盯腕部相机视频打的离散标签（6 档厚度 + 0–9 整轨分；奖励合成 local_r<0.1 坏档一票否决、否则 0.8·local+0.2·global；2Hz vs 代码 segment_len=15 帧≈0.67Hz 三倍口径差，约 1.1 万 vs 3.2 万段级标签）；"up to 40%"= 苹果单品类 n=5 的 3/5→5/5（区间 [57,100]），土豆 +20pp、黄瓜基座即 100%；跨品类近邻迁移均值 73.3% 而博客至今仍标 over 90%；Kendall 补全力学层：θ<22.3° 皮先撕裂（张力饱和 15N vs 抗撕 7.5N）、N>N_cut≈39.6N 切穿失控（N_cut∝b_eff：钝刀更难切穿）、受控带自稳/切穿正反馈失稳——与失败分型假设映射（论文未测材料参数）；RWBC 合成解剖：β=2 ESS 仅 25.3%、clamp(max=20) 在 β≈1 即触顶、β↑ 反使 ESS 回升 40.5% 而位移停止增长；源码断层：部署 lam=0.5 vs 训练 0.7、加权用真实标签而非 predicted preference、基座权重未发布、土豆数据 COMING SOON、Dropbox JS 门禁记 blocker。ProbFormer 侧（官方仓逐行）：解析传播=一阶 delta method+对角闭式（算子级标定吻合 1e-8）；注意力单元方差 2.37×/3.0× 单向高估且排序 Spearman 0.305，整块被残差稀释至 1.0003 近无偏、级联 6 块 1.006–1.024、排序 0.9385→0.9892（保真度口径）；K=4 初始化 χ²₃ 中位相对误差 0.532、掩码两两 Jaccard 0.546（重合率 71%）/对真值 0.575；消融薄边际：Boundary 简版 0.662 vs 全量 0.665——逐块传播只值 0.003，初始化拿走总增益 0.015 的大头；SD3-Medium 反事实（6 提示词×前 3 步）：base 0.3419 > random 0.3300 > uncertainty 0.3251，不确定度掩码与随机不可分；18 条轨迹逐块 trace：方差中位增长 1.27e7×、排序与初始化块 Spearman 首块 1.0→末块 0.105（漂移口径）、top10 份额 0.111→0.218；代码自述"noise-sensitivity descriptor, not calibrated posterior uncertainty"是准确身份；仓库实有 backbones/flux.py（FLUX.1-dev 路径），仅 SD3.5/LoRA/融合算子被拒。
+- 备注: 机器人轴+架构/数学轴 1:1，两线同答“不动主干、把目标外化为旁路信号”（跨主题观察）。本机 GPU 失配全程 CPU + Colab（SD3 bf16 推理，余额约 184 CU）。冷读者四轮连环抓出真问题（Jaccard 71% 换算缺失、b_eff 方向与线程 README 同源笔误、Jazbec 双重身份、FLUX/SD3 代码边界、τ 一票否决方向），第一关五轮补核——聚焦流的写作与审校不降标得到兑现。BAIR《Fantastic ML Discoveries》（2612.03329，专家核证 48 任务基准、FanML-Alchemy r=0.92）以推荐通读收录。
+
 ## 2026-12-05 — 2026-11-28 至 2026-12-05（聚焦巡航：Recurloop 与 WTM，1:1）
 - Doc: https://fudan-nlp.feishu.cn/docx/E8hQdQ07XoanDBxxdYuc4Zgvnhg
 - Run: runs/2026-12-05-recurloop-wtm/
