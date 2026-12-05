@@ -1,0 +1,30 @@
+[   0.0s rss=224MB] loaded arms: ['armA_implementation', 'armB_closure_bias_block1', 'armC_per_operator_mc', 'armD_stack_mc', 'armD_variance_trace', 'armE_magnitude_sweep', 'armF_k_noise']
+[   0.0s rss=234MB] arm D: stack MC, 6 blocks, 3000 samples
+[   2.2s rss=315MB]   arm D ... 1000/3000
+[   4.3s rss=311MB]   arm D ... 2000/3000
+[   6.5s rss=311MB]   arm D ... 3000/3000
+[   6.5s rss=316MB]   depth 1: median_ratio=1.0062 rel_mae=0.0323 under=0.437 score_spearman=0.9385
+[   6.5s rss=316MB]   depth 2: median_ratio=1.0133 rel_mae=0.0433 under=0.393 score_spearman=0.9784
+[   6.5s rss=316MB]   depth 3: median_ratio=1.0161 rel_mae=0.0500 under=0.392 score_spearman=0.9796
+[   6.5s rss=316MB]   depth 4: median_ratio=1.0211 rel_mae=0.0581 under=0.375 score_spearman=0.9849
+[   6.5s rss=316MB]   depth 5: median_ratio=1.0226 rel_mae=0.0645 under=0.387 score_spearman=0.9881
+[   6.5s rss=316MB]   depth 6: median_ratio=1.0244 rel_mae=0.0691 under=0.381 score_spearman=0.9892
+[   9.3s rss=301MB]   split-half depth 1: median rel diff = 0.0293
+[  12.1s rss=326MB]   split-half depth 3: median rel diff = 0.0301
+[  15.0s rss=301MB]   split-half depth 6: median rel diff = 0.0300
+[  15.0s rss=301MB] arm E: magnitude sweep (block 1)
+[  15.7s rss=301MB]   s=0.02  median_ratio=1.0022 rel_mae=0.0392 spearman=0.9319
+[  16.4s rss=301MB]   s=0.05  median_ratio=1.0013 rel_mae=0.0390 spearman=0.9344
+[  17.1s rss=301MB]   s=0.1   median_ratio=1.0030 rel_mae=0.0389 spearman=0.9191
+[  17.8s rss=301MB]   s=0.2   median_ratio=1.0082 rel_mae=0.0384 spearman=0.9165
+[  18.5s rss=301MB]   s=0.5   median_ratio=1.0210 rel_mae=0.0400 spearman=0.8027
+[  19.2s rss=322MB]   s=1.0   median_ratio=1.0333 rel_mae=0.0446 spearman=0.7078
+[  19.9s rss=322MB]   s=2.0   median_ratio=1.0412 rel_mae=0.0493 spearman=0.6541
+[  19.9s rss=322MB] arm F: K-candidate variance noise & top-rho mask stability
+[  20.1s rss=323MB]   K=2    var_rel_err=0.826 (theory 1.414) mask_jaccard_pair=0.536 vs_true=0.559 spearman=0.6250
+[  20.3s rss=323MB]   K=4    var_rel_err=0.532 (theory 0.816) mask_jaccard_pair=0.546 vs_true=0.575 spearman=0.6582
+[  20.5s rss=323MB]   K=8    var_rel_err=0.355 (theory 0.535) mask_jaccard_pair=0.551 vs_true=0.596 spearman=0.7171
+[  20.8s rss=323MB]   K=16   var_rel_err=0.245 (theory 0.365) mask_jaccard_pair=0.568 vs_true=0.616 spearman=0.7562
+[  21.7s rss=323MB]   K=64   var_rel_err=0.120 (theory 0.178) mask_jaccard_pair=0.608 vs_true=0.689 spearman=0.8522
+[  24.8s rss=323MB]   K=256  var_rel_err=0.060 (theory 0.089) mask_jaccard_pair=0.730 vs_true=0.813 spearman=0.9280
+[  24.8s rss=323MB] done -> code/probformer/q1_probe/probe_outputs/probe_results.json

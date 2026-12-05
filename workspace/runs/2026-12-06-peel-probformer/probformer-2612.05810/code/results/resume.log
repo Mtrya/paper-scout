@@ -1,0 +1,6 @@
+[   0.0s] loaded arms: ['armA_implementation', 'armB_closure_bias_block1']
+[   0.0s] arm C: per-operator MC fidelity (S=5000)
+[   2.5s]   layer_norm       median_ratio=1.0446 rel_mae=0.0979 under=0.053 spearman=0.9999
+[   2.5s]   gelu             median_ratio=0.9923 rel_mae=0.1527 under=0.559 spearman=1.0000
+[   2.5s]   attention_unit   median_ratio=2.9977 rel_mae=5.4878 under=0.000 spearman=0.3050
+[   2.5s] arm D: stack MC fidelity, 6 blocks, 8000 samples

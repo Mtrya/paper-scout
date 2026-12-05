@@ -1,0 +1,321 @@
+{
+ "agg": {
+  "n_suffix_calls": 18,
+  "var_growth": {
+   "median": 12705762.188256145,
+   "p10": 1895659.7978406395,
+   "p90": 124123136.3335909
+  },
+  "spearman_vs_boundary": {
+   "first_median": 1.0,
+   "last_median": 0.10517177120758534,
+   "first_p10_p90": [
+    0.844314173310862,
+    1.0
+   ],
+   "last_p10_p90": [
+    0.01329684048052672,
+    0.37326601660603204
+   ]
+  },
+  "top10_share": {
+   "first_median": 0.11060184985399246,
+   "last_median": 0.2180732786655426
+  },
+  "clip": {
+   "arm_means": {
+    "base": {
+     "mean_clip_cos": 0.34185724457105,
+     "n": 6
+    },
+    "uncertainty": {
+     "mean_clip_cos": 0.32507899900277454,
+     "n": 6
+    },
+    "random": {
+     "mean_clip_cos": 0.32996417582035065,
+     "n": 6
+    }
+   },
+   "per_prompt": {
+    "0": {
+     "base": 0.37851908802986145,
+     "uncertainty": 0.26291799545288086,
+     "random": 0.3205872178077698
+    },
+    "1": {
+     "base": 0.29358530044555664,
+     "uncertainty": 0.3314015865325928,
+     "random": 0.3081686198711395
+    },
+    "2": {
+     "base": 0.32766127586364746,
+     "uncertainty": 0.2912963032722473,
+     "random": 0.3087223172187805
+    },
+    "3": {
+     "base": 0.2977677583694458,
+     "uncertainty": 0.3110295832157135,
+     "random": 0.2863389253616333
+    },
+    "4": {
+     "base": 0.4031906723976135,
+     "uncertainty": 0.38330015540122986,
+     "random": 0.3688723146915436
+    },
+    "5": {
+     "base": 0.35041937232017517,
+     "uncertainty": 0.37052837014198303,
+     "random": 0.3870956599712372
+    }
+   },
+   "uncertainty_minus_random_per_prompt": [
+    -0.057669222354888916,
+    0.023232966661453247,
+    -0.017426013946533203,
+    0.0246906578540802,
+    0.01442784070968628,
+    -0.01656728982925415
+   ],
+   "uncertainty_minus_random_mean": -0.004885176817576091,
+   "uncertainty_minus_base_mean": -0.01677824556827545,
+   "random_minus_base_mean": -0.011893068750699362
+  }
+ },
+ "calls": [
+  {
+   "prompt": "Octagon-shaped Jupiter",
+   "pi": 0,
+   "step": 0,
+   "n_blocks": 18,
+   "var_first": 1.026680827140808,
+   "var_last": 29295172.0,
+   "var_growth": 28533864.88338717,
+   "top10_first": 0.11148570477962494,
+   "top10_last": 0.22776705026626587,
+   "spear_first": 0.8579286359901844,
+   "spear_last": 0.36123411688626145
+  },
+  {
+   "prompt": "Octagon-shaped Jupiter",
+   "pi": 0,
+   "step": 1,
+   "n_blocks": 18,
+   "var_first": 1.0780577659606934,
+   "var_last": 333415008.0,
+   "var_growth": 309273787.1081358,
+   "top10_first": 0.1111631914973259,
+   "top10_last": 0.25944480299949646,
+   "spear_first": 0.7395040230623051,
+   "spear_last": 0.3978116101561515
+  },
+  {
+   "prompt": "Octagon-shaped Jupiter",
+   "pi": 0,
+   "step": 2,
+   "n_blocks": 18,
+   "var_first": 1.107896327972412,
+   "var_last": 215041376.0,
+   "var_growth": 194098825.46822086,
+   "top10_first": 0.11049550026655197,
+   "top10_last": 0.2842962443828583,
+   "spear_first": 0.8125470937257763,
+   "spear_last": 0.4080669257010177
+  },
+  {
+   "prompt": "Heart-shaped Mercury",
+   "pi": 1,
+   "step": 1,
+   "n_blocks": 36,
+   "var_first": 1.0153098106384277,
+   "var_last": 9516089.0,
+   "var_growth": 9372596.325072713,
+   "top10_first": 0.11127793043851852,
+   "top10_last": 0.20205062627792358,
+   "spear_first": 1.0,
+   "spear_last": 0.36274647651312364
+  },
+  {
+   "prompt": "Heart-shaped Mercury",
+   "pi": 1,
+   "step": 3,
+   "n_blocks": 36,
+   "var_first": 1.0445693731307983,
+   "var_last": 56864928.0,
+   "var_growth": 54438632.28496124,
+   "top10_first": 0.11185431480407715,
+   "top10_last": 0.210310697555542,
+   "spear_first": 1.0,
+   "spear_last": 0.09507842119552097
+  },
+  {
+   "prompt": "Heart-shaped Mercury",
+   "pi": 1,
+   "step": 5,
+   "n_blocks": 36,
+   "var_first": 1.1082351207733154,
+   "var_last": 104322112.0,
+   "var_growth": 94133555.27589224,
+   "top10_first": 0.11036179214715958,
+   "top10_last": 0.235624298453331,
+   "spear_first": 1.0,
+   "spear_last": 0.08058586754602896
+  },
+  {
+   "prompt": "Pyramids of Giza made of lava",
+   "pi": 2,
+   "step": 1,
+   "n_blocks": 36,
+   "var_first": 1.0339629650115967,
+   "var_last": 1742958.0,
+   "var_growth": 1685706.4121058257,
+   "top10_first": 0.11144087463617325,
+   "top10_last": 0.18140408396720886,
+   "spear_first": 1.0,
+   "spear_last": -0.009071654016697647
+  },
+  {
+   "prompt": "Pyramids of Giza made of lava",
+   "pi": 2,
+   "step": 3,
+   "n_blocks": 36,
+   "var_first": 1.05509614944458,
+   "var_last": 4194203.0,
+   "var_growth": 3975185.581150966,
+   "top10_first": 0.11021871119737625,
+   "top10_last": 0.1980883926153183,
+   "spear_first": 1.0,
+   "spear_last": 0.08230099729705959
+  },
+  {
+   "prompt": "Pyramids of Giza made of lava",
+   "pi": 2,
+   "step": 5,
+   "n_blocks": 36,
+   "var_first": 1.089411973953247,
+   "var_last": 10982757.0,
+   "var_growth": 10081362.48048191,
+   "top10_first": 0.10941839218139648,
+   "top10_last": 0.2095804065465927,
+   "spear_first": 1.0,
+   "spear_last": 0.08881896082024415
+  },
+  {
+   "prompt": "Machu Picchu made of clay",
+   "pi": 3,
+   "step": 1,
+   "n_blocks": 36,
+   "var_first": 1.0855393409729004,
+   "var_last": 2120988.0,
+   "var_growth": 1953856.4103066889,
+   "top10_first": 0.11120107769966125,
+   "top10_last": 0.19048132002353668,
+   "spear_first": 1.0,
+   "spear_last": 0.1599078259166338
+  },
+  {
+   "prompt": "Machu Picchu made of clay",
+   "pi": 3,
+   "step": 3,
+   "n_blocks": 36,
+   "var_first": 1.092386245727539,
+   "var_last": 16746458.0,
+   "var_growth": 15330161.896030381,
+   "top10_first": 0.10999687761068344,
+   "top10_last": 0.2303103506565094,
+   "spear_first": 1.0,
+   "spear_last": 0.11526512121964969
+  },
+  {
+   "prompt": "Machu Picchu made of clay",
+   "pi": 3,
+   "step": 5,
+   "n_blocks": 36,
+   "var_first": 1.1157846450805664,
+   "var_last": 30374464.0,
+   "var_growth": 27222514.787167355,
+   "top10_first": 0.109825499355793,
+   "top10_last": 0.2470739185810089,
+   "spear_first": 1.0,
+   "spear_last": 0.027591942184031288
+  },
+  {
+   "prompt": "Angkor Wat made of jelly",
+   "pi": 4,
+   "step": 1,
+   "n_blocks": 36,
+   "var_first": 1.0449960231781006,
+   "var_last": 1839054.75,
+   "var_growth": 1759867.702086524,
+   "top10_first": 0.11070819944143295,
+   "top10_last": 0.17843134701251984,
+   "spear_first": 1.0,
+   "spear_last": 0.06160938117466904
+  },
+  {
+   "prompt": "Angkor Wat made of jelly",
+   "pi": 4,
+   "step": 3,
+   "n_blocks": 36,
+   "var_first": 1.0829695463180542,
+   "var_last": 10149327.0,
+   "var_growth": 9371756.606181864,
+   "top10_first": 0.10948771983385086,
+   "top10_last": 0.2222408950328827,
+   "spear_first": 1.0,
+   "spear_last": 0.0228833381221943
+  },
+  {
+   "prompt": "Angkor Wat made of jelly",
+   "pi": 4,
+   "step": 5,
+   "n_blocks": 36,
+   "var_first": 1.132552981376648,
+   "var_last": 24364470.0,
+   "var_growth": 21512874.364945244,
+   "top10_first": 0.10893940180540085,
+   "top10_last": 0.23846842348575592,
+   "spear_first": 1.0,
+   "spear_last": -0.059812285660753285
+  },
+  {
+   "prompt": "Big Ben made of lava",
+   "pi": 5,
+   "step": 1,
+   "n_blocks": 36,
+   "var_first": 1.0483264923095703,
+   "var_last": 2950100.0,
+   "var_growth": 2814104.214327951,
+   "top10_first": 0.1125231608748436,
+   "top10_last": 0.18819880485534668,
+   "spear_first": 1.0,
+   "spear_last": 0.2031432882660725
+  },
+  {
+   "prompt": "Big Ben made of lava",
+   "pi": 5,
+   "step": 3,
+   "n_blocks": 36,
+   "var_first": 1.0845756530761719,
+   "var_last": 9511587.0,
+   "var_growth": 8769869.554993581,
+   "top10_first": 0.1113046184182167,
+   "top10_last": 0.21390566229820251,
+   "spear_first": 1.0,
+   "spear_last": 0.19417244794502544
+  },
+  {
+   "prompt": "Big Ben made of lava",
+   "pi": 5,
+   "step": 5,
+   "n_blocks": 36,
+   "var_first": 1.101195216178894,
+   "var_last": 24628948.0,
+   "var_growth": 22365651.101774238,
+   "top10_first": 0.11002309620380402,
+   "top10_last": 0.22423680126667023,
+   "spear_first": 1.0,
+   "spear_last": 0.154736513007094
+  }
+ ]
+}
