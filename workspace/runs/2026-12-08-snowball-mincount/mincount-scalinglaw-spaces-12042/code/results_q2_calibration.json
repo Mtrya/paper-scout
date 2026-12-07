@@ -1,0 +1,22 @@
+{
+ "seed": 42,
+ "V": 20000,
+ "C": 250000,
+ "corpus_bytes": 18342205,
+ "exact_match": true,
+ "b_counter": -1.0034,
+ "b_theory": -1.0034,
+ "a_per_m": {
+  "10": 0.8573,
+  "30": 0.9977,
+  "100": 0.9897,
+  "300": 0.997,
+  "1000": 1.007
+ },
+ "a_mean": 0.9697,
+ "verdict": {
+  "exact": true,
+  "b_ok": false,
+  "a_ok": false
+ }
+}

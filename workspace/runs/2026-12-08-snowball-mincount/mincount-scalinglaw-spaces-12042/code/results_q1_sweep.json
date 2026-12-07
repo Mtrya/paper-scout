@@ -1,0 +1,139 @@
+{
+ "N": 56681098,
+ "eval_bytes": 6297672,
+ "m_star_by_K": {
+  "50000": 34,
+  "10000": 75,
+  "200000": 17
+ },
+ "results": [
+  {
+   "K": 50000,
+   "m": 1,
+   "train_s": 4.97,
+   "vocab": 50000,
+   "eval_bpb": 2.45413,
+   "m_over_mstar": 0.0294
+  },
+  {
+   "K": 50000,
+   "m": 2,
+   "train_s": 5.39,
+   "vocab": 50000,
+   "eval_bpb": 2.20343,
+   "m_over_mstar": 0.0588
+  },
+  {
+   "K": 50000,
+   "m": 4,
+   "train_s": 5.85,
+   "vocab": 50000,
+   "eval_bpb": 2.19574,
+   "m_over_mstar": 0.1176
+  },
+  {
+   "K": 50000,
+   "m": 8,
+   "train_s": 5.15,
+   "vocab": 50000,
+   "eval_bpb": 2.13591,
+   "m_over_mstar": 0.2353
+  },
+  {
+   "K": 50000,
+   "m": 16,
+   "train_s": 5.18,
+   "vocab": 50000,
+   "eval_bpb": 2.12961,
+   "m_over_mstar": 0.4706
+  },
+  {
+   "K": 50000,
+   "m": 32,
+   "train_s": 4.77,
+   "vocab": 50000,
+   "eval_bpb": 2.10839,
+   "m_over_mstar": 0.9412
+  },
+  {
+   "K": 50000,
+   "m": 34,
+   "train_s": 4.4,
+   "vocab": 50000,
+   "eval_bpb": 2.10732,
+   "m_over_mstar": 1.0
+  },
+  {
+   "K": 50000,
+   "m": 64,
+   "train_s": 3.96,
+   "vocab": 50000,
+   "eval_bpb": 2.13306,
+   "m_over_mstar": 1.8824
+  },
+  {
+   "K": 50000,
+   "m": 128,
+   "train_s": 3.53,
+   "vocab": 50000,
+   "eval_bpb": 2.17161,
+   "m_over_mstar": 3.7647
+  },
+  {
+   "K": 50000,
+   "m": 256,
+   "train_s": 3.23,
+   "vocab": 38208,
+   "eval_bpb": 2.25931,
+   "m_over_mstar": 7.5294
+  },
+  {
+   "K": 10000,
+   "m": 19,
+   "train_s": 4.29,
+   "vocab": 10000,
+   "eval_bpb": 2.36372,
+   "m_over_mstar": 0.2533
+  },
+  {
+   "K": 10000,
+   "m": 75,
+   "train_s": 4.34,
+   "vocab": 10000,
+   "eval_bpb": 2.35576,
+   "m_over_mstar": 1.0
+  },
+  {
+   "K": 10000,
+   "m": 300,
+   "train_s": 3.21,
+   "vocab": 10000,
+   "eval_bpb": 2.42273,
+   "m_over_mstar": 4.0
+  },
+  {
+   "K": 200000,
+   "m": 4,
+   "train_s": 6.62,
+   "vocab": 200000,
+   "eval_bpb": 2.15774,
+   "m_over_mstar": 0.2353
+  },
+  {
+   "K": 200000,
+   "m": 17,
+   "train_s": 5.7,
+   "vocab": 200000,
+   "eval_bpb": 2.06825,
+   "m_over_mstar": 1.0
+  },
+  {
+   "K": 200000,
+   "m": 68,
+   "train_s": 4.1,
+   "vocab": 118647,
+   "eval_bpb": 2.09838,
+   "m_over_mstar": 4.0
+  }
+ ]
+}

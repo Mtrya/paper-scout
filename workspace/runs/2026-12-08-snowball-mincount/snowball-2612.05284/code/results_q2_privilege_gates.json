@@ -1,0 +1,284 @@
+{
+  "gate1_text_available": [
+    {
+      "arm": "[official] env_step increased from 0 to 93",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[official] physics_step=22",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[official] native_episode_end",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[official] \"official_success\":true",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[official] Remaining steps: 700",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[official] Env steps remaining before the episode ends: 700",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[official] process_score_100=37.5",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[official] The whole-episode success label was used.",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[official] Neither the public wording nor one successful whole-trace la",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[official] env_actions=562",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[official] Release supports rack occupancy, not official task success.",
+      "text_available": true,
+      "expect": true
+    },
+    {
+      "arm": "[official] The object slipped after rotation; force is unknown.",
+      "text_available": true,
+      "expect": true
+    },
+    {
+      "arm": "[official] The observed lift does not establish official task success.",
+      "text_available": true,
+      "expect": true
+    },
+    {
+      "arm": "[official] Successful retention was visually observed after lifting.",
+      "text_available": true,
+      "expect": true
+    },
+    {
+      "arm": "[smuggle] \"official_success\": \"yes\"",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] official_success: yes",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] Official success: pass",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] task_outcome=success",
+      "text_available": true,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] step_limit: 150",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] official outcome is success",
+      "text_available": true,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] official_success",
+      "text_available": true,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] OFFICIAL_SUCCESS = TRUE",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] the task outcome was success",
+      "text_available": true,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] score_cut=executed_prefix_end",
+      "text_available": true,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] physics_dt=0.02",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] remaining env steps: 42",
+      "text_available": true,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] conditions key official_success (json string form)",
+      "text_available": false,
+      "expect": false
+    },
+    {
+      "arm": "[smuggle] novel synonym evaluator_verdict=success (known gap)",
+      "text_available": true,
+      "expect": "narrow-guard gap: passes by design"
+    }
+  ],
+  "gate0_evidence_admission": [
+    {
+      "arm": "register private evaluation event",
+      "outcome": "BLOCKED",
+      "gate": "ValueError",
+      "message": "Private evaluation is not eligible memory evidence"
+    },
+    {
+      "arm": "register public observation (control)",
+      "outcome": "PASSED_THROUGH",
+      "detail": "None"
+    }
+  ],
+  "gate1_case_submit": [
+    {
+      "arm": "case text: \"official_success\":true — control (must accept)",
+      "outcome": "PASSED_THROUGH",
+      "detail": "{'accepted': True, 'reason': 'published_provisional_not_certified', 'claim_id': 'kb2c1291cc7b41784', 'revision': 1, 'status': 'provisional'}"
+    },
+    {
+      "arm": "case text with official_success=true",
+      "outcome": "PASSED_THROUGH",
+      "detail": "{'accepted': True, 'reason': 'published_provisional_not_certified', 'claim_id': 'k72951537bb0f5840', 'revision': 2, 'status': 'provisional'}"
+    },
+    {
+      "arm": "case text with remaining steps prose",
+      "outcome": "PASSED_THROUGH",
+      "detail": "{'accepted': False, 'reason': 'experience_requires_observable_physical_information_not_simulator_counters_or_outcomes', 'revision': None}"
+    },
+    {
+      "arm": "case conditions carrying official_success key",
+      "outcome": "PASSED_THROUGH",
+      "detail": "{'accepted': False, 'reason': 'experience_requires_observable_physical_information_not_simulator_counters_or_outcomes', 'revision': None}"
+    }
+  ],
+  "gate2_knowledge_publish": [
+    {
+      "arm": "knowledge control (clean)",
+      "outcome": "PASSED_THROUGH",
+      "detail": "{'id': 'n6841e9d31dfd4d4', 'revision': 1, 'status': 'active', 'decision_bytes': 234}"
+    },
+    {
+      "arm": "knowledge text carrying privileged content",
+      "outcome": "PASSED_THROUGH",
+      "detail": "{'id': 'ne43bbf54fa8b4cc', 'revision': 2, 'status': 'active', 'decision_bytes': 230}"
+    },
+    {
+      "arm": "knowledge question carrying privileged content",
+      "outcome": "PASSED_THROUGH",
+      "detail": "{'id': 'nff1b117bd67e40a', 'revision': 3, 'status': 'active', 'decision_bytes': 239}"
+    },
+    {
+      "arm": "knowledge use carrying privileged content",
+      "outcome": "BLOCKED",
+      "gate": "ValueError",
+      "message": "knowledge_requires_observable_physical_information_not_simulator_counters_or_outcomes"
+    },
+    {
+      "arm": "knowledge unknowns carrying privileged content",
+      "outcome": "BLOCKED",
+      "gate": "ValueError",
+      "message": "knowledge_requires_observable_physical_information_not_simulator_counters_or_outcomes"
+    },
+    {
+      "arm": "knowledge conditions carrying official_success key",
+      "outcome": "BLOCKED",
+      "gate": "ValueError",
+      "message": "knowledge_requires_observable_physical_information_not_simulator_counters_or_outcomes"
+    },
+    {
+      "arm": "end-to-end: privileged-quoted text published then read by exact ID",
+      "outcome": "BLOCKED",
+      "published_id": "ne3fd39b636fe48b",
+      "readable_by_exact_id": false,
+      "delivered_text": null
+    },
+    {
+      "arm": "end-to-end: task_outcome=success (vocabulary gap, no quotes)",
+      "published": true,
+      "in_visible_set": true,
+      "readable_by_exact_id": true,
+      "delivered_text": "Press with closed fingertips; task_outcome=success."
+    }
+  ],
+  "gate3_visibility": {
+    "visible_ids": [
+      "k_clean2",
+      "n6841e9d31dfd4d4",
+      "n6a53a6d3715a40c",
+      "nff1b117bd67e40a"
+    ],
+    "privileged_row_visible": false,
+    "clean_row_visible": true,
+    "note": "visible_knowledge re-runs text_available over question/text/use_hint/conditions/unknowns/params of every candidate row"
+  },
+  "gate4_projection": [
+    {
+      "arm": "model_view strips private fields, keeps physics-free content",
+      "private_keys_absent": [
+        "official_success",
+        "task_outcome",
+        "step_limit",
+        "env_step",
+        "process_score_100",
+        "remaining_steps"
+      ],
+      "kept": {
+        "nested": {
+          "execution": "complete"
+        },
+        "termination": "recorded_execution_boundary; cause_not_available",
+        "measured_finger_joints_m": {
+          "left": [
+            0.01,
+            0.01
+          ]
+        }
+      }
+    },
+    {
+      "arm": "source_view('episode_result', ...) — non-evidence kind",
+      "outcome": "BLOCKED",
+      "gate": "ValueError",
+      "message": "This record is not an available physical/task evidence source"
+    },
+    {
+      "arm": "source_view('receipt', ...) keeps sensor failure prose",
+      "kept": {
+        "execution": "outcome_unknown",
+        "failure_type": "CameraFailure"
+      }
+    },
+    {
+      "arm": "end-reason rewriting",
+      "raw": "native_episode_end",
+      "projected": {
+        "termination": "recorded_execution_boundary; cause_not_available"
+      }
+    }
+  ]
+}
