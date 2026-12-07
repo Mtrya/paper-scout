@@ -1,0 +1,26 @@
+{
+ "snowball-fig1": {
+  "file": "assets/snowball-fig1-overview.png",
+  "caption": "SnowBall 总览（引自论文图 1）。上排为冻结执行 VLM 的直接控制回路与记忆检索范围，下排为经验库的三层结构。看图要点：三层不是三份独立数据，而是同一交互的三种回答粒度——原始证据可整段回看、条件案例给出适用场景、可复用知识是带条件与证据链接的浓缩结论；知识条目示例（保持孔位畅通再抓取……）直接可读。"
+ },
+ "snowball-fig2": {
+  "file": "assets/snowball-fig2-execution-memory.png",
+  "caption": "执行回路与经验管理四步（引自论文图 2）。A：执行 VLM 可单步下发末端位姿目标，或分段预览（机器人预览时静止、批准后执行）；B：经验管理的触发→条件案例→评估→入库四步，评估阶段的支持/冲突/证据不足三分支就是递归修订的全部逻辑——冲突不删条目而是收窄适用范围，证据不足则把案例挂着待补；C：Make Toast 全流程示例。"
+ },
+ "snowball-fig3": {
+  "file": "assets/snowball-fig3-probe-results.png",
+  "caption": "本轮两探针结果（本机 CPU，官方仓真实工具入口，合成经验库）。左：适用条件字段审计——声明条件不合（左臂条目对右臂会话）时返回卡片仅标注 unknown_conditions 与 different_descriptions，default_eligible 仍为 True，物理适用性裁决交给执行 VLM；宿主的硬降级覆盖四类：结构依赖 pin 变化、反例或来源争议、hypothesis 强度、规划器拒路时对该臂条目的前提冲突审查，自由文本条件不合不在其列。右：特权信息穿透测试的三路判定矩阵——自由文本字段中带引号的特权模式（\"official_success\":true）因发布闸先 JSON 序列化再扫正则而漏过写入，读侧可见集对原始文本重扫将其拦下（入库但不可见）；无引号的词表缺口型表述（task_outcome=success 等）则发布、入可见集、原文直达模型；同样内容放进结构化字段（use/unknowns/conditions）时发布闸整条拒绝。"
+ },
+ "mincount-figA": {
+  "file": "assets/mincount-figA-causal-chain.png",
+  "caption": "截断阈值 Scaling Law 的因果链（本轮自绘）。语料 N 经 n-gram 计数与阈值 m 截断后留下 D 个存活 n-gram，再经预切分与候选组合、剪枝得到目标词表 K；两条幂律假设（存活律与词表律）沿管道标注，从给定 (N,K) 反解出最优阈值 m*，代入 a=1/2、b=1、c=2 即得 √(N/K)。本轮审计的关键结论标注在管道旁：b=1 有 Zipf 解析锚，a=1/2 与实测矛盾（真实拟合值≈1），c=2 由公式反推。"
+ },
+ "mincount-figB": {
+  "file": "assets/mincount-figB-zipf-truncation.png",
+  "caption": "Zipf 截断几何与实测存活曲线（本轮自绘+实测）。左：log-log 下计数-秩呈斜率 −1 的直线（Zipf 幂次 1），阈值 m 是一条水平线，存活 n-gram 数 D 即直线上方的秩数——N 增大使直线上移、m 上移使存活减少，b=1 由此一眼可见。右：中文维基语料上实测的 D(m) 曲线与解析基准对照，标定臂在合成严格 Zipf 语料上与解析值逐位相等。"
+ },
+ "mincount-figC": {
+  "file": "assets/mincount-figC-sweet-spot.png",
+  "caption": "甜点平坦性实测（本轮探针，中文维基 56.7MB 训练/6.3MB 留出，三个词表规模 K；单语料实测，多语种平坦性未独立复算）。横轴为 m 与 auto 阈值 m* 之比（对数刻度），纵轴为留出集 BPB 相对 m* 处的恶化幅度。三个 K 的谷底全部落在比值 1 处（auto 点即各自网格最低点）；K=50000 上 m/m* 在 [0.5, 2] 内恶化不超过 1.3%，偏离 4 倍不超过 3.1%（K=200000 偏离 4 倍时恶化 4.3%），而 m=1 恶化 16.4%；K=50000、m=256 时存活 n-gram 池不足，词表塌缩到 38,208（BPB +7.2%）——这是原文没有报告的失效模式。"
+ }
+}

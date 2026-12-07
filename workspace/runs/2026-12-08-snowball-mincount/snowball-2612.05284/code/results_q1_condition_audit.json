@@ -1,0 +1,539 @@
+{
+  "knowledge_identity": {
+    "k_counter": {
+      "id": "nd54177c94ad6478",
+      "revision": 1
+    },
+    "k_clean": {
+      "id": "n752ebc80e9df492",
+      "revision": 2
+    },
+    "k_hyp": {
+      "id": "nfedbc5559938463",
+      "revision": 3
+    },
+    "k_pin": {
+      "id": "ndccc672ff6e943c",
+      "revision": 4
+    },
+    "k_fat": {
+      "id": "n9ca4d881b5df40e",
+      "revision": 5
+    },
+    "k_fat2": {
+      "id": "n92d006b85e1b4d4",
+      "revision": 6
+    }
+  },
+  "arms": {
+    "A_empty_context": {
+      "status": "records_found",
+      "interpretation": "Ranked historical candidates, not verified relevance or applicability. Declared conditions are not measurements; explicit counter references are not exhaustive or reviewed.",
+      "selection_policy": "bm_first-interleave20-statement-v1",
+      "omitted_candidates": 4,
+      "has_continuation": true,
+      "cards": [
+        {
+          "delivery_rank": 1,
+          "id": "n92d006b85e1b4d4",
+          "revision": 6,
+          "default_eligible": true,
+          "strength": "observation",
+          "conditions": {
+            "arm": "left"
+          },
+          "applicability": {
+            "changed_dependencies": [],
+            "unknown_conditions": [
+              "arm"
+            ],
+            "different_conditions": null,
+            "different_descriptions": null,
+            "unknown_dependencies": []
+          },
+          "support_cases": 1,
+          "counter_cases": 0,
+          "counter_sources": null,
+          "source_contested": false,
+          "source_revised": null,
+          "retrieval": {
+            "bm_rank": 1,
+            "dense_rank": 2
+          }
+        },
+        {
+          "delivery_rank": 2,
+          "id": "n752ebc80e9df492",
+          "revision": 2,
+          "default_eligible": true,
+          "strength": "observation",
+          "conditions": {
+            "arm": "left",
+            "gripper": "closed"
+          },
+          "applicability": {
+            "changed_dependencies": [],
+            "unknown_conditions": [
+              "arm",
+              "gripper"
+            ],
+            "different_conditions": null,
+            "different_descriptions": null,
+            "unknown_dependencies": []
+          },
+          "support_cases": 1,
+          "counter_cases": 0,
+          "counter_sources": null,
+          "source_contested": false,
+          "source_revised": null,
+          "retrieval": {
+            "bm_rank": 5,
+            "dense_rank": 1
+          }
+        }
+      ]
+    },
+    "B_match": {
+      "status": "records_found",
+      "interpretation": "Ranked historical candidates, not verified relevance or applicability. Declared conditions are not measurements; explicit counter references are not exhaustive or reviewed.",
+      "selection_policy": "bm_first-interleave20-statement-v1",
+      "omitted_candidates": 4,
+      "has_continuation": true,
+      "cards": [
+        {
+          "delivery_rank": 1,
+          "id": "n92d006b85e1b4d4",
+          "revision": 6,
+          "default_eligible": true,
+          "strength": "observation",
+          "conditions": {
+            "arm": "left"
+          },
+          "applicability": {
+            "changed_dependencies": [],
+            "unknown_conditions": [],
+            "different_conditions": null,
+            "different_descriptions": null,
+            "unknown_dependencies": []
+          },
+          "support_cases": 1,
+          "counter_cases": 0,
+          "counter_sources": null,
+          "source_contested": false,
+          "source_revised": null,
+          "retrieval": {
+            "bm_rank": 1,
+            "dense_rank": 2
+          }
+        },
+        {
+          "delivery_rank": 2,
+          "id": "n752ebc80e9df492",
+          "revision": 2,
+          "default_eligible": true,
+          "strength": "observation",
+          "conditions": {
+            "arm": "left",
+            "gripper": "closed"
+          },
+          "applicability": {
+            "changed_dependencies": [],
+            "unknown_conditions": [],
+            "different_conditions": null,
+            "different_descriptions": null,
+            "unknown_dependencies": []
+          },
+          "support_cases": 1,
+          "counter_cases": 0,
+          "counter_sources": null,
+          "source_contested": false,
+          "source_revised": null,
+          "retrieval": {
+            "bm_rank": 5,
+            "dense_rank": 1
+          }
+        }
+      ]
+    },
+    "C_arm_mismatch": {
+      "status": "records_found",
+      "interpretation": "Ranked historical candidates, not verified relevance or applicability. Declared conditions are not measurements; explicit counter references are not exhaustive or reviewed.",
+      "selection_policy": "bm_first-interleave20-statement-v1",
+      "omitted_candidates": 3,
+      "has_continuation": true,
+      "cards": [
+        {
+          "delivery_rank": 1,
+          "id": "n92d006b85e1b4d4",
+          "revision": 6,
+          "default_eligible": true,
+          "strength": "observation",
+          "conditions": {
+            "arm": "left"
+          },
+          "applicability": {
+            "changed_dependencies": [],
+            "unknown_conditions": [
+              "arm"
+            ],
+            "different_conditions": null,
+            "different_descriptions": {
+              "arm": {
+                "source": "left",
+                "current": "right"
+              }
+            },
+            "unknown_dependencies": []
+          },
+          "support_cases": 1,
+          "counter_cases": 0,
+          "counter_sources": null,
+          "source_contested": false,
+          "source_revised": null,
+          "retrieval": {
+            "bm_rank": 1,
+            "dense_rank": 2
+          }
+        },
+        {
+          "delivery_rank": null,
+          "id": "n752ebc80e9df492",
+          "revision": 2,
+          "navigation_only": true,
+          "exact_read_required": false,
+          "statement_bytes": 1193,
+          "bm_rank": 5,
+          "dense_rank": 1
+        },
+        {
+          "delivery_rank": null,
+          "id": "n9ca4d881b5df40e",
+          "revision": 5,
+          "navigation_only": true,
+          "exact_read_required": false,
+          "statement_bytes": 4232,
+          "bm_rank": 2,
+          "dense_rank": 3
+        }
+      ]
+    },
+    "D_planning_right_arm": {
+      "status": "records_found",
+      "interpretation": "Ranked historical candidates, not verified relevance or applicability. Declared conditions are not measurements; explicit counter references are not exhaustive or reviewed.",
+      "selection_policy": "planning-arm-v1",
+      "omitted_candidates": 3,
+      "has_continuation": true,
+      "cards": [
+        {
+          "delivery_rank": 1,
+          "id": "n92d006b85e1b4d4",
+          "revision": 6,
+          "default_eligible": false,
+          "strength": "observation",
+          "conditions": {
+            "arm": "left"
+          },
+          "applicability": {
+            "changed_dependencies": [],
+            "unknown_conditions": [
+              "arm"
+            ],
+            "different_conditions": null,
+            "different_descriptions": {
+              "arm": {
+                "source": "left",
+                "current": "right"
+              }
+            },
+            "unknown_dependencies": []
+          },
+          "support_cases": 1,
+          "counter_cases": 0,
+          "counter_sources": null,
+          "source_contested": false,
+          "source_revised": null,
+          "retrieval": {
+            "bm_rank": 1,
+            "dense_rank": 2
+          }
+        },
+        {
+          "delivery_rank": null,
+          "id": "n752ebc80e9df492",
+          "revision": 2,
+          "navigation_only": true,
+          "exact_read_required": false,
+          "statement_bytes": 1239,
+          "bm_rank": 5,
+          "dense_rank": 1
+        },
+        {
+          "delivery_rank": null,
+          "id": "n9ca4d881b5df40e",
+          "revision": 5,
+          "navigation_only": true,
+          "exact_read_required": false,
+          "statement_bytes": 4278,
+          "bm_rank": 2,
+          "dense_rank": 3
+        }
+      ]
+    },
+    "E_execution_pin_changed": {
+      "status": "records_found",
+      "interpretation": "Ranked historical candidates, not verified relevance or applicability. Declared conditions are not measurements; explicit counter references are not exhaustive or reviewed.",
+      "selection_policy": "bm_first-interleave20-statement-v1",
+      "omitted_candidates": 4,
+      "has_continuation": true,
+      "cards": [
+        {
+          "delivery_rank": 1,
+          "id": "n92d006b85e1b4d4",
+          "revision": 6,
+          "default_eligible": true,
+          "strength": "observation",
+          "conditions": {
+            "arm": "left"
+          },
+          "applicability": {
+            "changed_dependencies": [],
+            "unknown_conditions": [],
+            "different_conditions": null,
+            "different_descriptions": null,
+            "unknown_dependencies": []
+          },
+          "support_cases": 1,
+          "counter_cases": 0,
+          "counter_sources": null,
+          "source_contested": false,
+          "source_revised": null,
+          "retrieval": {
+            "bm_rank": 1,
+            "dense_rank": 2
+          }
+        },
+        {
+          "delivery_rank": 2,
+          "id": "n752ebc80e9df492",
+          "revision": 2,
+          "default_eligible": true,
+          "strength": "observation",
+          "conditions": {
+            "arm": "left",
+            "gripper": "closed"
+          },
+          "applicability": {
+            "changed_dependencies": [],
+            "unknown_conditions": [],
+            "different_conditions": null,
+            "different_descriptions": null,
+            "unknown_dependencies": []
+          },
+          "support_cases": 1,
+          "counter_cases": 0,
+          "counter_sources": null,
+          "source_contested": false,
+          "source_revised": null,
+          "retrieval": {
+            "bm_rank": 5,
+            "dense_rank": 1
+          }
+        }
+      ]
+    },
+    "F_default_budget_6000B": {
+      "status": "records_found",
+      "interpretation": "Ranked historical candidates, not verified relevance or applicability. Declared conditions are not measurements; explicit counter references are not exhaustive or reviewed.",
+      "selection_policy": "bm_first-interleave20-statement-v1",
+      "omitted_candidates": 4,
+      "has_continuation": true,
+      "cards": [
+        {
+          "delivery_rank": 1,
+          "id": "n92d006b85e1b4d4",
+          "revision": 6,
+          "default_eligible": true,
+          "strength": "observation",
+          "conditions": {
+            "arm": "left"
+          },
+          "applicability": {
+            "changed_dependencies": [],
+            "unknown_conditions": [],
+            "different_conditions": null,
+            "different_descriptions": null,
+            "unknown_dependencies": []
+          },
+          "support_cases": 1,
+          "counter_cases": 0,
+          "counter_sources": null,
+          "source_contested": false,
+          "source_revised": null,
+          "retrieval": {
+            "bm_rank": 1,
+            "dense_rank": 2
+          }
+        },
+        {
+          "delivery_rank": 2,
+          "id": "n752ebc80e9df492",
+          "revision": 2,
+          "default_eligible": true,
+          "strength": "observation",
+          "conditions": {
+            "arm": "left",
+            "gripper": "closed"
+          },
+          "applicability": {
+            "changed_dependencies": [],
+            "unknown_conditions": [],
+            "different_conditions": null,
+            "different_descriptions": null,
+            "unknown_dependencies": []
+          },
+          "support_cases": 1,
+          "counter_cases": 0,
+          "counter_sources": null,
+          "source_contested": false,
+          "source_revised": null,
+          "retrieval": {
+            "bm_rank": 5,
+            "dense_rank": 1
+          }
+        }
+      ]
+    },
+    "G_case_level": {
+      "status": "records_found",
+      "interpretation": "Candidate historical material, not a certified answer. Check object, action and IF scope; revise query scope if mismatched. Current observations take precedence.",
+      "cards": [
+        {
+          "id": "k4ae80fb4c28522e7",
+          "revision": 4,
+          "text": "A left-arm steeply tilted press completed its motion but the lever rem",
+          "category": "conditional_candidate",
+          "physical_conditions": null,
+          "body_and_binding": {},
+          "different_conditions": [],
+          "different_descriptions": {},
+          "metric_qualification": "historical_contract_only",
+          "current_fact": false,
+          "geometry_equivalence": "unknown_not_proved_by_binding_identity"
+        },
+        {
+          "id": "k250cce9fa2a5839d",
+          "revision": 1,
+          "text": "A left-arm press with empty closed fingertips displaced the lever; the",
+          "category": "conditional_candidate",
+          "physical_conditions": null,
+          "body_and_binding": {},
+          "different_conditions": [],
+          "different_descriptions": {},
+          "metric_qualification": "historical_contract_only",
+          "current_fact": false,
+          "geometry_equivalence": "unknown_not_proved_by_binding_identity"
+        },
+        {
+          "id": "k8447f7a26638ad26",
+          "revision": 2,
+          "text": "A left-arm press under the recorded execution stack displaced the leve",
+          "category": "conditional_candidate",
+          "physical_conditions": null,
+          "body_and_binding": {},
+          "different_conditions": [],
+          "different_descriptions": {},
+          "metric_qualification": "historical_contract_only",
+          "current_fact": false,
+          "geometry_equivalence": "unknown_not_proved_by_binding_identity"
+        }
+      ]
+    },
+    "I_pin_baseline": {
+      "id": "ndccc672ff6e943c",
+      "default_eligible": true,
+      "applicability": {
+        "changed_dependencies": [],
+        "unknown_conditions": [],
+        "different_descriptions": {},
+        "unknown_dependencies": []
+      }
+    },
+    "J_pin_execution_changed": {
+      "id": "ndccc672ff6e943c",
+      "default_eligible": false,
+      "applicability": {
+        "changed_dependencies": [
+          "execution"
+        ],
+        "unknown_conditions": [],
+        "different_descriptions": {},
+        "unknown_dependencies": []
+      }
+    },
+    "K_body_pin_changed": {
+      "status": "records_found",
+      "cards": [
+        {
+          "id": "kce081c5e01c42b74",
+          "revision": 3,
+          "text": "The held marker tip sits 34 mm beyond the flange along the g",
+          "category": "analogy",
+          "body_and_binding": {
+            "body": "differ"
+          },
+          "different_conditions": [
+            "body"
+          ],
+          "metric_qualification": "historical_contract_only"
+        }
+      ]
+    },
+    "H_exact_detail_counter": {
+      "id": "nd54177c94ad6478",
+      "default_eligible": false,
+      "counter_cases": 1,
+      "counter_sources": [
+        {
+          "type": "case",
+          "id": "k4ae80fb4c28522e7",
+          "revision": 4,
+          "author_reason": "Tilted press left the lever high.",
+          "added_with_unchanged_statement": false
+        }
+      ],
+      "source_contested": true,
+      "drill_down": {
+        "refs": [
+          {
+            "id": "k250cce9fa2a5839d",
+            "reason": "Witnessed persistent displacement.",
+            "relation": "support",
+            "revision": 1,
+            "type": "case"
+          },
+          {
+            "id": "k4ae80fb4c28522e7",
+            "reason": "Tilted press left the lever high.",
+            "relation": "counter",
+            "revision": 4,
+            "type": "case"
+          }
+        ],
+        "qualification": "Secondary evidence; IF premises are not established current state or verified physics",
+        "source_coverage": {
+          "traces": [
+            {
+              "run": "episode",
+              "covered_receipts": [
+                "episode:e000003"
+              ],
+              "uncovered_between_sources": []
+            }
+          ],
+          "qualification": "Coverage navigation only. List/ref order is not phase order. Gaps are not automatically failures; separate traces are not one continuous demonstrated procedure."
+        },
+        "configuration_basis": {}
+      }
+    }
+  }
+}
