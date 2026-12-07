@@ -1,0 +1,130 @@
+{
+ "arm": "q4_two_layers_k20",
+ "scene": "two-layers",
+ "K": 20,
+ "steps": 150,
+ "dt": 0.0033333333333333335,
+ "gpu": "Tesla T4",
+ "commit": "d8584335350e",
+ "vertices": 23059,
+ "faces": 45411,
+ "wall_seconds": 8.69,
+ "simulated_seconds": 0.5,
+ "eff_fps_60hz": 3.45,
+ "intersection_proxy_note": "detector candidate VT/EE pairs at eps=1e-5 m (proxy for intersecting/touching pairs; paper Table 1 counts exact intersecting triangle pairs per frame)",
+ "per_step": [
+  {
+   "step": 10,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4715228080749512,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 20,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4662818908691406,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 30,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4713695049285889,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 40,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.473775029182434,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 50,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.476233720779419,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 60,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4786487817764282,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 70,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4833123683929443,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 80,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4839438199996948,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 90,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4859572649002075,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 100,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4875938892364502,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 110,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4847151041030884,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 120,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.47969651222229,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 130,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4723808765411377,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 140,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4614908695220947,
+   "body_depth_mm": 0.0
+  },
+  {
+   "step": 150,
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.4601958990097046,
+   "body_depth_mm": 0.0
+  }
+ ],
+ "diverged": false,
+ "final": {
+  "step": 150,
+  "vt_eps": 0,
+  "ee_eps": 0,
+  "edge_max": 1.4601958990097046,
+  "body_depth_mm": 0.0
+ }
+}

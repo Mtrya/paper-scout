@@ -1,0 +1,14 @@
+{
+ "note": "calibration of the instrumented manual loop against the library Solver.step paths (non-graph and CUDA-graph production path) on the native arm: max abs vertex-position difference after 20 steps must be 0 (bitwise) or <1e-6.",
+ "steps": 20,
+ "K": 15,
+ "manual_vs_library_max_abs_diff": 0.00026232004165649414,
+ "manual_vs_library_ok": false,
+ "graph_vs_nongraph_max_abs_diff": 0.0004805028438568115,
+ "graph_vs_nongraph_ok": false,
+ "nongraph_seconds": 1.93,
+ "graph_seconds": 2.43,
+ "manual_seconds": 33.89,
+ "gpu": "Tesla T4",
+ "commit": "d8584335350e"
+}

@@ -1,0 +1,13 @@
+{
+ "arm": "q4_two_layers_k5_graph",
+ "K": 5,
+ "steps": 150,
+ "cuda_graph": true,
+ "gpu": "Tesla T4",
+ "wall_seconds": 9.8,
+ "eff_fps_60hz": 3.06,
+ "vt_eps": 0,
+ "ee_eps": 0,
+ "edge_max": 1.4567110538482666,
+ "diverged": false
+}
