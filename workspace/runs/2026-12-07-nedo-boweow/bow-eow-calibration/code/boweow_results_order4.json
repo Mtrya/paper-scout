@@ -1,0 +1,753 @@
+{
+ "config": {
+  "seed": 20261207,
+  "sentences": 4000,
+  "order": 4,
+  "lm_min_count": 5,
+  "vocab_min_count": 3,
+  "rounds": 5,
+  "out": "boweow_results_order4.json",
+  "alphabet_size": 64,
+  "true_vocab_size": 53,
+  "traps": [
+   "什么|时候",
+   "很|好",
+   "去|北京"
+  ],
+  "nested": [
+   "北京大学",
+   "大学生",
+   "经济学",
+   "研究生"
+  ]
+ },
+ "corpus": {
+  "sentences": 4000,
+  "chars": 65347,
+  "true_tokens": 39996,
+  "true_vocab_size": 53,
+  "true_mean_word_len": 1.6338,
+  "nested_counts": {
+   "北京大学": 571,
+   "大学生": 444,
+   "经济学": 294,
+   "研究生": 311
+  },
+  "trap_counts": {
+   "什么|时候": 546,
+   "很|好": 454,
+   "去|北京": 170
+  }
+ },
+ "arms": {
+  "classic": {
+   "boundary": {
+    "precision": 0.9999,
+    "recall": 0.4961,
+    "f1": 0.6632
+   },
+   "word": {
+    "precision": 0.3015,
+    "recall": 0.1648,
+    "f1": 0.2131
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0158,
+   "pred_vocab_size": 3348,
+   "mean_word_len": 2.9893,
+   "trap_cut_rate": {
+    "什么|时候": 0.0,
+    "很|好": 0.0,
+    "去|北京": 0.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0,
+    "大学生": 0.0,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {
+    "们": 2
+   },
+   "single_char_tokens": 3014,
+   "single_char_matched": 3014
+  },
+  "degen_q05": {
+   "boundary": {
+    "precision": 0.9999,
+    "recall": 0.4961,
+    "f1": 0.6632
+   },
+   "word": {
+    "precision": 0.3015,
+    "recall": 0.1648,
+    "f1": 0.2131
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0158,
+   "pred_vocab_size": 3348,
+   "mean_word_len": 2.9893,
+   "trap_cut_rate": {
+    "什么|时候": 0.0,
+    "很|好": 0.0,
+    "去|北京": 0.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0,
+    "大学生": 0.0,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {
+    "们": 2
+   },
+   "single_char_tokens": 3014,
+   "single_char_matched": 3014
+  },
+  "bow_only": {
+   "boundary": {
+    "precision": 1.0,
+    "recall": 0.5865,
+    "f1": 0.7394
+   },
+   "word": {
+    "precision": 0.5054,
+    "recall": 0.3173,
+    "f1": 0.3899
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0216,
+   "pred_vocab_size": 2453,
+   "mean_word_len": 2.6021,
+   "trap_cut_rate": {
+    "什么|时候": 0.0,
+    "很|好": 0.0,
+    "去|北京": 0.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0,
+    "大学生": 0.0,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 6391,
+   "single_char_matched": 6391
+  },
+  "eow_only": {
+   "boundary": {
+    "precision": 0.9983,
+    "recall": 0.4929,
+    "f1": 0.66
+   },
+   "word": {
+    "precision": 0.2247,
+    "recall": 0.1223,
+    "f1": 0.1584
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0205,
+   "pred_vocab_size": 2580,
+   "mean_word_len": 3.0011,
+   "trap_cut_rate": {
+    "什么|时候": 0.0183,
+    "很|好": 0.0044,
+    "去|北京": 0.0118
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0,
+    "大学生": 0.018,
+    "经济学": 0.0136,
+    "研究生": 0.0064
+   },
+   "bad_wordstart": {
+    "们": 14
+   },
+   "single_char_tokens": 1961,
+   "single_char_matched": 1956
+  },
+  "full": {
+   "boundary": {
+    "precision": 0.9998,
+    "recall": 0.5081,
+    "f1": 0.6738
+   },
+   "word": {
+    "precision": 0.2614,
+    "recall": 0.1457,
+    "f1": 0.1871
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0225,
+   "pred_vocab_size": 2357,
+   "mean_word_len": 2.9313,
+   "trap_cut_rate": {
+    "什么|时候": 0.0458,
+    "很|好": 0.0066,
+    "去|北京": 0.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0018,
+    "大学生": 0.0023,
+    "经济学": 0.0034,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 2579,
+   "single_char_matched": 2579
+  },
+  "upper_true_vocab": {
+   "boundary": {
+    "precision": 1.0,
+    "recall": 0.9901,
+    "f1": 0.995
+   },
+   "word": {
+    "precision": 0.991,
+    "recall": 0.9822,
+    "f1": 0.9866
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.6543,
+   "pred_vocab_size": 81,
+   "mean_word_len": 1.6485,
+   "trap_cut_rate": {
+    "什么|时候": 1.0,
+    "很|好": 1.0,
+    "去|北京": 1.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0,
+    "大学生": 0.0023,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 17287,
+   "single_char_matched": 17287
+  },
+  "polluted_V0": {
+   "boundary": {
+    "precision": 0.9998,
+    "recall": 0.5091,
+    "f1": 0.6747
+   },
+   "word": {
+    "precision": 0.253,
+    "recall": 0.1413,
+    "f1": 0.1813
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0227,
+   "pred_vocab_size": 2335,
+   "mean_word_len": 2.9267,
+   "trap_cut_rate": {
+    "什么|时候": 0.0403,
+    "很|好": 0.0022,
+    "去|北京": 0.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0035,
+    "大学生": 0.0,
+    "经济学": 0.0034,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 2458,
+   "single_char_matched": 2458
+  }
+ },
+ "estimation": {
+  "q0": 0.368339811422514,
+  "total_tokens": 19806,
+  "total_chars": 53771,
+  "n_pre_sum_1order": 19806.0,
+  "q_min": 1.3984557198079885e-07,
+  "q_max": 0.9972640503579728,
+  "q_table_size": 3569,
+  "V0_size": 1687,
+  "V0_false_chunks": [
+   [
+    "什么时候",
+    69
+   ],
+   [
+    "去北京",
+    66
+   ],
+   [
+    "很好",
+    65
+   ],
+   [
+    "他们的",
+    37
+   ],
+   [
+    "明天了",
+    36
+   ],
+   [
+    "今天在",
+    36
+   ],
+   [
+    "时候我们",
+    36
+   ],
+   [
+    "了的",
+    36
+   ],
+   [
+    "的的",
+    35
+   ],
+   [
+    "的了",
+    35
+   ],
+   [
+    "了了",
+    35
+   ],
+   [
+    "不他",
+    34
+   ],
+   [
+    "好的",
+    34
+   ],
+   [
+    "时候的",
+    33
+   ],
+   [
+    "时间的",
+    32
+   ],
+   [
+    "中国的",
+    32
+   ],
+   [
+    "了朋友",
+    32
+   ],
+   [
+    "我们他",
+    31
+   ],
+   [
+    "了在",
+    31
+   ],
+   [
+    "好了",
+    31
+   ]
+  ],
+  "p_bow_key": {
+   "们": 0.00017,
+   "好": 0.04029,
+   "大": 0.05263,
+   "学": 0.0445,
+   "京": 8e-05,
+   "时": 0.06077
+  },
+  "p_global_key": {
+   "们": 0.05151,
+   "好": 0.02361,
+   "大": 0.04244,
+   "学": 0.05084,
+   "京": 0.02468,
+   "时": 0.03801
+  },
+  "q_key": {
+   "q(北京)": 0.3992,
+   "q(北京大学)": 0.5639,
+   "q(很)": 0.3862,
+   "q(什么)": 0.4925,
+   "q(时候)": 0.2823,
+   "q(大学)": 0.4122,
+   "q(的)": 0.1913,
+   "q(了)": 0.1923,
+   "q(我)": 0.3616
+  }
+ },
+ "degeneracy_check": {
+  "identical_to_classic": true,
+  "sentences_differing": 0
+ },
+ "lambda_sweep": {
+  "0": {
+   "boundary": {
+    "precision": 1.0,
+    "recall": 0.5865,
+    "f1": 0.7394
+   },
+   "word": {
+    "precision": 0.5054,
+    "recall": 0.3173,
+    "f1": 0.3899
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0216,
+   "pred_vocab_size": 2453,
+   "mean_word_len": 2.6021,
+   "trap_cut_rate": {
+    "什么|时候": 0.0,
+    "很|好": 0.0,
+    "去|北京": 0.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0,
+    "大学生": 0.0,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 6391,
+   "single_char_matched": 6391
+  },
+  "0.25": {
+   "boundary": {
+    "precision": 1.0,
+    "recall": 0.517,
+    "f1": 0.6816
+   },
+   "word": {
+    "precision": 0.3191,
+    "recall": 0.1804,
+    "f1": 0.2305
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0203,
+   "pred_vocab_size": 2614,
+   "mean_word_len": 2.8903,
+   "trap_cut_rate": {
+    "什么|时候": 0.0,
+    "很|好": 0.0,
+    "去|北京": 0.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0,
+    "大学生": 0.0,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 3471,
+   "single_char_matched": 3471
+  },
+  "0.5": {
+   "boundary": {
+    "precision": 1.0,
+    "recall": 0.5137,
+    "f1": 0.6787
+   },
+   "word": {
+    "precision": 0.2897,
+    "recall": 0.1629,
+    "f1": 0.2086
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0219,
+   "pred_vocab_size": 2425,
+   "mean_word_len": 2.9055,
+   "trap_cut_rate": {
+    "什么|时候": 0.0,
+    "很|好": 0.0,
+    "去|北京": 0.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0,
+    "大学生": 0.0,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 3001,
+   "single_char_matched": 3001
+  },
+  "1": {
+   "boundary": {
+    "precision": 0.9998,
+    "recall": 0.5081,
+    "f1": 0.6738
+   },
+   "word": {
+    "precision": 0.2614,
+    "recall": 0.1457,
+    "f1": 0.1871
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0225,
+   "pred_vocab_size": 2357,
+   "mean_word_len": 2.9313,
+   "trap_cut_rate": {
+    "什么|时候": 0.0458,
+    "很|好": 0.0066,
+    "去|北京": 0.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0018,
+    "大学生": 0.0023,
+    "经济学": 0.0034,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 2579,
+   "single_char_matched": 2579
+  },
+  "2": {
+   "boundary": {
+    "precision": 0.9973,
+    "recall": 0.4974,
+    "f1": 0.6638
+   },
+   "word": {
+    "precision": 0.2217,
+    "recall": 0.1217,
+    "f1": 0.1571
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0219,
+   "pred_vocab_size": 2415,
+   "mean_word_len": 2.9767,
+   "trap_cut_rate": {
+    "什么|时候": 0.163,
+    "很|好": 0.0396,
+    "去|北京": 0.0647
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0543,
+    "大学生": 0.0158,
+    "经济学": 0.0136,
+    "研究生": 0.0193
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 1902,
+   "single_char_matched": 1902
+  }
+ },
+ "lambda_check": {
+  "lam0_equals_bow_only": true,
+  "lam1_equals_full": true
+ },
+ "iteration": [
+  {
+   "boundary": {
+    "precision": 0.9998,
+    "recall": 0.5081,
+    "f1": 0.6738
+   },
+   "word": {
+    "precision": 0.2614,
+    "recall": 0.1457,
+    "f1": 0.1871
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0225,
+   "pred_vocab_size": 2357,
+   "mean_word_len": 2.9313,
+   "trap_cut_rate": {
+    "什么|时候": 0.0458,
+    "很|好": 0.0066,
+    "去|北京": 0.0
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0018,
+    "大学生": 0.0023,
+    "经济学": 0.0034,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 2579,
+   "single_char_matched": 2579,
+   "round": 1,
+   "q_beijing": 0.3683,
+   "q_hen": 0.3862,
+   "q_de": 0.1913,
+   "V_size": 1687
+  },
+  {
+   "boundary": {
+    "precision": 0.9995,
+    "recall": 0.5111,
+    "f1": 0.6763
+   },
+   "word": {
+    "precision": 0.2547,
+    "recall": 0.1427,
+    "f1": 0.1829
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0242,
+   "pred_vocab_size": 2192,
+   "mean_word_len": 2.9164,
+   "trap_cut_rate": {
+    "什么|时候": 0.0696,
+    "很|好": 0.0132,
+    "去|北京": 0.0353
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0158,
+    "大学生": 0.0023,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 2486,
+   "single_char_matched": 2486,
+   "round": 2,
+   "q_beijing": 0.3499,
+   "q_hen": 0.345,
+   "q_de": 0.0738,
+   "V_size": 1707
+  },
+  {
+   "boundary": {
+    "precision": 0.9992,
+    "recall": 0.515,
+    "f1": 0.6797
+   },
+   "word": {
+    "precision": 0.2602,
+    "recall": 0.1467,
+    "f1": 0.1877
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0252,
+   "pred_vocab_size": 2104,
+   "mean_word_len": 2.8974,
+   "trap_cut_rate": {
+    "什么|时候": 0.0733,
+    "很|好": 0.0286,
+    "去|北京": 0.0588
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0245,
+    "大学生": 0.0023,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 2502,
+   "single_char_matched": 2502,
+   "round": 3,
+   "q_beijing": 0.3477,
+   "q_hen": 0.3345,
+   "q_de": 0.0388,
+   "V_size": 1708
+  },
+  {
+   "boundary": {
+    "precision": 0.9991,
+    "recall": 0.5194,
+    "f1": 0.6835
+   },
+   "word": {
+    "precision": 0.2693,
+    "recall": 0.1529,
+    "f1": 0.1951
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0261,
+   "pred_vocab_size": 2032,
+   "mean_word_len": 2.8772,
+   "trap_cut_rate": {
+    "什么|时候": 0.0696,
+    "很|好": 0.0308,
+    "去|北京": 0.0647
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0245,
+    "大学生": 0.0045,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 2579,
+   "single_char_matched": 2579,
+   "round": 4,
+   "q_beijing": 0.3489,
+   "q_hen": 0.3292,
+   "q_de": 0.0308,
+   "V_size": 1683
+  },
+  {
+   "boundary": {
+    "precision": 0.9992,
+    "recall": 0.5229,
+    "f1": 0.6866
+   },
+   "word": {
+    "precision": 0.2779,
+    "recall": 0.1587,
+    "f1": 0.202
+   },
+   "lexicon_recall": 1.0,
+   "lexicon_precision": 0.0269,
+   "pred_vocab_size": 1973,
+   "mean_word_len": 2.8612,
+   "trap_cut_rate": {
+    "什么|时候": 0.0678,
+    "很|好": 0.0308,
+    "去|北京": 0.0588
+   },
+   "nested_internal_cut_rate": {
+    "北京大学": 0.0228,
+    "大学生": 0.0045,
+    "经济学": 0.0,
+    "研究生": 0.0
+   },
+   "bad_wordstart": {},
+   "single_char_tokens": 2610,
+   "single_char_matched": 2610,
+   "round": 5,
+   "q_beijing": 0.3506,
+   "q_hen": 0.315,
+   "q_de": 0.0281,
+   "V_size": 1658
+  }
+ ],
+ "pollution": {
+  "inflated_chunks": [
+   [
+    "什么时候",
+    69,
+    207
+   ],
+   [
+    "去北京",
+    66,
+    198
+   ],
+   [
+    "很好",
+    65,
+    195
+   ],
+   [
+    "他们的",
+    37,
+    111
+   ],
+   [
+    "时候我们",
+    36,
+    108
+   ]
+  ],
+  "f1_drop_vs_full": -0.0009
+ },
+ "self_check": {
+  "degen_identical": true,
+  "lam0_equals_bow_only": true,
+  "lam1_equals_full": true,
+  "p_bow_sums_to_1": true,
+  "q_in_range": true
+ }
+}

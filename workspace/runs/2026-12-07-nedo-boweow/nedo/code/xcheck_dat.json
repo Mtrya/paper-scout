@@ -1,0 +1,53 @@
+{
+ "scene": "cloth_sphere",
+ "steps": 160,
+ "K": 15,
+ "eps": 1e-05,
+ "note": "vt/ee = detector candidate primitive pairs at eps=1e-5 m (proxy for touching/intersecting pairs); paper Table 1 counts exact intersecting triangle pairs per frame",
+ "gpu": "Tesla T4",
+ "commit": "d8584335350e",
+ "dat_on": {
+  "40": {
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.0001869201660156
+  },
+  "80": {
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.1640348434448242
+  },
+  "120": {
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.1706981658935547
+  },
+  "160": {
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.145081877708435
+  }
+ },
+ "dat_off": {
+  "40": {
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.000044822692871
+  },
+  "80": {
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.359941005706787
+  },
+  "120": {
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.3545565605163574
+  },
+  "160": {
+   "vt_eps": 0,
+   "ee_eps": 0,
+   "edge_max": 1.3678851127624512
+  }
+ }
+}
