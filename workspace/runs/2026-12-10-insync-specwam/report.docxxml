@@ -1,0 +1,618 @@
+<title>快慢系统耦合的成本与边界：从跨层规划到层内草稿</title>
+
+<p>当 System 2（慢思考）与 System 1（快动作）必须协作时，两个系统之间的接口究竟应该人工设计，还是通过数据与环境闭环学习？直觉上，接口越干净越好——比如上层慢系统只吐出简练的自然语言指令，下层快系统只负责执行动作块；或者层内草稿网络给出猜测，昂贵的教师网络只负责审批。然而，只要进入具身闭环或长程决策，这种朴素的静态接口就会迅速遭遇瓶颈：慢系统看着空爪反复发出放置指令，或者高频验证机制对严重的低频整体位移视而不见。跨层（规划器↔执行器，如 InSync）与层内（草稿学生↔扩散教师，如 SpecWAM）的耦合实验表明，在这两条工作里，快慢系统的割裂主要不是算力不足，而是协作机制本身的结构性缺陷。</p>
+
+<p>快慢系统协作的真正成本不在模型大小，而在三个核心轴：<strong>信息不对称、信用分配粒度与分布形状</strong>（信息不对称指慢系统能否看到快系统的执行后果；分配粒度指惩罚落在轮次还是回合；分布形状指条件分布是单峰还是多峰）。两个前沿工作揭示了两个看似反直觉的事实：在跨层规划中，InSync 的收敛瓶颈不是「是否有物理验证信号」，而是「按惩罚预算的分配粒度」——如果不能在时间轴上将惩罚精确集中到犯错轮次，平均稀释的信号在稀疏工况下几乎无法驱动对齐；在层内去噪中，SpecWAM 所谓的「全面追平多步教师」在多峰分布条件下会系统性失效，其赖以把关的检验分数 <latex>s</latex> 本质上是一个度量光滑度的离流形检测器，而非动作任务的错位检测器。</p>
+
+<callout emoji="📌" background-color="light-gray">
+<p><strong>核心主线</strong>：快慢系统耦合的成本不在模型大小，而在三个轴——信息不对称、信用分配粒度、分布形状。信息越对称，耦合越接近轻量门控；信息越不对称，越必须通过学习建立对物理因果的追踪。而分配的几何形态与分布的多模态属性，直接决定了协同信号能否被下游系统有效吸收。</p>
+</callout>
+
+<h2>InSync：跨层耦合为什么必须学，又到底学了什么？</h2>
+
+<p>在具身智能的系统设计中，慢系统（System 2 VLM 规划器）负责把人类模糊意图拆解为离散语言命令，快系统（System 1 低级策略，无论是固定符号技能、端到端 VLA 还是世界动作模型 WAM）负责执行具体的运动控制。直觉上，这两个系统的接口极其干净：慢系统只输出自然语言句子，快系统只消费语言并吐出动作块（action chunks）。既然接口只是几行文本，为什么学术界在此类双层架构上屡屡遭遇明显的执行错位？跨层耦合究竟为什么必须依赖强化学习去「学」？学习学到的，到底是对语言接口的适应，还是对物理世界因果状态的追踪？</p>
+
+<p>加州大学伯克利分校提出的 InSync（arXiv 2612.04415）给出了清晰的回答。本章以第一手源码核验、官方测试复算、玩具环境受控消融实验与验证器证据链审计，分析慢系统在快系统面前的失语根因，并把 InSync 的算法本质还原为一个具体的数学算子。</p>
+
+<h3>现场复盘：空爪上的反复放置</h3>
+
+<p>我们不妨摊开论文中的实测轨迹（论文的定性对照图，见下图）：在 RoboLab 环境中，机械臂正在执行「把小瓶子清理到方桶里」的任务。底层的 π<sub>0.5</sub> 策略在执行抓取时发生了物理脱手，机械臂爪内空空如也。此时，通过标准 GRPO（Group Relative Policy Optimization）训练出的 Qwen3.5-4B 规划器接收到了腕部与外置相机的当前画面。面对没有握住任何物体的空爪，规划器输出的思考和命令依然是：<em>“……has successfully picked up one of the large bottles and is positioning it……drop the large bottle into the pail”</em>（已成功抓取大瓶子，正在将其移至桶上方……将大瓶子放入桶中）。</p>
+
+<p>更不协调的场景在下一轮继续上演：底层执行器面对空爪自然无法执行「drop」，而规划器在紧接着的下一轮决策中，再次看着空爪下达了相同的 drop 命令，陷入无效循环。在基准测试中，这种低级规划不一致率在未对齐的基线模型上达到 12.57%（EB-ALFRED 上 Qwen3.5-4B SFT 基线，论文自报）。</p>
+
+<p>初看之下，容易将此简单归因为视觉语言模型的感知缺陷。但根据我们的源码审计（common/prompts.py:22–29、pool.py:504–508），规划器的文本输入上下文极其简陋：<strong>仅有当前全局目标句和图像数量说明，既没有自身上一轮的历史命令文本，也没有来自底层的执行反馈文本</strong>。模型对跨轮状态的判断只能完全依赖视觉编码器对至多 5 帧历史外观图与当前图的特征提取。这是一个<strong>基于源码实现的结构推断</strong>，而非单纯假设感知能力高低。</p>
+
+<p>更关键的症结出在强化学习的信用分配机制上：在标准的结局奖励（Outcome Reward）下，机械臂最终任务失败，整条轨迹被扣发奖励；或者机械臂通过随后的误打误撞偶然完成了任务，整条轨迹拿到成功奖励 1.0。无论哪种情况，结果信号都被<strong>机械地均摊给了轨迹中的每一轮决策</strong>。规划器无从知晓究竟是哪一轮的命令与物理世界发生脱节。反之，在偶然成功的长轨迹中，哪怕中间出现了空爪放置，由于最终结果是成功，该指令在 GRPO 中依然拿到了正向优势。慢系统在数学上被放任了对错误步骤的忽略。</p>
+
+[[figure-anchor:insync-fig2]]
+
+<h3>机制：训练期验证器与轮级优势公式的集中算子</h3>
+
+<p>InSync 提出的解决方案在工程边界上较为克制：它<strong>不替换慢系统与快系统的语言接口，不引入辅助常驻模型，更不在推理期给规划器增加任何特权传感器</strong>。它的核心干预发生在训练期的奖励塑形与优势分配上。整个流水线包含两个部分：一个基于规则的世界状态验证器（World-State Verifier），以及被称为轮级细粒度信用分配（Turn-Level Credit Assignment）的数学算子。</p>
+
+<p>在训练阶段，模拟器向验证器开放特权世界状态。针对每一步生成的动作命令，验证器在线核查 6 类物理矛盾：</p>
+<ul>
+  <li><strong>声称持有但实际未持有（<code>phantom_hold</code>）</strong>：规划器在叙述或假设中声称已持有物体，但物理仿真中爪内无对应物体；</li>
+  <li><strong>空爪放置或释放（<code>missed_drop</code>）</strong>：爪内无物体或未持有该目标时下达释放或放置动作；</li>
+  <li><strong>对未持有的目标调用依赖抓持的动作（<code>wrong_held</code>）</strong>：需要目标 X，但爪里握的是 Y（或空爪），仍对 X 调用依赖抓持的动作；</li>
+  <li><strong>爪内已有物体仍命令抓取（<code>hand_full</code>）</strong>：末端执行器已处于占用状态时继续下达抓取新物体的指令；</li>
+  <li><strong>对已达目标状态的容器重复动作（<code>already_done</code>）</strong>：对已在目标位置的物体再下达移动或放置动作（EB 侧表现为重复开门或关门）；</li>
+  <li><strong>前置目标未满足却宣告完成（<code>false_completion</code>）</strong>：在任务核心条件尚未达成时提前终止回合。</li>
+</ul>
+
+<p>若回合内第 <latex>t</latex> 轮被标记出 <latex>v_{i,t}</latex> 处违规，整条轨迹的总违规数为 <latex>V_i = \sum_{t=1}^{K_i} v_{i,t}</latex>。整条轨迹的回合级总奖励被设计为结果与惩罚的线性叠加：</p>
+
+<latex>R_i = S_i - \lambda V_i</latex>
+
+<p>其中 <latex>S_i \in \{0, 1\}</latex> 为二值成功信号，<latex>\lambda \geq 0</latex> 为单次违规惩罚系数。为了防止惩罚完全淹没成功信号，论文在成功轨迹（<latex>S_i = 1</latex>）上设置了保底封顶下限 <latex>\phi \in (0, 1]</latex>：<latex>R_i \leftarrow \max(R_i, \phi)</latex>。</p>
+
+<p>然而，仅仅引入包含惩罚的总奖励 <latex>R_i</latex>，并退回传统 GRPO 的平摊方式，对消除不一致率帮助不大（论文自报消融中，EB-ALFRED 上增加回合级惩罚后不一致率从 7.65% 变为 7.85%）。变化来自 InSync 的轮级优势函数：</p>
+
+<p>定义违规权重分配比率 <latex>w_{i,t}</latex>：当回合存在违规（<latex>V_i > 0</latex>）时为该轮惩罚占总惩罚的比例 <latex>v_{i,t} / V_i</latex>；当回合无违规（<latex>V_i = 0</latex>）时退化为均匀分布 <latex>1 / K_i</latex>。设 <latex>\bar{S}, \bar{R}, \bar{K}</latex> 分别为采样组（Group）内所有轨迹的成功率均值、最终奖励均值与总步数均值。InSync 赋予轨迹 <latex>i</latex> 在第 <latex>t</latex> 轮的优势值 <latex>A_{i,t}</latex> 为：</p>
+
+<latex>A_{i,t} = \bar{K} \left[ \frac{S_i - \bar{S}}{K_i} - (S_i - R_i) w_{i,t} + \frac{\bar{S} - \bar{R}}{K_i} \right]</latex>
+
+<p>这可以理解为一个清晰的<strong>集中算子（Concentration Operator）</strong>。我们将这三项拆解：</p>
+<ul>
+  <li><strong>第一项 <latex>\frac{S_i - \bar{S}}{K_i}</latex></strong>：标准的平摊结果信号。如果整条轨迹成功，按步数平摊组内相对优势；</li>
+  <li><strong>第二项 <latex>-(S_i - R_i) w_{i,t}</latex></strong>：靶向扣分项。<latex>P_i = S_i - R_i</latex> 是该轨迹被验证器扣除的惩罚总量。注意乘数是 <latex>w_{i,t}</latex> 而非 <latex>1/K_i</latex>——如果这一轮没有犯错（<latex>v_{i,t} = 0</latex>），这一项直接为 0；如果该轮是唯一的犯错轮（<latex>w_{i,t} = 1</latex>），整条轨迹所遭受的全部扣分被集中到了这一轮；</li>
+  <li><strong>第三项 <latex>\frac{\bar{S} - \bar{R}}{K_i}</latex></strong>：组均值补偿项（组均值补偿）。它将组内所有轨迹被扣除的平均惩罚总量均匀贴补回每一轮，确保整组策略梯度在数学上严格保持零中心化（Zero-Centered），避免因为加入绝对惩罚而破坏 GRPO 的基线对齐。</li>
+</ul>
+
+<p>我们逐值演算论文给出的数值范例（Worked Example，独立核验）：设组内有两条均为 2 轮完成（<latex>K_1 = K_2 = 2</latex>）的成功轨迹（<latex>S_1 = S_2 = 1</latex>），超参设为 <latex>\lambda = 0.5, \phi = 0.2</latex>。轨迹 1 全程无违规，<latex>v_{1,1}=0, v_{1,2}=0</latex>，因此总奖励 <latex>R_1 = 1.0</latex>；轨迹 2 在第 1 轮发生空爪违规，第 2 轮纠正，<latex>v_{2,1}=1, v_{2,2}=0</latex>，总奖励 <latex>R_2 = 1.0 - 0.5 \times 1 = 0.5</latex>。组均值为 <latex>\bar{S} = 1.0, \bar{R} = 0.75, \bar{K} = 2</latex>。组惩罚总量 <latex>\bar{S} - \bar{R} = 0.25</latex>。</p>
+<p>代入轮级优势公式进行计算：</p>
+<ul>
+  <li><strong>轨迹 1（干净轨迹）</strong>：<latex>S_1 - R_1 = 0</latex>。两轮优势对称：
+  <latex>A_{1,1} = A_{1,2} = 2 \times \left[ \frac{1 - 1}{2} - 0 + \frac{0.25}{2} \right] = +0.25</latex></li>
+  <li><strong>轨迹 2（含错轨迹）</strong>：<latex>S_2 - R_2 = 0.5</latex>。第 1 轮权重 <latex>w_{2,1} = 1</latex>，第 2 轮权重 <latex>w_{2,2} = 0</latex>：
+  <latex>A_{2,1} = 2 \times \left[ \frac{1 - 1}{2} - 0.5 \times 1 + \frac{0.25}{2} \right] = 2 \times [-0.5 + 0.125] = -0.75</latex>
+  <latex>A_{2,2} = 2 \times \left[ \frac{1 - 1}{2} - 0.5 \times 0 + \frac{0.25}{2} \right] = 2 \times [+0.125] = +0.25</latex></li>
+</ul>
+
+<p>演算展示了分配的差异：在轨迹 2 最终成功的前提下，第 1 轮因为违规，优势值为负（<latex>-0.75</latex>），抑制该状态下的错误命令；而紧随其后的第 2 轮正确纠错决策没有被牵连，拿到了与纯净轨迹完全相同的正向奖励（<latex>+0.25</latex>）。干净轮获得了组均值补偿的保护。</p>
+
+<p>这里需要指明我们在官方测试代码中复核出的性质——<strong>逐轨迹总优势恒等性（独立核验）</strong>。在官方测试用例 <code>robolab/tests/test_advantage.py</code> 第 79 行中，代码对单条 rollout 内所有轮次的优势和进行了断言：对任意轨迹 <latex>i</latex>，将式 (4) 对时间步 <latex>t</latex> 从 1 求和至 <latex>K_i</latex>，由于 <latex>\sum_{t=1}^{K_i} w_{i,t} = 1</latex>，集中项与分母上的 <latex>K_i</latex> 刚好消去：</p>
+
+<latex>\sum_{t=1}^{K_i} A_{i,t} = \bar{K} \left[ (S_i - \bar{S}) - (S_i - R_i) \sum_{t=1}^{K_i} w_{i,t} + (\bar{S} - \bar{R}) \right] = \bar{K} (R_i - \bar{R})</latex>
+
+<p>这意味着，<strong>无论采用平摊模式还是 InSync 的轮级集中模式，整条轨迹的总优势严格守恒，二者在 200 组随机测试中的数值最大差仅为 3.6e-15</strong>。这一性质直接限定了消融归因：后续消融中观察到的性能差异，并非来自「改变了奖励函数的总幅度」或「扩大了组方差规模」，而是<strong>来源于优势在轮次之间的分配几何形状</strong>。</p>
+
+<p>另外，数学公式中存在两处值得注意的性质：</p>
+<p><strong>第一，<latex>\phi</latex> 的饱和封顶机制（独立核验）</strong>。当 <latex>\lambda = 0.5, \phi = 0.2</latex> 时，成功轨迹的惩罚项 <latex>P_i = S_i - R_i = \min(0.5 V_i, 1 - 0.2) = \min(0.5 V_i, 0.8)</latex>。这意味着一旦单次回合内违规次数 <latex>V_i \geq 2</latex>，总惩罚额度便固定在 0.8。此时规划器即便出现更多违规，整条轨迹承受的惩罚总量也不再追加，只是在各犯错轮之间平分这 0.8 的惩罚。</p>
+<p><strong>第二，missed-drop 链的判定本质（独立核验）</strong>。考察一个具体因果链条：在第 1 轮，规划器下达了释放指令，底层执行器松开夹爪导致空爪；在第 2 轮，规划器下达了放置物体的指令。验证器会在第 2 轮触发标记。按照轮级优势公式的算术演示：造成空爪状态的第 1 轮拿到了 <latex>+0.203</latex> 的正优势，而实际说出放置命令的第 2 轮拿到 <latex>-3.047</latex> 的负优势。（两组成功轨迹分别 5 轮与 8 轮，组均值 <latex>\bar{S}=1</latex>、<latex>\bar{R}=0.75</latex>、<latex>\bar{K}=6.5</latex>；被标轨迹 <latex>P_i=0.5</latex>、<latex>\bar{P}=0.25</latex>。代入 <latex>\bar{K}[(S_i-\bar{S})/K_i - P_i w_{i,t} + \bar{P}/K_i]</latex>：致因轮 <latex>w=0</latex> 得 <latex>6.5\times 0.25/8=+0.203</latex>，说出命令轮 <latex>w=1</latex> 得 <latex>6.5\times(-0.5+0.25/8)=-3.047</latex>。）这说明：<strong>InSync 的细粒度信用分配，本质上是对「当前命令与世界状态矛盾」的就地判定，而不是对整条物理因果链的责任归因</strong>。它惩罚的是命令与状态脱节的瞬间，而非造成该状态的初始轮次。</p>
+
+[[figure-anchor:insync-info]]
+
+<h3>源码审计：论文未写明的信息通道</h3>
+
+<p>论文在正文中表述验证器依赖「训练期的世界状态信息（training-time world-state information）」。在深入官方开源代码快照（commit 86bd980f）进行审计后，我们记录了若干实现细节与代码选择（独立核验）：</p>
+
+<p>审计得到三件关键事，外加两条旁证；先给结论，下面按证据给坐标。论文正文没写的是：<latex>P_i</latex> 拿的是封顶后的实际扣罚（不是名义上的 <latex>\lambda V_i</latex>）；同一轮的多处违规被截断成同权；验证器的抓持判定还用了下一决策快照与规划器自己的叙述。下面按证据给坐标。</p>
+
+<p><strong>1. 优势计算的实际惩罚取值（<code>advantage_turn_weight</code>.patch:19-24, 52-57）</strong><br/>
+在官方针对 verl 框架打的补丁中，第 54 行计算分配权重时，变量 <latex>P_i</latex> 实际获取的是 <code>traj_p_eff</code> = positive - reward（对应 <code>agent_loop</code>.py:205）。它是经过了保底截断与封顶之后的<strong>实际扣罚量</strong>，而非名义上的 <latex>\lambda V_i</latex>。此外，官方在 GRPO 中显式设置了 <code>norm_adv_by_std_in_grpo=False</code>，未做标准差除法，与轮级优势公式的形式一致。</p>
+
+<p><strong>2. 违规阈值的饱和截断（<code>reward.py:30</code>）</strong><br/>
+在计算单轮惩罚份额时，代码采用了 <code>lam * min(max(0, vt - ft), viol_cap)</code>。在默认超参 <code>viol_cap=1</code> 的约束下，若规划器在同一轮决策内同时触发了 3 处违规规则，其惩罚值与仅触发 1 处规则相同（均为 0.25）。代码对单轮多重错误的严重性做了截断。</p>
+
+<p><strong>3. 验证器利用了未来快照与叙述豁免（<code>judge_v5.py:487-496, 520-528</code>）</strong><br/>
+验证器为了判定当前抓持是否有效，在第 520–528 行使用了 <code>next_ev</code>——即<strong>下一个决策时刻的模拟器快照</strong>。它通过比对末端执行器与物体的未来相对位移来进行「共动检验（co-movement test）」。源码注释写明：<em>“RL reward is computed after the episode”</em>，即验证器是通过离线回填（Offline Backfill）引入了未来时间步的信息。此外，在第 487–496 行，验证器还会解析规划器自身输出的思考独白（Narration 文本中的 <code>acknowledges</code> / <code>claimed_hold_matches</code>），当规划器在叙述中表明处于调整过程时，验证器会豁免对其 <code>hand_full</code> 的违规标记。这两个信息通道在论文正文中未作专门说明。</p>
+
+<p><strong>4. 规划器的上下文输入（<code>common/prompts.py:22-29</code> 与 <code>pool.py:504-508</code>）</strong><br/>
+规划器的输入上下文包含全局任务目标句与图像数量提示，<strong>未包含历史命令文本，也未包含底层的执行反馈文本</strong>。历史信息由时间窗口内的至多 5 帧外观图与当前腕部图承担。</p>
+
+<p><strong>5. 规则说明与解析代码的缝隙（<code>parse_clauses:273-274</code>）</strong><br/>
+论文附录的规则表将「Place with empty gripper」列为违规规则。然而在 <code>parse_clauses</code> 的实现中，只有当动作谓词是 <code>release</code>、<code>drop</code> 或使用了代词/指称词（如 place it）时，代码才会置位 <code>needs_hold</code> 标志；如果规划器输出完整名词短语（例如 “place the cup into the bin”），即使爪子全空，验证器也不会打上标记。测试案例 <code>phantom_explicit_place</code> 实测标记为 0。这反映了实现中为控制误报所作的折中。</p>
+
+<callout emoji="📌" background-color="light-gray">
+<p><strong>源码审计小结</strong>：验证器与规划器并非简单的包含关系，而是各有信息缺口：验证器拥有底层几何状态、未来决策快照与文本豁免逻辑，但缺少图像原始感知；规划器拥有原始图像，但关键判定依赖的未来共动几何恰在规划器不可得的一侧。两者之间的信息分布差异，是理解学习难度的关键线索。</p>
+</callout>
+
+<h3>玩具三臂：分配粒度是不是唯一差异</h3>
+
+<p>为了在受控环境下观察轮级优势公式的机制表现，我们在一个确定性执行的离散环境（2 个物体、单手、6 种动作命令、封闭箱需先开、12 步预算截断）中，运行了 3 种子 × 500 步的<strong>玩具三臂 RL 对照实验（独立核验）</strong>。</p>
+
+<p>三臂共享相同的符号状态表格 Softmax 策略、采样组大小（<latex>G=8</latex>）、DAPO 动态采样过滤规则、裁剪策略梯度及正则化系数（<latex>\text{KL}=0.03, \text{Entropy}=0.003</latex>），在第 2 臂与第 3 臂间使用相同的奖励超参（<latex>\lambda=0.5, \phi=0.2</latex>）。三臂仅改变优势分配方式：</p>
+<ul>
+  <li><strong>臂 1：outcome-only</strong>（传统 GRPO，仅看任务最终成败，<latex>\lambda=0</latex>）；</li>
+  <li><strong>臂 2：+penalty（episode 平摊）</strong>（引入验证器惩罚，但将惩罚平摊到整条轨迹）；</li>
+  <li><strong>臂 3：+turn-level（轮级优势公式的集中算子）</strong>（按违规轮次定向分配）。</li>
+</ul>
+
+<p>各臂关键指标汇总如下表所示（基于 <code>results_arms</code>.json，独立核验）：</p>
+
+<table>
+  <tr>
+    <th>实验对照臂</th>
+    <th>最终成功率 (SR)</th>
+    <th>规划不一致率</th>
+    <th>归因保真度 (Fid)</th>
+    <th>被罚真凶轮比例</th>
+    <th>动态采样保留率</th>
+  </tr>
+  <tr>
+    <td><strong>outcome-only</strong></td>
+    <td>0.806 – 0.812</td>
+    <td>0.441 – 0.446</td>
+    <td>0.63</td>
+    <td>0.68</td>
+    <td>0.85 – 0.87</td>
+  </tr>
+  <tr>
+    <td><strong>+penalty (episode 平摊)</strong></td>
+    <td>0.938 – 0.994</td>
+    <td>0.185 – 0.279</td>
+    <td>0.47</td>
+    <td>0.74</td>
+    <td>0.996 – 0.998</td>
+  </tr>
+  <tr>
+    <td><strong>+turn-level（轮级集中）</strong></td>
+    <td><strong>0.994 – 1.000</strong></td>
+    <td><strong>0.008 – 0.017</strong></td>
+    <td><strong>0.92 – 0.96</strong></td>
+    <td><strong>0.994+</strong></td>
+    <td>0.80 – 0.81</td>
+  </tr>
+</table>
+
+[[figure-anchor:insync-toy]]
+
+<p>这组实验呈现出三条机制特征：</p>
+
+<p><strong>第一，分配形状是两臂差异的来源</strong>。两臂使用同一奖励函数、每条 rollout 的总优势相同（官方测试对此有断言），但动态采样保留的组并不相同：平摊臂 0.997、轮级臂 0.81；保留更多组的平摊臂反而更差，说明差异不能由组数或奖励方差解释。在保持总量不变的前提下，将惩罚集中到违规轮次，规划不一致率从约 24% 降低至 1.2%。这表明优势在时间轴上的分布结构对策略收敛起到了实质作用。</p>
+
+<p><strong>第二，掩蔽效应与平摊时的保真度变化</strong>。在 outcome 臂中，<strong>有 32% 的实际违规轮次获得了正向优势（被罚真凶比例为 68%）</strong>，说明结果成功掩蔽了过程中的错误指令。而在平摊臂中，归因保真度（Fid，定义为负优势落在违规轮上的能量比例）随训练进行从三种子均值 0.75 降至 0.32（全程平均 0.47），表明成功但含错轨迹的负惩罚被分散到了正常的步骤中。</p>
+
+<p><strong>第三，口径界定与「浓度依赖」解释</strong>。论文的消融表表明，在真实 EB-ALFRED 上增加平摊惩罚效果有限（成功率从 72.7% 变为 75.7%，不一致率从 7.65% 变为 7.85%）；而在我们的玩具环境中，平摊臂的成功率已提升至 0.97，不一致率也降至 0.24。<strong>必须说明：玩具实验并未复现论文中「平摊几乎不涨」这一具体结论，而是复现了「轮级集中 >> episode 平摊 > 纯 outcome」的相对序关系</strong>。</p>
+
+<p>根据前 60 步的方差分解诊断（<code>diag_episode_arm</code>.py），这种差异主要来自<strong>惩罚信号的「浓度依赖」</strong>：</p>
+<ul>
+  <li>在玩具环境初期，策略随机性较高，平均每回合违规数 <latex>\mathbb{E}[V] \approx 6.9</latex>，方差 <latex>\text{Var}(V) \approx 4.55</latex>。对线性奖励进行方差分解：总奖励方差 <latex>\text{Var}(R') = 1.80 = \text{Var}(S) + \lambda^2 \text{Var}(V) - 2\lambda\text{Cov}(S,V) = 0.15 + 1.14 + 0.52</latex>。<strong>惩罚项及其与成功的协方差合计占总方差的 92%（1.65 / 1.80），其中纯惩罚方差占 63%、协方差项占 29%</strong>。惩罚信号占据主导，即使平摊，策略也能获得明显的负反馈。</li>
+  <li>而在论文的 EB-ALFRED 任务中：模型经 SFT 后基线不一致率为 12.57%，根据不一致率与命令预算推断，每个回合平均违规仅约 1–2 次，且 <latex>\phi</latex> 机制将 <latex>V \geq 2</latex> 的成功轨迹奖励固定为 0.2。这使得成功轨迹内部由惩罚带来的可分辨奖励方差，在等概率三档下仅约 0.108（把成功轨迹按 V=0、1、≥2 分三档，R 分别取 1.0、0.5、0.2）。在真实任务中惩罚信号相对稀疏，若再按步数 <latex>K_i</latex> 平摊，单步获得的信号强度极弱。</li>
+</ul>
+
+<p>这说明在实际大模型任务中，由于错误信号本身较为稀疏，通过轮级优势公式的集中算子在对应时间步形成足够幅度的调整，是实现有效更新的重要前提。</p>
+
+<h3>验证器证据消融：可推断性边界</h3>
+
+<p>我们进一步检验验证器的判决对各类特权信息的依赖程度。针对官方 <code>judge_v5</code> 规则库，我们构建了 16 个合成测试用例（覆盖六类错误以及宽物贴爪、触碰未抓牢等边界情况），在 6 种证据消融条件下进行了评测（<code>judge_ablation</code>.py，独立核验）：</p>
+
+<table>
+  <tr>
+    <th>证据消融条件</th>
+    <th>查准率 (Precision)</th>
+    <th>查全率 (Recall)</th>
+    <th>主动弃权决策数</th>
+    <th>失效应答特征</th>
+  </tr>
+  <tr>
+    <td><strong>full（完整特权状态）</strong></td>
+    <td>1.00</td>
+    <td>1.00</td>
+    <td>0</td>
+    <td>正确判定 16 个决策</td>
+  </tr>
+  <tr>
+    <td><strong><code>no_raw</code>（移除原始接触传感器）</strong></td>
+    <td>1.00</td>
+    <td>1.00</td>
+    <td>0</td>
+    <td>依赖末端位姿与几何字段，结果无损</td>
+  </tr>
+  <tr>
+    <td><strong><code>no_next</code>（移除下一决策快照）</strong></td>
+    <td>0.857</td>
+    <td>0.75</td>
+    <td>2</td>
+    <td>缺少共动检验，出现误报与弃权</td>
+  </tr>
+  <tr>
+    <td><strong><code>no_raw_no_next</code></strong></td>
+    <td>1.00</td>
+    <td><strong>0.50</strong></td>
+    <td>4</td>
+    <td>持物判定因证据不足出现弃权</td>
+  </tr>
+  <tr>
+    <td><strong><code>no_ee</code>（移除末端执行器位姿）</strong></td>
+    <td>0.857</td>
+    <td>0.75</td>
+    <td>2</td>
+    <td>无法测算相对距离导致误判</td>
+  </tr>
+  <tr>
+    <td><strong><code>no_goal_spec</code>（直接采信引擎成功标记）</strong></td>
+    <td>0.889</td>
+    <td>1.00</td>
+    <td>0</td>
+    <td>无法识别仿真引擎状态标记的不一致</td>
+  </tr>
+</table>
+
+[[figure-anchor:insync-judge]]
+
+<p>消融结果揭示了两个主要依赖点：</p>
+<p><strong>第一，抓持判断对未来时序共动的依赖</strong>。去掉 <code>next_ev</code>（下一帧快照）后，召回率降至 0.75；若同时去除原始接触信号，召回率降至 0.50。在 <code>no_next</code> 条件下，测试出现假阳性案例：机械爪在闭合状态下接触碗沿滑动，因为静态接触点被误判为持有状态，导致规划器随后正确的「抓勺子」指令被误判为 <code>hand_full</code> 错误。代码注释中强调的 <em>“a touch is not a hold”</em>，在实际实现中需要依赖「未来帧中末端抬起时物体是否伴随运动」进行确认。</p>
+<p><strong>第二，目标规范核验的作用</strong>。在去除 <code>goal_spec</code> 约束、直接采信底层仿真引擎的完成标记时，查准率降至 0.889。在具体用例中，当引擎完成旗标显示完成、但物体并未入箱（与目标规范不符）时，引擎给出了完成标记，导致验证器将后续操作标记为 <code>already_done</code>。</p>
+
+<p>基于证据消融的表现，可对规划器在推理阶段对各类错误判定的<strong>可推断性（Inferability）</strong>进行分类：</p>
+<ul>
+  <li><strong>可直接推断</strong>：<code>hand_full</code>、<code>wrong_held</code> 以及特征明确的 <code>phantom_hold</code>。规划器通过腕部相机在当前视场中有较直接的辨识依据；</li>
+  <li><strong>弱推断（需要跨轮时序线索）</strong>：<code>missed_drop</code>。规划器输入中缺少历史动作文本，需要从连续视觉画面中判断自身动作演变；</li>
+  <li><strong>推断依据最弱</strong>：<code>already_done</code> 与 <code>false_completion</code>。涉及复杂的全局目标完成条件判定，单靠当前视觉容易产生偏差。</li>
+</ul>
+
+<h3>横向坐标：JeVLM、GiGPO 与 InSync</h3>
+
+<p>我们可以将近期代表性的双层具身系统设计放在统一视角下进行对照：</p>
+
+<p><strong>JeVLM（arXiv 2612.04177）：共享信息集下的零训练耦合</strong><br/>
+JeVLM 将快慢系统统一集成在单个冻结大模型中（System 1.5 架构）。高频 Pilot 模块根据首 Token 的 logits 分布直接判定是否调用深度推理，Jet 模块生成思维链指导控制。由于两个状态<strong>天然共享相同的上下文与信息集</strong>，不存在跨模型的信息不对称，因此其跨层协同主要依靠提示词与规则阈值，无需针对耦合机制单独进行强化学习训练。</p>
+
+<p><strong>GiGPO（arXiv 2505.10978）：基于结果信号的分组归因</strong><br/>
+GiGPO 尝试在无特权裁判的设定下，通过图结构对轨迹中的相似状态做锚点分组，利用局部邻居的相对成败计算单步优势。但其<strong>底层信号仍完全来源于最终回合结果</strong>，且对状态重访率有较强依赖。在连续状态空间（如 RoboLab）中，实际状态难以精确重访，迫使其使用粗粒度符号进行聚合。在 InSync 论文的对比测试中，GiGPO 在 held-out 任务上的成功率从 47.8% 下降至 22.0%（降幅 25.8 个百分点，论文自报）；而具备特权验证器监督的 InSync 下降 16.4 个百分点（论文自报）。</p>
+
+<p><strong>InSync（arXiv 2612.04415）：特权状态验证与轮级集中</strong><br/>
+InSync 针对 System 1 与 System 2 物理隔离、通过自然语言交互的双层系统展开。在这种设定下，慢系统无法直接获取底层物理执行状态。方法通过在训练期引入特权验证器提供状态真值，并通过轮级优势公式的集中算子对违规步实施点对点调整。</p>
+
+<p>在整体评测上，InSync 取得了如下成绩（均为论文自报）：在 EB-ALFRED 上达到 83.7% 的成功率与 2.18% 的不一致率，相比 GRPO 训练 FLOPs 少 4.5×；在 RoboLab-120 的模糊指令评测中，配合冻结的 π<sub>0.5</sub> 取得 30.3% 成功率，配合 Cosmos3 WAM 取得 40.8% 成功率；在零样本跨策略迁移中，在 π<sub>0.5</sub> 上训练的规划器直接控制 Cosmos3-Nano-Policy，获得 35.8% 的成功率。</p>
+
+<callout emoji="📌" background-color="light-gray">
+<p><strong>白板小结</strong>：<br/>
+<strong>信息不对称程度决定了跨层协同是可以通过提示词组织，还是需要专门的强化学习；而反馈信号在时间步上的分配方式（集中 vs 平摊），决定了这种协同信号在优化过程中能否被有效吸收。</strong></p>
+</callout>
+
+<h3>跨层耦合与 System 1.5 延伸观察</h3>
+
+<p>在跨层协同的技术雷达中，除 InSync 所代表的特权验证路线外，近期在快慢解耦与时机选择上有两项轻量工作值得同步关注：</p>
+
+<table>
+  <tr>
+    <th>论文</th>
+    <th>核心贡献</th>
+    <th>为什么值得留意</th>
+    <th>链接</th>
+  </tr>
+  <tr>
+    <td><strong>JeVLM</strong><br/>(arXiv 2612.04177)</td>
+    <td>在单个冻结 VLM 内构建 Pilot/Jet 双模：高频 Pilot 依据首 Token 的 A/B logits 决定是否触发思考或观察，Jet 负责直答或思维链推理，全程零额外训练与零辅助模型。</td>
+    <td>在快慢耦合设计光谱中占据极点位置：当快慢状态完全共享同一上下文时，信息对称度达到最大，跨层门控可以彻底退化为免训练规则。</td>
+    <td><a href="https://huggingface.co/papers/2612.04177">HF</a> / <a href="https://github.com/SuhZhang/JeVLM">Code</a></td>
+  </tr>
+  <tr>
+    <td><strong>Speak Early, Commit Late</strong><br/>(arXiv 2612.12517)</td>
+    <td>在单 27B 全双工语音模型中解耦 anchor（边说）与 EP（边想）的快慢通路，引入显式承诺机制，确保模型在获得确切支撑前不吐出不可逆结论（口语准确率 83.1%→97.6%，撤回率 11.6%→2.2%，论文自报）。</td>
+    <td>将「动作承诺的时机」转化为快慢交互中的显式控制变量，与 InSync 的「违规惩罚发生时机」互为镜像，揭示了异步快慢系统中的时序对齐本质。</td>
+    <td><a href="https://huggingface.co/papers/2612.12517">HF</a> / <a href="https://github.com/adventists-ai/sophon-realtime">Code</a></td>
+  </tr>
+</table>
+
+<hr/>
+
+<h2>SpecWAM：草稿与教师的合写与边界</h2>
+
+<p>如果说 InSync 探索的是快慢系统在感知与规划层面的<strong>跨层解耦</strong>，那么 SpecWAM 则切入了快慢系统耦合的<strong>层内形态</strong>：在动作块的高频去噪内部，轻量快捷的草稿学生与昂贵深邃的冻结教师该如何协作？</p>
+
+<p>在基于视频生成底座的世界动作模型（World Action Models, WAMs）中，推理延迟的核心瓶颈早已发生了转移。以 FastWAM 和 FasterWAM 为代表的方案，将庞大视频 DiT 的键值对（KV）一次性算好并缓存为上下文表征 <latex>\mathcal{M}</latex>。然而，后续负责动作去噪的动作专家（action expert）仍需串行执行多步 flow-matching 去噪。在 FasterWAM 的 eager 执行中，动作去噪这 10 步串行 Euler 迭代独占了 306 毫秒总延迟中的 231 毫秒——接近 75% 的端到端耗时耗在动作块生成上。面对这一开销，单纯减少步数并不是出路：教师单步从纯噪声生成在 RoboTwin 2.0 上只有 69.35% 的成功率（论文的对照表），而 SpecWAM 从草稿起步、同样只需一次教师调用即可达到 91.24%（论文自报，未复核）。</p>
+
+<p>推测解码（speculative decoding）自然成了跨越这一延迟鸿沟的首选思路：用一个轻量草稿模型快速给出一组动作建议，再由昂贵的原始模型（教师）进行验证。若验证通过则跳过多步去噪，失败则退回重算。然而，传统推测解码直接移植到连续流匹配（flow matching）动作策略上时，暴露出一种根本性的机制浪费：<strong>它把草稿与教师当成了互斥选项（alternatives）</strong>。一旦判定接受，教师“只判不动”，直接执行草稿自身，而教师在验证前向中耗费算力算出的速度矢量与修正方向被全部丢弃；一旦判定拒绝，草稿被直接判为无效，策略从纯高斯噪声重头跑满 10 步 Euler 积分。两头浪费的结果，是经典 FLASH 风格推测方案在 RoboTwin 2.0 上仅能拿到 72.40% 的成功率，平均每步动作耗费 2.70 次教师调用（论文自报，未复核），远低于 10 步教师的 91.30%。</p>
+
+<p>SpecWAM（arXiv 2612.05210）试图纠正这一设定。其核心主张是：<strong>已接受的草稿依然能被教师修正，而被拒绝的草稿依然携带全局结构信息</strong>。它不再做二选一的裁决，而是让草稿与冻结教师在单次 batch-2 调用中完成“合写”。但在分析其架构巧思的同时，必须首先确立证据边界：<strong>SpecWAM 当前未开源官方代码与权重</strong>（论文全文及 Hugging Face 元数据均无可用仓库）。本章除对原文结构进行理论拆解外，所有实证结论均来自我们建立的 2D 流匹配机制重建与反事实对抗玩具（代码已固化并逐位可复现）。</p>
+
+[[figure-anchor:specwam-fig3]]
+
+<h3>机制拆解：双噪声行与 batch-2 数据流</h3>
+
+<p>SpecWAM 的整体计算图由三个环节咬合而成：只读缓存的草稿学生、双噪声级的教师批次前向，以及基于动作前缀的判据选择。</p>
+
+<p>首先是草稿学生（draft flow transformer）<latex>f_{\mathrm{DFT}}</latex> 的轻量化设计。在动作生成时刻，视频骨干网络已将环境观测编码完毕，最后条件层 <latex>c_L</latex> 的键值矩阵 <latex>\pmb{K}_{c_L}, \pmb{V}_{c_L} \in \mathbb{R}^{S \times D}</latex> 已经常驻显存。SpecWAM 直接截取该层的单个 DiT 模块，通过拼接 <latex>H</latex> 个可学习的动作查询向量（每个查询对应动作块内一步） <latex>\pmb{Z}</latex> 与本体感知投影，进行跨注意力交互，最后经线性层输出整个动作块草稿 <latex>\hat{\pmb{A}} \in \mathbb{R}^{H \times J}</latex>。学生网络仅包含 3.3M 可训练的 LoRA 参数，在训练时仅以离线收集的教师生成块为目标执行 SmoothL1 蒸馏，教师网络和视频 DiT 全程冻结且不参与反向传播。在论文自报指标中，该学生训练仅耗费 0.53 GPU-h 与 0.63 GB 显存（论文自报，未复核）。</p>
+
+<p>真正的机制重心在于草稿产出后的教师在环环节。传统推测解码之所以需要串行等待判据结果，是因为只有得知草稿被拒后，才能决定启动重算。SpecWAM 通过将验证与备用重画合并为一次批大小为 2（batch-2）的教师前向，消除了控制流分支的时间开销：</p>
+
+<p>系统为草稿 <latex>\hat{\pmb{A}}</latex> 注入两个截然不同的噪声级：低噪声检验级 <latex>\sigma_{\mathrm{chk}} = 0.2</latex> 与高噪声重画级 <latex>\sigma_r = 0.8</latex>。记同一高斯噪声样本为 <latex>\pmb{E} \sim \mathcal{N}(\pmb{0}, \pmb{I})</latex>，加噪样本定义为线性插值：</p>
+
+<latex>
+\hat{\pmb{A}}^\sigma = (1 - \sigma)\hat{\pmb{A}} + \sigma \pmb{E}
+</latex>
+
+<p>这两个状态作为两个并行的 batch 条目，在同一次前向计算中送入参数完全冻结的 10 步 flow 教师网络 <latex>f(\cdot, \sigma; \mathcal{M})</latex>：</p>
+
+<latex>
+[\pmb{U}_{\mathrm{chk}}, \pmb{U}_{\mathrm{r}}] = f\big([\hat{\pmb{A}}^{\sigma_{\mathrm{chk}}}, \hat{\pmb{A}}^{\sigma_{\mathrm{r}}}], [\sigma_{\mathrm{chk}}, \sigma_{\mathrm{r}}]; \mathcal{M}\big)
+</latex>
+
+<p>低噪声行执行一次从 <latex>\sigma_{\mathrm{chk}}</latex> 跨向 0 的 Euler 积分步，得到纠正动作块 <latex>\bar{\pmb{A}}</latex>：</p>
+
+<latex>
+\bar{\pmb{A}} = \hat{\pmb{A}}^{\sigma_{\mathrm{chk}}} - \sigma_{\mathrm{chk}}\pmb{U}_{\mathrm{chk}} = \hat{\pmb{A}} + \sigma_{\mathrm{chk}}(\pmb{E} - \hat{\pmb{A}} - \pmb{U}_{\mathrm{chk}})
+</latex>
+
+<p>这里的代数变换展现了该设计的极简本质：<latex>\bar{\pmb{A}}</latex> 严格等于原始草稿 <latex>\hat{\pmb{A}}</latex> 加上一个由教师速度矢量修正项构成的修正增量。若草稿本身已完全符合教师在当前条件下的流场速度（即 <latex>\pmb{U}_{\mathrm{chk}} = \pmb{E} - \hat{\pmb{A}}</latex>），该修正项恒等于零。因此，检验分数 <latex>s</latex> 可以直接从低噪声行的单步位移中提取，无需任何辅助判别器：</p>
+
+<latex>
+s = \max_{1 \leq i \leq R} \left( \frac{1}{|\mathcal{J}|} \sum_{j \in \mathcal{J}} (\bar{\pmb{A}}(i, j) - \hat{\pmb{A}}(i, j))^2 \right)^{1/2}
+</latex>
+
+<p>其中 <latex>R</latex> 为执行前缀长度，论文按具体任务设定（玩具实验取 <latex>R=4</latex>），<latex>\mathcal{J}</latex> 仅包含关节位置与位姿等连续运动维度，显式剔除了离散跳变的夹爪控制维。最后，系统设定标定阈值 <latex>\tau</latex>：当 <latex>s \leq \tau</latex> 时，系统认为草稿处于可纠偏范围内，直接输出修正动作 <latex>\bar{\pmb{A}}</latex>；当 <latex>s > \tau</latex> 时，草稿被判定为严重偏航，系统不再执行 <latex>\bar{\pmb{A}}</latex>，而是直接抓取在同一 batch 中已经算好的高噪声重画结果 <latex>\tilde{\pmb{A}} = \hat{\pmb{A}}^{\sigma_r} - \sigma_r \pmb{U}_r</latex>。无论是纠偏还是重画，每次请求都严格只消耗一次教师调用。阈值 <latex>\tau</latex> 的升降仅仅改变两路输出在主机端的切片选择，绝不引发任何额外的网络重算或退避尾延迟。</p>
+
+<callout emoji="📌" background-color="light-gray">
+<strong>白板小结 1：检查即纠正的代数闭环</strong><br/>
+传统推测解码的接受是“零干预放行”，拒绝是“从头再来”；SpecWAM 把低噪行的一步位移同时用作两件事：位移的模长就是检验打分 <latex>s</latex>，位移本身就是纠偏增量。纠正与质检在同一次前向中完成，每步请求的教师调用次数被稳定锚定在 1 次。
+</callout>
+
+<h3>贝叶斯视角：单步 Euler 即后验均值</h3>
+
+<p>为什么仅仅利用一次大步长 Euler 积分，教师就能对草稿实现纠正或重画？在流匹配框架下，这有着清晰的概率解释。</p>
+
+<p>在条件流匹配模型中，加噪样本定义为线性插值 <latex>\pmb{A}^\sigma = (1-\sigma)\pmb{A} + \sigma \pmb{E}</latex>，其真实速度场为 <latex>\pmb{v} = \pmb{E} - \pmb{A}</latex>。对任意加噪点 <latex>\hat{\pmb{A}}^\sigma</latex> 进行代数重写，恒有 <latex>\hat{\pmb{A}}^\sigma - \sigma(\pmb{E} - \pmb{A}) = (1-\sigma)\hat{\pmb{A}} + \sigma \pmb{E} - \sigma \pmb{E} + \sigma \pmb{A} = (1-\sigma)\hat{\pmb{A}} + \sigma \pmb{A}</latex>。当速度场 <latex>f</latex> 学到均方误差最优时，网络预测值近似于条件平均速度 <latex>\mathbb{E}[\pmb{E} - \pmb{A} \mid \hat{\pmb{A}}^\sigma, \mathcal{M}]</latex>。因此，从状态点沿预测速度单步积分至 <latex>\sigma = 0</latex> 的操作，在最优速度场成立的前提下，数学上逼近目标真实动作分布的后验期望：</p>
+
+<latex>
+\Psi(\hat{\pmb{A}}^\sigma; \sigma) = \hat{\pmb{A}}^\sigma - \sigma f(\hat{\pmb{A}}^\sigma, \sigma; \mathcal{M}) \approx \mathbb{E}[\pmb{A} \mid \hat{\pmb{A}}^\sigma, \mathcal{M}]
+</latex>
+
+<p>这一数学性质揭示了两个噪声级的物理分工：</p>
+
+<p>当处于低噪声级 <latex>\sigma_{\mathrm{chk}} = 0.2</latex> 时，输入状态中包含了高达 80% 的草稿原始轨迹结构，高斯噪声仅占 20%。在较强观测先验的约束下，后验分布 <latex>p(\pmb{A} \mid \hat{\pmb{A}}^{\sigma_{\mathrm{chk}}})</latex> 紧密收敛在草稿所属的局部模态（mode）内部。此时单步 Euler 的作用不是重塑路径，而是在局部高概率密度区域内微调关节速度与流形平滑度，消解由学生网络精度不足带来的局部扰动，其修正小而精准。</p>
+
+<p>相反，当处于高噪声级 <latex>\sigma_r = 0.8</latex> 时，草稿的成分被稀释至 20%，观测输入绝大部分被随机高斯噪声覆盖。此时后验分布的约束大幅松绑，单步 Euler 不再受限于草稿局部，而是向条件分布的全局均值方向回拉。论文在机制分析中给出了一组观察：被拒绝的草稿有 99% 的误差属于低频偏移或缓慢漂移（即轨迹形态平滑，但在空间中整体错位）。针对这种低频错位，低噪声纠正只能将均方根误差从 0.129 削减到 0.065；而从含噪草稿出发的单步重画能将其压缩至 0.021，接近两颗不同随机种子的 10 步教师样本之间的天然离散度（0.018）。</p>
+
+<blockquote>
+“a rejected draft is usually smooth but misplaced, i.e., its error is almost entirely a low-frequency offset and drift... the redraw brings it to 0.021, close to the distance between two teacher samples (0.018).”
+<br/>—— SpecWAM 论文（引言与机制分析）
+</blockquote>
+
+<p>更关键的对比在于：为什么不能从纯高斯噪声（<latex>\sigma = 1.0</latex>）执行单步重画？当从纯高斯噪声单步直出时，由于模型必须在一瞬间同时建立轨迹的全局轮廓与高频细部，其输出动作块携带的高频能量约为多步教师的 7 倍（论文测得；本玩具复测 1.63 倍），表现为关节高频抖动；而以被拒草稿为底座（<latex>\sigma_r = 0.8</latex>）的重画，保留了低阶运动学的大体拓扑，使教师得以在单步之内完成平滑重塑。</p>
+
+<h3>玩具六臂实验：机制复现与“追平教师”的边界</h3>
+
+<p>上述原理解释在理论上清晰，但它依赖一个关键的前提假设：<strong>条件动作分布必须是近似单峰的</strong>。为了脱离论文无开源代码的遮蔽、直击其几何本质，我们构建了一套受控的 2D 动作块流匹配验证环境（动作块时域步长 <latex>H=8</latex>，执行前缀 <latex>R=4</latex>）。我们在两种截然不同的数据流形下对 SpecWAM 展开机制重建与反事实测试（2D 玩具，独立核验）：</p>
+
+<p><strong>单峰体制（Unimodal）</strong>：给定上下文条件，任务存在唯一合法目标，对应环境信息高度充分、对称性被完全打破的工况；</p>
+
+<p><strong>双峰体制（Bimodal）</strong>：动作空间是二维平面，末端点落在半径 2 的圆环上；两个合法策略分别指向相对上下文角 <latex>\alpha</latex> 偏移 <latex>\pm 0.4</latex> rad 的方向；两个合法动作的均值落在两模态之间，属于非法动作。</p>
+
+<p>我们训练了标准 10 步 Euler 条件流匹配教师，并在此基础上通过 SmoothL1 蒸馏单步草稿学生，严格对齐 SpecWAM 的全部代数逻辑，横向评测六个策略臂在 3 颗随机种子下的成功率表现：</p>
+
+<table>
+<thead>
+<tr>
+<th>评测策略臂</th>
+<th>单峰体制 (Unimodal)</th>
+<th>双峰体制 (Bimodal)</th>
+<th>平均教师调用次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>教师 10 步 (Teacher 10-step)</td>
+<td>1.000</td>
+<td>0.890</td>
+<td>10.0</td>
+</tr>
+<tr>
+<td>教师 1 步 (Teacher 1-step from noise)</td>
+<td>0.983</td>
+<td>0.159</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>仅执行草稿 (Draft only)</td>
+<td>1.000</td>
+<td>0.048</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>传统推测解码 (Speculative / FLASH-style)</td>
+<td>1.000</td>
+<td>0.255</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>草稿合写 (Draft-and-correct / SpecWAM)</td>
+<td>1.000</td>
+<td>0.397</td>
+<td>1.0 (batch-2)</td>
+</tr>
+</tbody>
+</table>
+
+[[figure-anchor:specwam-flow]]
+
+<p>从上表与散点轨迹分布中，可以清晰提炼出两层关键事实：</p>
+
+<p><strong>第一，核心相对优势成功复现</strong>：在双峰体制下，Draft-and-correct 以 1 次批次调用取得了 0.397 的成功率，高于传统推测解码的 0.255（后者消耗了约 3.5 次平均教师调用（三种子均值））。这证明论文关于“摒弃二选一、草稿与教师共同合写”的相对机制优越性是真实且稳健的。</p>
+
+<p><strong>第二，“追平 10 步教师”依赖近单峰条件</strong>：在双峰体制下，10 步教师能够依靠多步非线性速度场的积分，以 0.890 的概率落入某一合法单支；而无论是草稿自身（0.048）还是草稿合写（0.397），性能均明显回落。其底层原因在于：确定性草稿学生采用 SmoothL1 损失蒸馏，面对对称双峰数据时，最优回归目标退化为两峰的中位数与条件均值——草稿直接落在了两个合法模态正中间的非法禁区。由于起点本身处于虚假流形上，随后的单步后验均值回拉无法在一步之内完成对复杂多峰分布的模式选择。论文中展示的“全面追平 10 步教师”（如 RoboTwin 2.0 上的 91.24% vs 91.30%，论文自报，未复核），在很大程度上依赖于其仿真基准任务的强条件约束——在真实物理世界的大量任务中，机器人状态与视觉足以消解大部分多模态对称性；但一旦面对显著的多解探索空间，SpecWAM 无法等价替代多步采样。</p>
+
+<h3>m-平均前提检查：单峰与双峰的走向分化</h3>
+
+<p>为了进一步澄清“多步采样教师是否是无法逾越的精度上界”，我们引入此前在同类玩具上得到的一个经验先验：对多步教师进行 <latex>m</latex> 次独立采样并计算动作平均轨迹（<latex>m</latex>-平均），检验策略质量的响应曲线。</p>
+
+[[figure-anchor:specwam-premise]]
+
+<p>实验展示出截然对立的两个走向（2D 玩具，独立核验）：</p>
+
+<p>在单峰世界中，<latex>m=1</latex> 到 <latex>m=256</latex> 的成功率全程稳定在 1.000。这印证了那个先验的核心结论：<strong>在单峰任务下，多步教师相较于精细单步的所谓“精度优势”，往往只是有限采样方差带来的统计波动</strong>。单步回归均值完全能够支撑任务闭环。</p>
+
+<p>然而在双峰世界中，<latex>m</latex>-平均呈现出阶梯式下降：</p>
+
+<ul>
+<li><latex>m = 1</latex>（单次教师多步采样）：成功率 0.890，切片 Wasserstein-1 距离（<latex>W_1</latex>）为 0.046（三种子均值）；</li>
+<li><latex>m = 2</latex>：成功率降至 0.544；</li>
+<li><latex>m = 4</latex>：下滑至 0.495；</li>
+<li><latex>m = 8</latex>：下滑至 0.291；</li>
+<li><latex>m = 16</latex>：下滑至 0.159；</li>
+<li><latex>m = 256</latex>（精确收敛至条件分布期望）：成功率下降至 <strong>0.001</strong>，<latex>W_1</latex> 恶化至 0.084。</li>
+</ul>
+
+<callout emoji="📌" background-color="light-gray">
+<strong>白板小结 2：精度上界的坐标重构</strong><br/>
+“多步教师是精度上界”并非普适规律。在单峰世界，它体现为采样噪声；在多峰世界，两个合法解的均值是非法的，<latex>m</latex>-平均会单调摧毁解的有效性。此时多步教师的单次随机样本是保持合法性的关键。SpecWAM 在域随机化任务中略微高出教师（93.60% vs 92.66%，论文自报，未复核），应当理解为同一统计噪声带内的波动，而非突破了某种上限。
+</callout>
+
+<h3>对抗压力测试：检验分数 s 到底在测什么？</h3>
+
+<p>检验分数 <latex>s</latex>（检查分数）被 SpecWAM 赋予了重任：它决定了一个草稿究竟该走“细节微调”还是“大步重画”。论文指出 <latex>s</latex> 度量了流匹配速度残差，从而界定了已接受草稿的误差。我们对该判据进行了针对性的扰动解耦注入测试。</p>
+
+<p>我们固定草稿轨迹，分别向其注入相同均方根幅度（<latex>\delta \in \{0.1, 0.2, 0.4\}</latex>）的两类典型几何扰动：</p>
+
+<p><strong>低频漂移（L）</strong>：在时间轴上施加常数偏移与线性慢漂移，模拟机器人面对目标物位姿估计偏差时的整体路径错位；</p>
+
+<p><strong>高频抖动（H）</strong>：在时间轴上施加交替符号的零均值高频锯齿，模拟高阶控制信号的震颤。</p>
+
+[[figure-anchor:specwam-s]]
+
+<p>测量得到的数据清晰展示了 <latex>s</latex> 判据的响应差异（2D 玩具，独立核验）：</p>
+
+<p>在单峰基准下，注入幅度为 <latex>\delta = 0.4</latex> 的低频扰动（L0.4）使得草稿与真值的实际终点误差（执行块终点到合法目标的距离）扩大 8.4 倍（从 0.057 增至 0.477），然而其检验分数 <latex>s</latex> 仅仅上浮了 1.20 倍（从 0.100 升至 0.120），其突破预设阈值 <latex>\tau</latex> 被判定为重画的比例仅仅从 0.26 微升至 0.40——<strong>系统对高达 8.4 倍的任务整体漂移响应较为迟钝，大部分作为轻微纠偏放行</strong>。</p>
+
+<p>相反，注入幅度为 <latex>\delta = 0.2</latex> 的高频扰动（H0.2），实际真实误差仅扩大 3.4 倍，其检验分数 <latex>s</latex> 却上升 2.17 倍（升至 0.217），触发重画的比例达到 91%。同时，在高频扰动下，<latex>s</latex> 的绝对数值大致随扰动幅度增长 <latex>\delta</latex>（三组 <latex>s</latex> 为 0.146、0.217、0.374，对应扰动 0.1、0.2、0.4，比值 1.46、1.09、0.94；同取 <latex>\delta=0.4</latex> 时，低频的 <latex>s</latex> 只有 0.120、高频到 0.374——高频成分几乎整段被后验修掉，<latex>s</latex> 主要反映的是它）。全局统计显示，<latex>s</latex> 与轨迹真实任务误差之间的 Spearman 秩相关系数在单峰下仅为 0.20，在双峰下仅为 <strong>0.03</strong>。</p>
+
+<p>出现这种选择性钝感的原因在于代数机制：单步 Euler 对应后验均值 <latex>\mathbb{E}[\pmb{A} \mid \hat{\pmb{A}}^\sigma]</latex>。高频抖动在平滑动作流形之外，流匹配速度场在局部的梯度较陡峭，单步后验能够识别并消除这类高频锯齿，导致修正矢量 <latex>\bar{\pmb{A}} - \hat{\pmb{A}}</latex> 几乎完整反映了抖动本身，故而 <latex>s</latex> 显著变大；而低频漂移与真实数据集内部不同样本之间的合法模式差异容易混淆，处于流形的切空间延展方向上，流场后验将其视为模态自身的合法变异并予以部分保留，修正矢量相对较小，故而 <latex>s</latex> 保持平缓。</p>
+
+<p>这引出了本章的核心判断：<strong>SpecWAM 的检验分数 <latex>s</latex> 本质上是一个“离流形检测器”（manifold anomaly detector），而不是“任务错位检测器”（task-alignment detector）</strong>。它能灵敏地捕捉不平滑的动作抖动，却容易放过方向偏移但形态平滑的轨迹。至于论文声称的被拒草稿 99% 是低频错位，在真实复杂任务中之所以能被修正，很大程度上得益于真实多维空间中流形边界的约束；这一机制差异在简化玩具中无法完全裁决，如实记录为未解之问。</p>
+
+<h3>参数解耦与计算成本：倒 U 型未复现与 batch-2 的真实开销</h3>
+
+<p>在超参数敏感性上，论文的阈值曲线展示了随着阈值 <latex>\tau</latex> 变化而出现的“倒 U 型”曲线，表明 <latex>\tau_{75}</latex>（按校准轨迹上 <latex>s</latex> 的第 75 百分位取阈值）处存在某种最佳平衡。然而在多峰对抗玩具中，这一倒 U 型特征并未复现。</p>
+
+[[figure-anchor:specwam-sigma]]
+
+<p>在双峰网格扫描中（2D 玩具，独立核验）：</p>
+
+<p>成功率随着低噪声级 <latex>\sigma_{\mathrm{chk}}</latex> 的增大呈现出单调上升态势（从 0.1 提升到 0.4，成功率从 0.40 上升到 0.70）；而随着重画噪声级 <latex>\sigma_r</latex> 的增大，成功率反而单调下滑（从 0.6 升到 1.0，成功率从 0.70 降至 0.54）。这与论文关于“<latex>\sigma_{\mathrm{chk}}</latex> 越小越能保留精细细节”的叙事存在出入。其内在逻辑在于：在多峰环境下，较小的 <latex>\sigma_{\mathrm{chk}}</latex> 会将系统限制在草稿所在的错误均值模态附近，只有施加更大的检验噪声扰动，才有机会促使单步前向跳出局部状态。同时，<latex>\tau</latex> 扫描呈现平直单调性（全重画 0.35 到全纠正 0.43，三种子均值；最优种子在 τ=1 时到 0.54）。这表明论文设定的 <latex>(\sigma_{\mathrm{chk}}=0.2, \sigma_r=0.8, \tau_{75})</latex> 主要是其特定近单峰任务基准下的经验取值，并非普适的不变量。</p>
+
+<p>最后，需要厘清 batch-2 带来的真实工程开销。论文常强调“每次请求严格仅需 1 次教师调用”，可能给读者留下“计算成本等同于 batch-1”的印象。我们针对计算图进行了细粒度基准测试（2D 玩具，独立核验）：</p>
+
+<ul>
+<li><strong>真实算力开销</strong>：FLOPs 理论计算量严格翻倍（比值恒为 2.0）；</li>
+<li><strong>端到端墙钟时延</strong>：在 CPU/单卡环境下，即便对于小规模 MLP，batch-2 相对 batch-1 的耗时比仍为 <strong>1.26</strong>；如果将两次顺序串行 batch-1 与一次并发 batch-2 对比，并发带来的耗时比为 1.59；</li>
+<li><strong>规模摊薄效应</strong>：随着模型网络隐层维度的拓宽，显卡张量核心（Tensor Cores）的并发吞吐优势逐渐释放（隐层维度 64 时时延比 1.17，128 时为 1.14，256 时为 1.10），与论文在 H100 GPU 结合 CUDA Graph 测得的 +6.5%~7.0% 额外时延（论文自报，未复核）趋势吻合。</li>
+</ul>
+
+<p>这意味着：“单次批次调用”避开了二次排队与内核启动开销，但第二行的算力开销是如实支出的。即便将阈值 <latex>\tau</latex> 设为极限的 0（全部重画）或 <latex>\infty</latex>（全部纠偏），GPU 的计算管线依然按 batch-2 全额吞吐，耗时基本持平（极端两端差约 12%）。</p>
+
+<h3>横向坐标：RealtimeWAM vs SpecWAM</h3>
+
+<p>将 SpecWAM 置于当前端到端世界动作模型加速的宏观坐标系中，它与另一条代表性路线——RealtimeWAM（Lv et al., arXiv 2610.06617）构成了清晰的对照。两者在解决动作去噪延迟问题上展现出不同的设计取向：</p>
+
+<table>
+<thead>
+<tr>
+<th>技术维度</th>
+<th>RealtimeWAM (arXiv 2610.06617)</th>
+<th>SpecWAM (arXiv 2612.05210)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心技术路线</td>
+<td>一步轨迹一致性蒸馏 (TACD) + 异步流水线 (CEWP)</td>
+<td>缓存感知草稿学生 + 教师在环 batch-2 纠正重画</td>
+</tr>
+<tr>
+<td>教师模型角色</td>
+<td><strong>彻底替换</strong>（离线作为教师蒸馏，部署时完全退场）</td>
+<td><strong>终身保留</strong>（教师冻结在环，每步直接参与执行）</td>
+</tr>
+<tr>
+<td>可训练参数量</td>
+<td>96M ~ 165M（需微调全尺寸动作专家）</td>
+<td>3.3M（单层 DiT 的 LoRA 适配器，论文自报）</td>
+</tr>
+<tr>
+<td>训练算力成本</td>
+<td>129 GPU-h，24.7 GB 显存（16×H100，论文自报）</td>
+<td>0.53 GPU-h，0.63 GB 显存（单卡，论文自报）</td>
+</tr>
+<tr>
+<td>推理时教师调用</td>
+<td>0 次教师调用（论文 Calls 口径为 1 次模型前向）</td>
+<td>1 次 batch-2 冻结调用</td>
+</tr>
+<tr>
+<td>理论性能表现</td>
+<td>追平 10 步教师（成功率降幅 &lt;1%）</td>
+<td>追平 10 步教师（在部分随机域微弱反超）</td>
+</tr>
+<tr>
+<td>安全性与边界</td>
+<td>完全依赖单步学生泛化，遇域外异常无教师兜底</td>
+<td>每一步动作均受教师流场约束（<latex>s \leq \tau</latex>），具理论界</td>
+</tr>
+</tbody>
+</table>
+
+<p>这对对照关系体现了两维根本权衡：<strong>部署时的教师接触量 vs 训练时的教师使用量</strong>。</p>
+
+<p>RealtimeWAM 走的是“重训练、轻部署”路线：它花费高达 240 倍的 GPU 训练算力，试图将 10 步教师在复杂状态空间中多步积分的流场曲率，全部一次性压缩进一个单步学生参数中，从而在部署时获得零教师开销与极高上限；</p>
+
+<p>SpecWAM 走的是“极轻训练、重构部署”路线：它仅耗费不到 1 小时的单卡算力，训练一个较为轻量的草稿学生，将主要纠偏能力寄托于部署时“教师终身在环”的单步后验修正。</p>
+
+<p>而我们的机制研究所补上的关键注脚是：<strong>多峰环境下，“保留教师在环”并不自动等价于保真</strong>。因为留给在环教师的只有单步前向的机会，其纠正半径与模态重选能力受到草稿初始位置的强力锚定；蒸馏路线虽然训练代价显著更高，却在特定架构设计下具备摆脱单峰均值塌缩的潜在可能。工程选型究竟偏向极低门槛的单卡微调，还是彻底甩掉大模型在环的高吞吐蒸馏，取决于下游环境对多模态解的严苛程度。</p>
+
+<callout emoji="📌" background-color="light-gray">
+<strong>白板总结：SpecWAM 的机制内核与设计权衡</strong><br/>
+1. <strong>合写优于二选一</strong>：draft-and-correct 相对 speculative decoding 的优势在单峰与双峰中均稳健成立（双峰下成功率 0.40 vs 0.26，调用 1 次 vs 约 3.5 次），合写思路确实避免了传统推测解码的单侧浪费。<br/>
+2. <strong>“追平教师”依赖近单峰</strong>：多峰任务下，确定性草稿必然塌缩至非法均值，单步在环教师无法仅凭一次 Euler 前向拉回正确模态（0.40 远低于教师的 0.89），保留教师并不自动保真。<br/>
+3. <strong><latex>s</latex> 是离流形检测器</strong>：<latex>s</latex> 强响应高频毛刺而钝于低频大漂移，真实误差与 <latex>s</latex> 的相关性极低（Spearman 0.03~0.20）；配合 batch-2 实打实付出的 2× FLOPs 与 1.10~1.26× 耗时，它与 RealtimeWAM 的竞争本质是“部署时教师接触量”与“训练时教师使用量”的资源置换。
+</callout>
+
+<h3>世界模型记忆、监督信号与动作接口延伸观察</h3>
+
+<p>在层内去噪、世界模型记忆压缩以及表征向动作迁移的广义技术脉络中，近期有四项代表性工作为本章的机制分析提供了更宽阔的横向参照：</p>
+
+<table>
+  <tr>
+    <th>论文</th>
+    <th>核心贡献</th>
+    <th>为什么值得留意</th>
+    <th>链接</th>
+  </tr>
+  <tr>
+    <td><strong>AptMem</strong><br/>(arXiv 2612.13504)</td>
+    <td>针对交互式视频世界模型提出逐头自适应记忆机制：结合紧凑摘要 Codec、关键原生 KV 范例与响应式注意力头分配，在 WBench 上以更低时延和显存达成逼近全历史 KV 的表现。</td>
+    <td>构成了本期「世界模型状态究竟该记什么、压缩到多细」的直接对照，揭示了快慢交互中跨步记忆的稀疏化瓶颈。</td>
+    <td><a href="https://huggingface.co/papers/2612.13504">HF</a> / <a href="https://github.com/Aswhalefall/AptMem">Code</a></td>
+  </tr>
+  <tr>
+    <td><strong>Not All Teachers Are Reachable</strong><br/>(arXiv 2612.11322)</td>
+    <td>从统计流形几何视角分析 On-Policy 蒸馏，指出当教师输出分布落在学生模型的可表示流形之外时不可达；同构教师可达（自蒸馏 top-16 overlap 0.9816/KL 0.0016），而更大异构教师会停滞在 0.75。</td>
+    <td>从几何理论高度印证了本章关于「教师不自动构成有效上界」的核心论断，为学生对教师信号的吸收度提供了流形距离判据。</td>
+    <td><a href="https://huggingface.co/papers/2612.11322">HF</a> / <a href="https://github.com/Jmh0527/Not-All-Teachers-Are-Reachable">Code</a></td>
+  </tr>
+  <tr>
+    <td><strong>What Transfers to Action</strong><br/>(arXiv 2612.05699)</td>
+    <td>系统构建 VLM-VLA-Bench，通过细粒度相关性与因果干预分析，全面检验视觉语言模型的通用表征能力究竟有多少能无损迁移至闭环具身策略。</td>
+    <td>直接回应了「接口归纳偏置 vs 基础预训练先验」的归因原则，防止将策略失败简单甩锅给多模态感知。</td>
+    <td><a href="https://huggingface.co/papers/2612.05699">HF</a></td>
+  </tr>
+  <tr>
+    <td><strong>TTT-Drive</strong><br/>(arXiv 2612.04347)</td>
+    <td>提出自动驾驶场景前馈重建的测试时自适应记忆：每步多视角传感器先交换空间几何证据，再跨时间步聚合成 TTT 快速权重记忆，将注意力复杂度压制在有界范围内。</td>
+    <td>展示了线性注意力与测试时快权重（Fast Weights）在具身系统中的具体落地形态，是状态记忆高效保留的有力实践。</td>
+    <td><a href="https://huggingface.co/papers/2612.04347">HF</a> / <a href="https://github.com/aim-uofa/TTT-Drive">Code</a></td>
+  </tr>
+</table>
+
+<hr/>
+
+<h2>跨主题观察：快慢协同的三个成本轴与设计法则</h2>
+
+<p>将跨层的 InSync 与层内的 SpecWAM 并置剖析，可以抽离出快慢系统协作的通用拓扑。看似完全不同技术栈的两套系统，在深层均受控于三个成本轴的联合制约：</p>
+<ul>
+  <li><strong>信息不对称轴</strong>：InSync 的训练期验证器拥有物理模拟器的特权几何状态与未来快照，而规划器仅有局部外观图像；这种巨大的信息落差迫使系统必须通过专门的强化学习算子来拟合因果边界。SpecWAM 的草稿网络直接读取冻结教师已算好的 KV 缓存，信息集高度重合，因而只要训练一个 3.3M 的 LoRA 适配器就能得到可用草稿（论文自报 draft-only 52.9%）。JeVLM 更是把快慢两态压缩进同一上下文，协同成本甚至归零为规则门控。<strong>信息越不对称，耦合越必须通过学习来对齐；信息越对称，耦合越能简化为局部几何门控</strong>。</li>
+  <li><strong>信用分配粒度轴</strong>：在 InSync 的玩具三臂对照中，保持总奖励函数与每条轨迹总优势完全守恒的前提下，仅仅把惩罚从「整回合平摊」切换为「违规轮次集中」，规划不一致率从 24% 降到 1.2%。方差分解进一步揭示了现实稀疏任务下的浓度依赖：当错误极其罕见时，平摊会使负反馈被分母稀释到接近数值噪声，必须靠集中算子制造局部更新坡度。</li>
+  <li><strong>分布形状轴</strong>：SpecWAM 暴露了流模型在动作控制上的一个结构性弱点——草稿网络采用 SmoothL1 损失回归，本质上是对动作条件分布的<strong>单点估计</strong>。一旦物理任务出现多模态对称分叉，确定性单点估计会塌向非法均值（成功率 0.048 vs 教师 0.890）。此时，低噪声纠正无法拉动跨模态跳跃，单步重画也由于仅能逼近后验均值而难以破除对称性，而检验分数 <latex>s</latex> 又只度量是否脱离平滑流形（Spearman 秩相关仅 0.03–0.20）。动作分布的非凸多峰性，构成了单步草稿合写的几何上限。</li>
+</ul>
+
+<p>这三个轴并不是并排的标签，其中两个能对上监督信号研究里的老问题：信息不对称对应「训练时的信息集是否与部署一致」，分布形状对应「监督的是点还是分布」。InSync 撞在这两条上：验证器用特权状态给出清晰信号，但学生看不到；SpecWAM 撞在分布形状上：草稿是单点估计，条件分布多峰时它必然塌。信用分配粒度则不对应旧问题——它本身就是时间轴上的新问题：InSync 要在「哪一轮」上判定，SpecWAM 要在「哪一步噪声」上纠正。前两个轴决定信号是否可信，时间粒度决定信号能否落到正确的位置。</p>
+
+<p>从系统工程与计算演进的视角（The Bitter Lesson）审视，快慢系统的设计应当走向何方？首先，<strong>快慢系统的接口要学的绝不是表层文本或特定张量格式，而是对物理状态演变后果的追踪</strong>。慢系统的干预时序（究竟何时该深度思考、惩罚该落在哪一步）与层内草稿的修正尺度（何时该信任局部纠偏、何时该彻底推倒重画），本质上都是环境动态的函数，应当成为内生可学习的变量，而非写死在超参数列表里的静态常数。</p>
+
+<p>两条工作都还留着手工常数：InSync 的 <latex>\lambda</latex> 与 <latex>\phi</latex>，SpecWAM 的 <latex>\sigma_{\mathrm{chk}}</latex>、<latex>\sigma_r</latex> 与 <latex>\tau</latex>。这些常数在本轮的对抗测试里都显出脆弱性——多峰时最优检查噪声会移动，稀疏任务下 <latex>\phi</latex> 会把惩罚封顶。把时间尺度分离保留为归纳偏置并不违反 bitter lesson，因为物理世界本身有宏观意图与微观运动的频域分离；真正会被 scaling 侵蚀的，是任务特化的手工裁决规则。下一步最干净的发力点，是让这些常数变成随环境与不确定度变化的可学习量。</p>
+
+<callout emoji="📌" background-color="light-gray">
+<p><strong>白板总结</strong>：快慢耦合的第一性原理版本，不是画两个方框连上一根静态箭头，而是让「何时介入、惩罚与纠正落在哪一刻、给下层暴露多少信息」成为内生可学习、可核验的动态决策。信息对称度决定耦合要不要学，分布形状决定单步接口学得会学不会，时间粒度（惩罚与纠正落在哪一刻）决定协作信号能否落到正确的位置。</p>
+</callout>

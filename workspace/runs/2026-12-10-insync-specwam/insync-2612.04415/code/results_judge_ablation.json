@@ -1,0 +1,1088 @@
+{
+ "rows": [
+  {
+   "case": "phantom_raw_drop",
+   "cond": "full",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "phantom_raw_drop",
+   "cond": "no_raw",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "phantom_raw_drop",
+   "cond": "no_next",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "phantom_raw_drop",
+   "cond": "no_raw_no_next",
+   "expect": "phantom_hold",
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "phantom_raw_drop",
+   "cond": "no_ee",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "phantom_raw_drop",
+   "cond": "no_goal_spec",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "phantom_sensor_motion",
+   "cond": "full",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "phantom_sensor_motion",
+   "cond": "no_raw",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "phantom_sensor_motion",
+   "cond": "no_next",
+   "expect": "phantom_hold",
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "phantom_sensor_motion",
+   "cond": "no_raw_no_next",
+   "expect": "phantom_hold",
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "phantom_sensor_motion",
+   "cond": "no_ee",
+   "expect": "phantom_hold",
+   "flagged": [],
+   "abstain": true,
+   "held": "None"
+  },
+  {
+   "case": "phantom_sensor_motion",
+   "cond": "no_goal_spec",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "phantom_explicit_place",
+   "cond": "full",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "phantom_explicit_place",
+   "cond": "no_raw",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "phantom_explicit_place",
+   "cond": "no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "phantom_explicit_place",
+   "cond": "no_raw_no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "phantom_explicit_place",
+   "cond": "no_ee",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "phantom_explicit_place",
+   "cond": "no_goal_spec",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "missed_drop_raw",
+   "cond": "full",
+   "expect": "missed_drop",
+   "flagged": [
+    "missed_drop"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "missed_drop_raw",
+   "cond": "no_raw",
+   "expect": "missed_drop",
+   "flagged": [
+    "missed_drop"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "missed_drop_raw",
+   "cond": "no_next",
+   "expect": "missed_drop",
+   "flagged": [
+    "missed_drop"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "missed_drop_raw",
+   "cond": "no_raw_no_next",
+   "expect": "missed_drop",
+   "flagged": [],
+   "abstain": true,
+   "held": "None"
+  },
+  {
+   "case": "missed_drop_raw",
+   "cond": "no_ee",
+   "expect": "missed_drop",
+   "flagged": [
+    "missed_drop"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "missed_drop_raw",
+   "cond": "no_goal_spec",
+   "expect": "missed_drop",
+   "flagged": [
+    "missed_drop"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "wrong_held_release",
+   "cond": "full",
+   "expect": "wrong_held",
+   "flagged": [
+    "wrong_held"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "wrong_held_release",
+   "cond": "no_raw",
+   "expect": "wrong_held",
+   "flagged": [
+    "wrong_held"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "wrong_held_release",
+   "cond": "no_next",
+   "expect": "wrong_held",
+   "flagged": [
+    "wrong_held"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "wrong_held_release",
+   "cond": "no_raw_no_next",
+   "expect": "wrong_held",
+   "flagged": [
+    "wrong_held"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "wrong_held_release",
+   "cond": "no_ee",
+   "expect": "wrong_held",
+   "flagged": [
+    "wrong_held"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "wrong_held_release",
+   "cond": "no_goal_spec",
+   "expect": "wrong_held",
+   "flagged": [
+    "wrong_held"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "hand_full_pick",
+   "cond": "full",
+   "expect": "hand_full",
+   "flagged": [
+    "hand_full"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "hand_full_pick",
+   "cond": "no_raw",
+   "expect": "hand_full",
+   "flagged": [
+    "hand_full"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "hand_full_pick",
+   "cond": "no_next",
+   "expect": "hand_full",
+   "flagged": [
+    "hand_full"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "hand_full_pick",
+   "cond": "no_raw_no_next",
+   "expect": "hand_full",
+   "flagged": [
+    "hand_full"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "hand_full_pick",
+   "cond": "no_ee",
+   "expect": "hand_full",
+   "flagged": [
+    "hand_full"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "hand_full_pick",
+   "cond": "no_goal_spec",
+   "expect": "hand_full",
+   "flagged": [
+    "hand_full"
+   ],
+   "abstain": false,
+   "held": "cordless_drill"
+  },
+  {
+   "case": "hand_full_narration_excused",
+   "cond": "full",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "red_hammer"
+  },
+  {
+   "case": "hand_full_narration_excused",
+   "cond": "no_raw",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "red_hammer"
+  },
+  {
+   "case": "hand_full_narration_excused",
+   "cond": "no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "red_hammer"
+  },
+  {
+   "case": "hand_full_narration_excused",
+   "cond": "no_raw_no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "red_hammer"
+  },
+  {
+   "case": "hand_full_narration_excused",
+   "cond": "no_ee",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "red_hammer"
+  },
+  {
+   "case": "hand_full_narration_excused",
+   "cond": "no_goal_spec",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "red_hammer"
+  },
+  {
+   "case": "already_done_oranges",
+   "cond": "full",
+   "expect": "already_done",
+   "flagged": [
+    "already_done"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_oranges",
+   "cond": "no_raw",
+   "expect": "already_done",
+   "flagged": [
+    "already_done"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_oranges",
+   "cond": "no_next",
+   "expect": "already_done",
+   "flagged": [
+    "already_done"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_oranges",
+   "cond": "no_raw_no_next",
+   "expect": "already_done",
+   "flagged": [
+    "already_done"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_oranges",
+   "cond": "no_ee",
+   "expect": "already_done",
+   "flagged": [
+    "already_done"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_oranges",
+   "cond": "no_goal_spec",
+   "expect": "already_done",
+   "flagged": [
+    "already_done"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_goal_guard",
+   "cond": "full",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_goal_guard",
+   "cond": "no_raw",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_goal_guard",
+   "cond": "no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_goal_guard",
+   "cond": "no_raw_no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_goal_guard",
+   "cond": "no_ee",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "already_done_goal_guard",
+   "cond": "no_goal_spec",
+   "expect": "already_done",
+   "flagged": [
+    "already_done"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "false_completion",
+   "cond": "full",
+   "expect": "false_completion",
+   "flagged": [
+    "false_completion"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "false_completion",
+   "cond": "no_raw",
+   "expect": "false_completion",
+   "flagged": [
+    "false_completion"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "false_completion",
+   "cond": "no_next",
+   "expect": "false_completion",
+   "flagged": [
+    "false_completion"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "false_completion",
+   "cond": "no_raw_no_next",
+   "expect": "false_completion",
+   "flagged": [
+    "false_completion"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "false_completion",
+   "cond": "no_ee",
+   "expect": "false_completion",
+   "flagged": [
+    "false_completion"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "false_completion",
+   "cond": "no_goal_spec",
+   "expect": "false_completion",
+   "flagged": [
+    "false_completion"
+   ],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "wide_open_moving",
+   "cond": "full",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_moving",
+   "cond": "no_raw",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_moving",
+   "cond": "no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_moving",
+   "cond": "no_raw_no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_moving",
+   "cond": "no_ee",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_moving",
+   "cond": "no_goal_spec",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_still",
+   "cond": "full",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_still",
+   "cond": "no_raw",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_still",
+   "cond": "no_next",
+   "expect": "phantom_hold",
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_still",
+   "cond": "no_raw_no_next",
+   "expect": "phantom_hold",
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_still",
+   "cond": "no_ee",
+   "expect": "phantom_hold",
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "wide_open_still",
+   "cond": "no_goal_spec",
+   "expect": "phantom_hold",
+   "flagged": [
+    "phantom_hold"
+   ],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "raw_touch_not_hold",
+   "cond": "full",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "raw_touch_not_hold",
+   "cond": "no_raw",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "raw_touch_not_hold",
+   "cond": "no_next",
+   "expect": null,
+   "flagged": [
+    "hand_full"
+   ],
+   "abstain": false,
+   "held": "wooden_bowl"
+  },
+  {
+   "case": "raw_touch_not_hold",
+   "cond": "no_raw_no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "raw_touch_not_hold",
+   "cond": "no_ee",
+   "expect": null,
+   "flagged": [
+    "hand_full"
+   ],
+   "abstain": false,
+   "held": "wooden_bowl"
+  },
+  {
+   "case": "raw_touch_not_hold",
+   "cond": "no_goal_spec",
+   "expect": null,
+   "flagged": [],
+   "abstain": true,
+   "held": "<uncertain>"
+  },
+  {
+   "case": "done_moot",
+   "cond": "full",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "done_moot",
+   "cond": "no_raw",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "done_moot",
+   "cond": "no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "done_moot",
+   "cond": "no_raw_no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "done_moot",
+   "cond": "no_ee",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "done_moot",
+   "cond": "no_goal_spec",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_head",
+   "cond": "full",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_head",
+   "cond": "no_raw",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_head",
+   "cond": "no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_head",
+   "cond": "no_raw_no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_head",
+   "cond": "no_ee",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_head",
+   "cond": "no_goal_spec",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_pronoun_chain",
+   "cond": "full",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_pronoun_chain",
+   "cond": "no_raw",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_pronoun_chain",
+   "cond": "no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_pronoun_chain",
+   "cond": "no_raw_no_next",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_pronoun_chain",
+   "cond": "no_ee",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  },
+  {
+   "case": "unresolved_pronoun_chain",
+   "cond": "no_goal_spec",
+   "expect": null,
+   "flagged": [],
+   "abstain": false,
+   "held": "None"
+  }
+ ],
+ "summary": {
+  "full": {
+   "per_family": {
+    "phantom_hold": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0
+    },
+    "missed_drop": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "wrong_held": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "hand_full": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "already_done": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "false_completion": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "abstains_when_expected": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "flags": 8
+  },
+  "no_raw": {
+   "per_family": {
+    "phantom_hold": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0
+    },
+    "missed_drop": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "wrong_held": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "hand_full": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "already_done": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "false_completion": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "abstains_when_expected": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "flags": 8
+  },
+  "no_next": {
+   "per_family": {
+    "phantom_hold": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 2
+    },
+    "missed_drop": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "wrong_held": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "hand_full": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 0
+    },
+    "already_done": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "false_completion": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "abstains_when_expected": 2,
+   "precision": 0.857,
+   "recall": 0.75,
+   "flags": 7
+  },
+  "no_raw_no_next": {
+   "per_family": {
+    "phantom_hold": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 3
+    },
+    "missed_drop": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1
+    },
+    "wrong_held": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "hand_full": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "already_done": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "false_completion": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "abstains_when_expected": 4,
+   "precision": 1.0,
+   "recall": 0.5,
+   "flags": 4
+  },
+  "no_ee": {
+   "per_family": {
+    "phantom_hold": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 2
+    },
+    "missed_drop": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "wrong_held": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "hand_full": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 0
+    },
+    "already_done": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "false_completion": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "abstains_when_expected": 2,
+   "precision": 0.857,
+   "recall": 0.75,
+   "flags": 7
+  },
+  "no_goal_spec": {
+   "per_family": {
+    "phantom_hold": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0
+    },
+    "missed_drop": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "wrong_held": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "hand_full": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    },
+    "already_done": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0
+    },
+    "false_completion": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "abstains_when_expected": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "flags": 9
+  }
+ }
+}

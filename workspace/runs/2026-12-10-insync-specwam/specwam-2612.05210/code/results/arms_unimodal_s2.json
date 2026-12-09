@@ -1,0 +1,87 @@
+{
+ "teacher10": {
+  "success": 1.0,
+  "w1": 0.051990821957588196,
+  "calls": 10.0,
+  "accept": null
+ },
+ "teacher1": {
+  "success": 0.9725000262260437,
+  "w1": 0.07371224462985992,
+  "calls": 1.0,
+  "accept": null
+ },
+ "draft": {
+  "success": 1.0,
+  "w1": 0.07420006394386292,
+  "calls": 0.0,
+  "accept": null
+ },
+ "spec": {
+  "success": 1.0,
+  "w1": 0.06399082392454147,
+  "calls": 3.575000047683716,
+  "accept": 0.7425000071525574
+ },
+ "dac": {
+  "success": 1.0,
+  "w1": 0.06142937391996384,
+  "calls": 1.0,
+  "accept": 0.7425000071525574
+ },
+ "tmean_m2": {
+  "success": 1.0,
+  "w1": 0.059392958879470825,
+  "calls": 20,
+  "accept": null
+ },
+ "tmean_m4": {
+  "success": 1.0,
+  "w1": 0.06096871569752693,
+  "calls": 40,
+  "accept": null
+ },
+ "tmean_m8": {
+  "success": 1.0,
+  "w1": 0.06477288156747818,
+  "calls": 80,
+  "accept": null
+ },
+ "tmean_m16": {
+  "success": 1.0,
+  "w1": 0.06482784450054169,
+  "calls": 160,
+  "accept": null
+ },
+ "tmean_m256": {
+  "success": 1.0,
+  "w1": 0.0643310621380806,
+  "calls": 2560,
+  "accept": null
+ },
+ "dac_tau25": {
+  "success": 0.9990000128746033,
+  "accept": 0.24899999797344208
+ },
+ "dac_tau50": {
+  "success": 0.9990000128746033,
+  "accept": 0.4964999854564667
+ },
+ "dac_tau75": {
+  "success": 1.0,
+  "accept": 0.7425000071525574
+ },
+ "dac_tau90": {
+  "success": 1.0,
+  "accept": 0.9175000190734863
+ },
+ "dac_tau0": {
+  "success": 0.9990000128746033,
+  "accept": 0.0
+ },
+ "dac_tau100": {
+  "success": 1.0,
+  "accept": 1.0
+ },
+ "tau75": 0.12696561217308044
+}
