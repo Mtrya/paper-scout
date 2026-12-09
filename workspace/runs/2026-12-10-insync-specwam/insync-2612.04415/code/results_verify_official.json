@@ -1,0 +1,100 @@
+{
+ "A_viol_cap": {
+  "ok": true,
+  "detail": {
+   "3_families": {
+    "reward": 0.75,
+    "positive": 1.0,
+    "violations": 1,
+    "turn_penalty": [
+     0.25,
+     0.0,
+     0.0
+    ]
+   },
+   "1_family": {
+    "reward": 0.75,
+    "positive": 1.0,
+    "violations": 1,
+    "turn_penalty": [
+     0.25,
+     0.0,
+     0.0
+    ]
+   },
+   "note": "official reward.py line 'lam * min(max(0.0, vt - ft), viol_cap)' with viol_cap=1"
+  }
+ },
+ "B_phi_saturation": {
+  "ok": true,
+  "detail": {
+   "P_eff_by_V": {
+    "0": {
+     "R": 1.0,
+     "P_eff": 0.0
+    },
+    "1": {
+     "R": 0.5,
+     "P_eff": 0.5
+    },
+    "2": {
+     "R": 0.2,
+     "P_eff": 0.8
+    },
+    "3": {
+     "R": 0.2,
+     "P_eff": 0.8
+    },
+    "5": {
+     "R": 0.2,
+     "P_eff": 0.8
+    }
+   },
+   "formula": "P = min(lam*V, 1-phi) = min(0.5*V, 0.8) on success"
+  }
+ },
+ "C_worked_example": {
+  "ok": true,
+  "detail": {
+   "advantages": [
+    [
+     0.25,
+     0.25
+    ],
+    [
+     -0.75,
+     0.25
+    ]
+   ],
+   "rewards": [
+    1.0,
+    0.5
+   ]
+  }
+ },
+ "D_total_identity": {
+  "ok": true,
+  "detail": {
+   "max_abs_diff": 3.552713678800501e-15,
+   "note": "sum_t A_turn == sum_t A_episode for every rollout; only the intra-rollout shape differs"
+  }
+ },
+ "E_missed_drop_chain": {
+  "ok": true,
+  "detail": {
+   "rollout_B_per_turn_advantage": [
+    0.2031,
+    0.2031,
+    0.2031,
+    -3.0469,
+    0.2031,
+    0.2031,
+    0.2031,
+    0.2031
+   ],
+   "flagged_turn": 3,
+   "cause_turn": 2,
+   "note": "turn 3 (0-indexed 2) is the legal 'drop' that emptied the hand: it keeps POSITIVE credit; turn 4 (0-indexed 3), the 'place o2' uttered with an empty hand, carries the whole penalty"
+  }
+ }
+}

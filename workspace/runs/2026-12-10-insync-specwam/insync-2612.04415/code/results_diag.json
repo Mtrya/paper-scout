@@ -1,0 +1,68 @@
+{
+ "episode": {
+  "kept": {
+   "groups": 360,
+   "mean_V": 6.8961805555555555,
+   "mean_K": 11.501041666666667,
+   "P_V0": 0.005902777777777778,
+   "P_Vge2_given_success": 0.8991150442477877,
+   "var_S": 0.1456845238095238,
+   "var_V": 4.554117063492064,
+   "cov_SV": -0.5149801587301587,
+   "var_R": 2.860123511904762,
+   "penalty_share_of_varR": 0.9591705689775091,
+   "var_R_unfloored": 1.7991939484126984,
+   "penalty_share_unfloored": 0.9210505240271549,
+   "note": "lambda^2*Var(V)=1.139, -2*lambda*Cov(S,V)=+0.515 (exact on unfloored R'=S-lam*V)"
+  },
+  "all": {
+   "groups": 360,
+   "mean_V": 6.8961805555555555,
+   "mean_K": 11.501041666666667,
+   "P_V0": 0.005902777777777778,
+   "P_Vge2_given_success": 0.8991150442477877,
+   "var_S": 0.1456845238095238,
+   "var_V": 4.554117063492064,
+   "cov_SV": -0.5149801587301587,
+   "var_R": 2.860123511904762,
+   "penalty_share_of_varR": 0.9591705689775091,
+   "var_R_unfloored": 1.7991939484126984,
+   "penalty_share_unfloored": 0.9210505240271549,
+   "note": "lambda^2*Var(V)=1.139, -2*lambda*Cov(S,V)=+0.515 (exact on unfloored R'=S-lam*V)"
+  },
+  "kept_frac": 1.0
+ },
+ "outcome": {
+  "kept": {
+   "groups": 360,
+   "mean_V": 7.619791666666667,
+   "mean_K": 11.86875,
+   "P_V0": 0.001736111111111111,
+   "P_Vge2_given_success": 0.9329896907216495,
+   "var_S": 0.06299603174603176,
+   "var_V": 3.1433035714285715,
+   "cov_SV": -0.20783730158730157,
+   "var_R": 1.6486542658730161,
+   "penalty_share_of_varR": 0.9791035393054384,
+   "var_R_unfloored": 1.0566592261904761,
+   "penalty_share_unfloored": 0.9517928512095327,
+   "note": "lambda^2*Var(V)=0.786, -2*lambda*Cov(S,V)=+0.208 (exact on unfloored R'=S-lam*V)"
+  },
+  "all": {
+   "groups": 360,
+   "mean_V": 7.619791666666667,
+   "mean_K": 11.86875,
+   "P_V0": 0.001736111111111111,
+   "P_Vge2_given_success": 0.9329896907216495,
+   "var_S": 0.06299603174603176,
+   "var_V": 3.1433035714285715,
+   "cov_SV": -0.20783730158730157,
+   "var_R": 1.6486542658730161,
+   "penalty_share_of_varR": 0.9791035393054384,
+   "var_R_unfloored": 1.0566592261904761,
+   "penalty_share_unfloored": 0.9517928512095327,
+   "note": "lambda^2*Var(V)=0.786, -2*lambda*Cov(S,V)=+0.208 (exact on unfloored R'=S-lam*V)"
+  },
+  "kept_frac": 1.0
+ }
+}
