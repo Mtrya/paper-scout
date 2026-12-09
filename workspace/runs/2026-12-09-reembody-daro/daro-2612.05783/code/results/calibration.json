@@ -1,0 +1,46 @@
+{
+  "ed_cases": [
+    {
+      "case": "same N(0,I)",
+      "ed_hat_mean": 0.0027529484033584593,
+      "ed_hat_std": 0.027269039579646236,
+      "ed_pop_mc": 0.0,
+      "bias": 0.0027529484033584593,
+      "n_reps": 200
+    },
+    {
+      "case": "shift N([.5,.5],I)",
+      "ed_hat_mean": 0.22127921223640443,
+      "ed_hat_std": 0.12277732916299924,
+      "ed_pop_mc": 0.21671464754068093,
+      "bias": 0.0045645646957235,
+      "n_reps": 200
+    },
+    {
+      "case": "scale N(0,1.5^2 I)",
+      "ed_hat_mean": 0.08260534286499023,
+      "ed_hat_std": 0.04874931328335238,
+      "ed_pop_mc": 0.08423343641157022,
+      "bias": -0.0016280935465799867,
+      "n_reps": 200
+    }
+  ],
+  "collapse_discriminability": [
+    {
+      "observer": "raw-latent",
+      "ed_init": 0.0024895668029785156,
+      "ed_collapsed": 1.337845802307129,
+      "ed_shrunken": 0.011321544647216797,
+      "ranks_collapsed_closer": false,
+      "ranks_shrunken_closer": false
+    },
+    {
+      "observer": "random-observer",
+      "ed_init": 0.0007253289222717285,
+      "ed_collapsed": 0.7092293500900269,
+      "ed_shrunken": 0.003535151481628418,
+      "ranks_collapsed_closer": false,
+      "ranks_shrunken_closer": false
+    }
+  ]
+}

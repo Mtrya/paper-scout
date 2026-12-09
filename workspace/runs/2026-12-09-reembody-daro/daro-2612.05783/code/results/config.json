@@ -1,0 +1,60 @@
+{
+  "cfg": {
+    "modes": 8,
+    "radius": 2.0,
+    "mode_std": 0.35,
+    "dim": 2,
+    "K": 8,
+    "sigmas": [
+      1.0,
+      0.95,
+      0.9,
+      0.83,
+      0.75,
+      0.64,
+      0.5,
+      0.3,
+      0.0
+    ],
+    "teacher_steps": 40,
+    "hidden": 128,
+    "obs_dim": 16,
+    "n_rollout": 64,
+    "m_teacher": 64,
+    "steps": 4000,
+    "lr": 0.0003,
+    "grad_clip": 1.0,
+    "ema_decay": 0.9995,
+    "base_steps": 16000,
+    "base_batch": 256,
+    "base_lr": 0.002,
+    "dmd_fake_lr": 0.002,
+    "dmd_warmup": 200,
+    "dmd_fake_batch": 16,
+    "calib_reps": 16,
+    "eval_per_class": 256,
+    "eval_every": 500,
+    "per_level_n": 64,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "arms": [
+      "daro",
+      "daro_rawlatent",
+      "dmd",
+      "dmd_oracle",
+      "sft",
+      "terminal_only",
+      "degenerate"
+    ]
+  },
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.5",
+  "cpu": {
+    "model": "AMD Ryzen 9 PRO 8945HS w/ Radeon 780M Graphics",
+    "nproc": 16
+  },
+  "started": "2026-12-09 14:12:41"
+}
