@@ -1,0 +1,1195 @@
+{
+  "schema": "reembody.q1.stat_audit.v1",
+  "note": "所有输入数字抄自论文 Table 1/2、Figure 4（img-07 放大读出并按 Mean 复核）、附录 B；区间为 Wilson 95%（z=1.96）。",
+  "fig4_mean_check": {
+    "expert": {
+      "body_means": {
+        "ARX-X5": 44.25,
+        "Franka": 32.75,
+        "UR5-WSG": 18.5,
+        "Piper": 33.5
+      },
+      "grand_mean": 32.25
+    },
+    "mimic": {
+      "body_means": {
+        "ARX-X5": 50.5,
+        "Franka": 0.0,
+        "UR5-WSG": 9.75,
+        "Piper": 0.0
+      },
+      "grand_mean": 15.06
+    },
+    "rt": {
+      "body_means": {
+        "ARX-X5": 54.0,
+        "Franka": 57.75,
+        "UR5-WSG": 57.75,
+        "Piper": 34.0
+      },
+      "grand_mean": 50.88
+    },
+    "ours": {
+      "body_means": {
+        "ARX-X5": 67.5,
+        "Franka": 70.75,
+        "UR5-WSG": 70.5,
+        "Piper": 62.0
+      },
+      "grand_mean": 67.69
+    },
+    "paper_reported": {
+      "expert": 32.3,
+      "mimic": 15.1,
+      "rt": 50.9,
+      "ours": 67.7
+    },
+    "match": true
+  },
+  "controller_per_cell_wilson": {
+    "ARX-X5/turn_switch": {
+      "expert": {
+        "k": 5,
+        "n": 100,
+        "p": 0.05,
+        "wilson95_lo": 0.0215,
+        "wilson95_hi": 0.1118
+      },
+      "mimic": {
+        "k": 57,
+        "n": 100,
+        "p": 0.57,
+        "wilson95_lo": 0.4722,
+        "wilson95_hi": 0.6627
+      },
+      "rt": {
+        "k": 96,
+        "n": 100,
+        "p": 0.96,
+        "wilson95_lo": 0.9016,
+        "wilson95_hi": 0.9843
+      },
+      "ours": {
+        "k": 85,
+        "n": 100,
+        "p": 0.85,
+        "wilson95_lo": 0.7672,
+        "wilson95_hi": 0.9069
+      }
+    },
+    "ARX-X5/handover_block": {
+      "expert": {
+        "k": 94,
+        "n": 100,
+        "p": 0.94,
+        "wilson95_lo": 0.8752,
+        "wilson95_hi": 0.9722
+      },
+      "mimic": {
+        "k": 72,
+        "n": 100,
+        "p": 0.72,
+        "wilson95_lo": 0.6251,
+        "wilson95_hi": 0.7986
+      },
+      "rt": {
+        "k": 68,
+        "n": 100,
+        "p": 0.68,
+        "wilson95_lo": 0.5834,
+        "wilson95_hi": 0.7633
+      },
+      "ours": {
+        "k": 97,
+        "n": 100,
+        "p": 0.97,
+        "wilson95_lo": 0.9155,
+        "wilson95_hi": 0.9897
+      }
+    },
+    "ARX-X5/lift_pot": {
+      "expert": {
+        "k": 48,
+        "n": 100,
+        "p": 0.48,
+        "wilson95_lo": 0.3846,
+        "wilson95_hi": 0.5768
+      },
+      "mimic": {
+        "k": 50,
+        "n": 100,
+        "p": 0.5,
+        "wilson95_lo": 0.4038,
+        "wilson95_hi": 0.5962
+      },
+      "rt": {
+        "k": 52,
+        "n": 100,
+        "p": 0.52,
+        "wilson95_lo": 0.4232,
+        "wilson95_hi": 0.6154
+      },
+      "ours": {
+        "k": 53,
+        "n": 100,
+        "p": 0.53,
+        "wilson95_lo": 0.4329,
+        "wilson95_hi": 0.6249
+      }
+    },
+    "ARX-X5/dump_bin_bigbin": {
+      "expert": {
+        "k": 30,
+        "n": 100,
+        "p": 0.3,
+        "wilson95_lo": 0.2189,
+        "wilson95_hi": 0.3958
+      },
+      "mimic": {
+        "k": 23,
+        "n": 100,
+        "p": 0.23,
+        "wilson95_lo": 0.1584,
+        "wilson95_hi": 0.3215
+      },
+      "rt": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "ours": {
+        "k": 35,
+        "n": 100,
+        "p": 0.35,
+        "wilson95_lo": 0.2636,
+        "wilson95_hi": 0.4475
+      }
+    },
+    "Franka/turn_switch": {
+      "expert": {
+        "k": 46,
+        "n": 100,
+        "p": 0.46,
+        "wilson95_lo": 0.3656,
+        "wilson95_hi": 0.5574
+      },
+      "mimic": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 72,
+        "n": 100,
+        "p": 0.72,
+        "wilson95_lo": 0.6251,
+        "wilson95_hi": 0.7986
+      },
+      "ours": {
+        "k": 96,
+        "n": 100,
+        "p": 0.96,
+        "wilson95_lo": 0.9016,
+        "wilson95_hi": 0.9843
+      }
+    },
+    "Franka/handover_block": {
+      "expert": {
+        "k": 1,
+        "n": 100,
+        "p": 0.01,
+        "wilson95_lo": 0.0018,
+        "wilson95_hi": 0.0545
+      },
+      "mimic": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 64,
+        "n": 100,
+        "p": 0.64,
+        "wilson95_lo": 0.5424,
+        "wilson95_hi": 0.7273
+      },
+      "ours": {
+        "k": 98,
+        "n": 100,
+        "p": 0.98,
+        "wilson95_lo": 0.93,
+        "wilson95_hi": 0.9945
+      }
+    },
+    "Franka/lift_pot": {
+      "expert": {
+        "k": 52,
+        "n": 100,
+        "p": 0.52,
+        "wilson95_lo": 0.4232,
+        "wilson95_hi": 0.6154
+      },
+      "mimic": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 85,
+        "n": 100,
+        "p": 0.85,
+        "wilson95_lo": 0.7672,
+        "wilson95_hi": 0.9069
+      },
+      "ours": {
+        "k": 54,
+        "n": 100,
+        "p": 0.54,
+        "wilson95_lo": 0.4426,
+        "wilson95_hi": 0.6344
+      }
+    },
+    "Franka/dump_bin_bigbin": {
+      "expert": {
+        "k": 32,
+        "n": 100,
+        "p": 0.32,
+        "wilson95_lo": 0.2367,
+        "wilson95_hi": 0.4166
+      },
+      "mimic": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 10,
+        "n": 100,
+        "p": 0.1,
+        "wilson95_lo": 0.0552,
+        "wilson95_hi": 0.1744
+      },
+      "ours": {
+        "k": 35,
+        "n": 100,
+        "p": 0.35,
+        "wilson95_lo": 0.2636,
+        "wilson95_hi": 0.4475
+      }
+    },
+    "UR5-WSG/turn_switch": {
+      "expert": {
+        "k": 4,
+        "n": 100,
+        "p": 0.04,
+        "wilson95_lo": 0.0157,
+        "wilson95_hi": 0.0984
+      },
+      "mimic": {
+        "k": 4,
+        "n": 100,
+        "p": 0.04,
+        "wilson95_lo": 0.0157,
+        "wilson95_hi": 0.0984
+      },
+      "rt": {
+        "k": 90,
+        "n": 100,
+        "p": 0.9,
+        "wilson95_lo": 0.8256,
+        "wilson95_hi": 0.9448
+      },
+      "ours": {
+        "k": 95,
+        "n": 100,
+        "p": 0.95,
+        "wilson95_lo": 0.8882,
+        "wilson95_hi": 0.9785
+      }
+    },
+    "UR5-WSG/handover_block": {
+      "expert": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "mimic": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 68,
+        "n": 100,
+        "p": 0.68,
+        "wilson95_lo": 0.5834,
+        "wilson95_hi": 0.7633
+      },
+      "ours": {
+        "k": 99,
+        "n": 100,
+        "p": 0.99,
+        "wilson95_lo": 0.9455,
+        "wilson95_hi": 0.9982
+      }
+    },
+    "UR5-WSG/lift_pot": {
+      "expert": {
+        "k": 45,
+        "n": 100,
+        "p": 0.45,
+        "wilson95_lo": 0.3561,
+        "wilson95_hi": 0.5476
+      },
+      "mimic": {
+        "k": 33,
+        "n": 100,
+        "p": 0.33,
+        "wilson95_lo": 0.2456,
+        "wilson95_hi": 0.4269
+      },
+      "rt": {
+        "k": 41,
+        "n": 100,
+        "p": 0.41,
+        "wilson95_lo": 0.3187,
+        "wilson95_hi": 0.508
+      },
+      "ours": {
+        "k": 53,
+        "n": 100,
+        "p": 0.53,
+        "wilson95_lo": 0.4329,
+        "wilson95_hi": 0.6249
+      }
+    },
+    "UR5-WSG/dump_bin_bigbin": {
+      "expert": {
+        "k": 25,
+        "n": 100,
+        "p": 0.25,
+        "wilson95_lo": 0.1755,
+        "wilson95_hi": 0.343
+      },
+      "mimic": {
+        "k": 2,
+        "n": 100,
+        "p": 0.02,
+        "wilson95_lo": 0.0055,
+        "wilson95_hi": 0.07
+      },
+      "rt": {
+        "k": 32,
+        "n": 100,
+        "p": 0.32,
+        "wilson95_lo": 0.2367,
+        "wilson95_hi": 0.4166
+      },
+      "ours": {
+        "k": 35,
+        "n": 100,
+        "p": 0.35,
+        "wilson95_lo": 0.2636,
+        "wilson95_hi": 0.4475
+      }
+    },
+    "Piper/turn_switch": {
+      "expert": {
+        "k": 86,
+        "n": 100,
+        "p": 0.86,
+        "wilson95_lo": 0.7786,
+        "wilson95_hi": 0.9147
+      },
+      "mimic": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 69,
+        "n": 100,
+        "p": 0.69,
+        "wilson95_lo": 0.5937,
+        "wilson95_hi": 0.7722
+      },
+      "ours": {
+        "k": 97,
+        "n": 100,
+        "p": 0.97,
+        "wilson95_lo": 0.9155,
+        "wilson95_hi": 0.9897
+      }
+    },
+    "Piper/handover_block": {
+      "expert": {
+        "k": 27,
+        "n": 100,
+        "p": 0.27,
+        "wilson95_lo": 0.1927,
+        "wilson95_hi": 0.3643
+      },
+      "mimic": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 67,
+        "n": 100,
+        "p": 0.67,
+        "wilson95_lo": 0.5731,
+        "wilson95_hi": 0.7544
+      },
+      "ours": {
+        "k": 78,
+        "n": 100,
+        "p": 0.78,
+        "wilson95_lo": 0.6893,
+        "wilson95_hi": 0.85
+      }
+    },
+    "Piper/lift_pot": {
+      "expert": {
+        "k": 16,
+        "n": 100,
+        "p": 0.16,
+        "wilson95_lo": 0.101,
+        "wilson95_hi": 0.2442
+      },
+      "mimic": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "ours": {
+        "k": 50,
+        "n": 100,
+        "p": 0.5,
+        "wilson95_lo": 0.4038,
+        "wilson95_hi": 0.5962
+      }
+    },
+    "Piper/dump_bin_bigbin": {
+      "expert": {
+        "k": 5,
+        "n": 100,
+        "p": 0.05,
+        "wilson95_lo": 0.0215,
+        "wilson95_hi": 0.1118
+      },
+      "mimic": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "ours": {
+        "k": 23,
+        "n": 100,
+        "p": 0.23,
+        "wilson95_lo": 0.1584,
+        "wilson95_hi": 0.3215
+      }
+    }
+  },
+  "controller_pooled_reference": {
+    "rt": {
+      "k": 814,
+      "n": 1600,
+      "p": 0.5088,
+      "wilson95_lo": 0.4843,
+      "wilson95_hi": 0.5332
+    },
+    "ours": {
+      "k": 1083,
+      "n": 1600,
+      "p": 0.6769,
+      "wilson95_lo": 0.6536,
+      "wilson95_hi": 0.6993
+    }
+  },
+  "policy_per_cell_wilson": {
+    "ARX-X5/turn_switch": {
+      "source": {
+        "k": 36,
+        "n": 100,
+        "p": 0.36,
+        "wilson95_lo": 0.2727,
+        "wilson95_hi": 0.4576
+      },
+      "rt": {
+        "k": 76,
+        "n": 100,
+        "p": 0.76,
+        "wilson95_lo": 0.6677,
+        "wilson95_hi": 0.8331
+      },
+      "ours": {
+        "k": 60,
+        "n": 100,
+        "p": 0.6,
+        "wilson95_lo": 0.502,
+        "wilson95_hi": 0.6906
+      }
+    },
+    "ARX-X5/handover_block": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 59,
+        "n": 100,
+        "p": 0.59,
+        "wilson95_lo": 0.492,
+        "wilson95_hi": 0.6813
+      },
+      "ours": {
+        "k": 89,
+        "n": 100,
+        "p": 0.89,
+        "wilson95_lo": 0.8137,
+        "wilson95_hi": 0.9375
+      }
+    },
+    "ARX-X5/lift_pot": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 50,
+        "n": 100,
+        "p": 0.5,
+        "wilson95_lo": 0.4038,
+        "wilson95_hi": 0.5962
+      },
+      "ours": {
+        "k": 87,
+        "n": 100,
+        "p": 0.87,
+        "wilson95_lo": 0.7902,
+        "wilson95_hi": 0.9224
+      }
+    },
+    "ARX-X5/dump_bin_bigbin": {
+      "source": {
+        "k": 6,
+        "n": 100,
+        "p": 0.06,
+        "wilson95_lo": 0.0278,
+        "wilson95_hi": 0.1248
+      },
+      "rt": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "ours": {
+        "k": 34,
+        "n": 100,
+        "p": 0.34,
+        "wilson95_lo": 0.2546,
+        "wilson95_hi": 0.4372
+      }
+    },
+    "Franka/turn_switch": {
+      "source": {
+        "k": 11,
+        "n": 100,
+        "p": 0.11,
+        "wilson95_lo": 0.0625,
+        "wilson95_hi": 0.1863
+      },
+      "rt": {
+        "k": 42,
+        "n": 100,
+        "p": 0.42,
+        "wilson95_lo": 0.328,
+        "wilson95_hi": 0.5179
+      },
+      "ours": {
+        "k": 65,
+        "n": 100,
+        "p": 0.65,
+        "wilson95_lo": 0.5525,
+        "wilson95_hi": 0.7364
+      }
+    },
+    "Franka/handover_block": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 15,
+        "n": 100,
+        "p": 0.15,
+        "wilson95_lo": 0.0931,
+        "wilson95_hi": 0.2328
+      },
+      "ours": {
+        "k": 22,
+        "n": 100,
+        "p": 0.22,
+        "wilson95_lo": 0.15,
+        "wilson95_hi": 0.3107
+      }
+    },
+    "Franka/lift_pot": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "ours": {
+        "k": 70,
+        "n": 100,
+        "p": 0.7,
+        "wilson95_lo": 0.6042,
+        "wilson95_hi": 0.7811
+      }
+    },
+    "Franka/dump_bin_bigbin": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 17,
+        "n": 100,
+        "p": 0.17,
+        "wilson95_lo": 0.1089,
+        "wilson95_hi": 0.2555
+      },
+      "ours": {
+        "k": 28,
+        "n": 100,
+        "p": 0.28,
+        "wilson95_lo": 0.2014,
+        "wilson95_hi": 0.3749
+      }
+    },
+    "UR5-WSG/turn_switch": {
+      "source": {
+        "k": 1,
+        "n": 100,
+        "p": 0.01,
+        "wilson95_lo": 0.0018,
+        "wilson95_hi": 0.0545
+      },
+      "rt": {
+        "k": 55,
+        "n": 100,
+        "p": 0.55,
+        "wilson95_lo": 0.4524,
+        "wilson95_hi": 0.6439
+      },
+      "ours": {
+        "k": 53,
+        "n": 100,
+        "p": 0.53,
+        "wilson95_lo": 0.4329,
+        "wilson95_hi": 0.6249
+      }
+    },
+    "UR5-WSG/handover_block": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 76,
+        "n": 100,
+        "p": 0.76,
+        "wilson95_lo": 0.6677,
+        "wilson95_hi": 0.8331
+      },
+      "ours": {
+        "k": 68,
+        "n": 100,
+        "p": 0.68,
+        "wilson95_lo": 0.5834,
+        "wilson95_hi": 0.7633
+      }
+    },
+    "UR5-WSG/lift_pot": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 19,
+        "n": 100,
+        "p": 0.19,
+        "wilson95_lo": 0.1251,
+        "wilson95_hi": 0.2778
+      },
+      "ours": {
+        "k": 45,
+        "n": 100,
+        "p": 0.45,
+        "wilson95_lo": 0.3561,
+        "wilson95_hi": 0.5476
+      }
+    },
+    "UR5-WSG/dump_bin_bigbin": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 25,
+        "n": 100,
+        "p": 0.25,
+        "wilson95_lo": 0.1755,
+        "wilson95_hi": 0.343
+      },
+      "ours": {
+        "k": 43,
+        "n": 100,
+        "p": 0.43,
+        "wilson95_lo": 0.3373,
+        "wilson95_hi": 0.5278
+      }
+    },
+    "Piper/turn_switch": {
+      "source": {
+        "k": 1,
+        "n": 100,
+        "p": 0.01,
+        "wilson95_lo": 0.0018,
+        "wilson95_hi": 0.0545
+      },
+      "rt": {
+        "k": 61,
+        "n": 100,
+        "p": 0.61,
+        "wilson95_lo": 0.512,
+        "wilson95_hi": 0.6998
+      },
+      "ours": {
+        "k": 68,
+        "n": 100,
+        "p": 0.68,
+        "wilson95_lo": 0.5834,
+        "wilson95_hi": 0.7633
+      }
+    },
+    "Piper/handover_block": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 37,
+        "n": 100,
+        "p": 0.37,
+        "wilson95_lo": 0.2818,
+        "wilson95_hi": 0.4678
+      },
+      "ours": {
+        "k": 41,
+        "n": 100,
+        "p": 0.41,
+        "wilson95_lo": 0.3187,
+        "wilson95_hi": 0.508
+      }
+    },
+    "Piper/lift_pot": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "ours": {
+        "k": 52,
+        "n": 100,
+        "p": 0.52,
+        "wilson95_lo": 0.4232,
+        "wilson95_hi": 0.6154
+      }
+    },
+    "Piper/dump_bin_bigbin": {
+      "source": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "rt": {
+        "k": 0,
+        "n": 100,
+        "p": 0.0,
+        "wilson95_lo": 0.0,
+        "wilson95_hi": 0.037
+      },
+      "ours": {
+        "k": 4,
+        "n": 100,
+        "p": 0.04,
+        "wilson95_lo": 0.0157,
+        "wilson95_hi": 0.0984
+      }
+    }
+  },
+  "policy_pooled": {
+    "source": {
+      "k": 55,
+      "n": 1600,
+      "p": 0.0344,
+      "wilson95_lo": 0.0265,
+      "wilson95_hi": 0.0445
+    },
+    "rt": {
+      "k": 532,
+      "n": 1600,
+      "p": 0.3325,
+      "wilson95_lo": 0.3098,
+      "wilson95_hi": 0.356
+    },
+    "ours": {
+      "k": 829,
+      "n": 1600,
+      "p": 0.5181,
+      "wilson95_lo": 0.4936,
+      "wilson95_hi": 0.5425
+    }
+  },
+  "policy_sensitivity": {
+    "A_paper_16cells": {
+      "rt": 33.25,
+      "ours": 51.81,
+      "gap_pp": 18.56,
+      "note": "论文报告口径：零产出格按 0 计入 RT 均值（workflow-level 对比）"
+    },
+    "B_drop3_zero_yield_13cells": {
+      "rt": 40.92,
+      "ours": 56.85,
+      "gap_pp": 15.93,
+      "dropped": [
+        "ARX-X5/dump_bin_bigbin",
+        "Piper/lift_pot",
+        "Piper/dump_bin_bigbin"
+      ],
+      "note": "剔除 RT 管线 0 可用训练 episode 的 3 格（附录 B）"
+    },
+    "C_drop4_incl_franka_pot_12cells": {
+      "rt": 44.33,
+      "ours": 55.75,
+      "gap_pp": 11.42,
+      "dropped": [
+        "ARX-X5/dump_bin_bigbin",
+        "Piper/lift_pot",
+        "Piper/dump_bin_bigbin",
+        "Franka/lift_pot"
+      ],
+      "note": "再剔除 Franka-Pot（RT 有数据但策略失败），最宽松口径"
+    }
+  },
+  "controller_sensitivity": {
+    "A_paper_16cells": {
+      "rt": 50.88,
+      "ours": 67.69,
+      "gap_pp": 16.81
+    },
+    "B_drop3_zero_yield_13cells": {
+      "rt": 62.62,
+      "ours": 75.0,
+      "gap_pp": 12.38
+    }
+  },
+  "real_wilson": {
+    "Astribot S1": {
+      "Cups": {
+        "k": 14,
+        "n": 20,
+        "p": 0.7,
+        "wilson95_lo": 0.481,
+        "wilson95_hi": 0.8545
+      },
+      "Blocks": {
+        "k": 15,
+        "n": 20,
+        "p": 0.75,
+        "wilson95_lo": 0.5313,
+        "wilson95_hi": 0.8881
+      },
+      "Drawer": {
+        "k": 18,
+        "n": 20,
+        "p": 0.9,
+        "wilson95_lo": 0.699,
+        "wilson95_hi": 0.9721
+      },
+      "pooled": {
+        "k": 47,
+        "n": 60,
+        "p": 0.7833,
+        "wilson95_lo": 0.6638,
+        "wilson95_hi": 0.8688
+      }
+    },
+    "Franka": {
+      "Cups": {
+        "k": 16,
+        "n": 20,
+        "p": 0.8,
+        "wilson95_lo": 0.584,
+        "wilson95_hi": 0.9193
+      },
+      "Blocks": {
+        "k": 16,
+        "n": 20,
+        "p": 0.8,
+        "wilson95_lo": 0.584,
+        "wilson95_hi": 0.9193
+      },
+      "Drawer": {
+        "k": 19,
+        "n": 20,
+        "p": 0.95,
+        "wilson95_lo": 0.7639,
+        "wilson95_hi": 0.9911
+      },
+      "pooled": {
+        "k": 51,
+        "n": 60,
+        "p": 0.85,
+        "wilson95_lo": 0.7389,
+        "wilson95_hi": 0.919
+      }
+    }
+  },
+  "real_overlap_note": {
+    "s1_pooled": {
+      "k": 47,
+      "n": 60,
+      "p": 0.7833,
+      "wilson95_lo": 0.6638,
+      "wilson95_hi": 0.8688
+    },
+    "franka_pooled": {
+      "k": 51,
+      "n": 60,
+      "p": 0.85,
+      "wilson95_lo": 0.7389,
+      "wilson95_hi": 0.919
+    },
+    "intervals_overlap": true,
+    "conclusion": "n=60/robot 的 95% Wilson 区间大幅重叠：78.3% vs 85.0% 的机器人间差异在本样本量下不显著；任务级 n=20 区间更宽（如 14/20 ≈ [48%, 85%]）。"
+  },
+  "mujoco_wilson": {
+    "Astribot S1": {
+      "per_task": {
+        "Cups": {
+          "k": 40,
+          "n": 50,
+          "p": 0.8,
+          "wilson95_lo": 0.6696,
+          "wilson95_hi": 0.8876
+        },
+        "Blocks": {
+          "k": 41,
+          "n": 50,
+          "p": 0.82,
+          "wilson95_lo": 0.692,
+          "wilson95_hi": 0.9023
+        },
+        "Drawer": {
+          "k": 45,
+          "n": 50,
+          "p": 0.9,
+          "wilson95_lo": 0.7864,
+          "wilson95_hi": 0.9565
+        }
+      },
+      "pooled": {
+        "k": 126,
+        "n": 150,
+        "p": 0.84,
+        "wilson95_lo": 0.773,
+        "wilson95_hi": 0.8901
+      }
+    },
+    "Franka": {
+      "per_task": {
+        "Cups": {
+          "k": 42,
+          "n": 50,
+          "p": 0.84,
+          "wilson95_lo": 0.7149,
+          "wilson95_hi": 0.9166
+        },
+        "Blocks": {
+          "k": 44,
+          "n": 50,
+          "p": 0.88,
+          "wilson95_lo": 0.762,
+          "wilson95_hi": 0.9438
+        },
+        "Drawer": {
+          "k": 49,
+          "n": 50,
+          "p": 0.98,
+          "wilson95_lo": 0.895,
+          "wilson95_hi": 0.9965
+        }
+      },
+      "pooled": {
+        "k": 135,
+        "n": 150,
+        "p": 0.9,
+        "wilson95_lo": 0.8416,
+        "wilson95_hi": 0.9385
+      }
+    }
+  },
+  "controller_vs_policy_mismatch_ours": {
+    "cells_gap_ge_30pp": [
+      {
+        "cell": "ARX-X5/lift_pot",
+        "controller": 53,
+        "policy": 87,
+        "drop_pp": -34
+      },
+      {
+        "cell": "Franka/turn_switch",
+        "controller": 96,
+        "policy": 65,
+        "drop_pp": 31
+      },
+      {
+        "cell": "Franka/handover_block",
+        "controller": 98,
+        "policy": 22,
+        "drop_pp": 76
+      },
+      {
+        "cell": "UR5-WSG/turn_switch",
+        "controller": 95,
+        "policy": 53,
+        "drop_pp": 42
+      },
+      {
+        "cell": "UR5-WSG/handover_block",
+        "controller": 99,
+        "policy": 68,
+        "drop_pp": 31
+      },
+      {
+        "cell": "Piper/handover_block",
+        "controller": 78,
+        "policy": 41,
+        "drop_pp": 37
+      }
+    ],
+    "note": "控制器成功率(作用于仿真实测状态)与策略成功率(从目标观测闭环预测)是两级独立指标；最大错位出现在 ARX-X5/handover_block (97→89 尚小) 与 ARX-X5/turn_switch (85→60)、Piper/lift_pot (50→52 反超) 等处。论文 §4.3 明确不以控制器放行率代理策略性能。"
+  },
+  "table_s2_metric_caveat": {
+    "franka": {
+      "setting": "robot-masked workspace",
+      "initial": {
+        "LPIPS": 0.474,
+        "SSIM": 0.598
+      },
+      "fitted": {
+        "LPIPS": 0.379,
+        "SSIM": 0.75
+      }
+    },
+    "astribot_s1": {
+      "setting": "full frame",
+      "initial": {
+        "LPIPS": 0.495,
+        "SSIM": 0.638
+      },
+      "fitted": {
+        "LPIPS": 0.428,
+        "SSIM": 0.663
+      }
+    },
+    "note": "两机器人评分区域不同（Franka 掩掉机器人只看工作区，S1 全帧含机器人），LPIPS/SSIM 不可跨行比较；均为自报 before/after，无第三方基线。LPIPS 0.38-0.43 仍属明显可感知差异——渲染-真机对齐的定量证据强度有限，策略成功（78-85%）含有 π0.5 对外观差距的鲁棒性余量。"
+  }
+}
