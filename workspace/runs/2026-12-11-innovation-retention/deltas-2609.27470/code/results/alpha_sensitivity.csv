@@ -1,0 +1,7 @@
+criterion,rho_mixed_long,rho_mixed_short
+write,0.9925,0.9707
+inn_norm,0.9874,0.9492
+drift,0.9758,0.9433
+nis,0.9927,0.8238
+drift_headmean,0.9872,0.9647
+decay_only,0.7280,0.8263
