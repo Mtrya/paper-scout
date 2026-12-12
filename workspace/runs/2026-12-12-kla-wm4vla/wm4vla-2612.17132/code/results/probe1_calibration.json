@@ -1,0 +1,12 @@
+{
+ "stale_h0_equals_oracle": true,
+ "forecast_kappa0_equals_oracle": true,
+ "forecast_input_rms_h1": 0.07200673554500778,
+ "eps_claimed_h1": 0.0714,
+ "forecast_input_rms_h5": 0.0911798449399521,
+ "eps_claimed_h5": 0.09041155496687339,
+ "forecast_input_rms_h8": 0.09768759189850941,
+ "eps_claimed_h8": 0.09686446703578055,
+ "sync_stall_coast_steps_h5": 80,
+ "all_passed": true
+}
